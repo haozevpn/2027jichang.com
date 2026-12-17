@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allArticleTasks, getActiveProviders } from '../../../lib/data';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const aiArticles = allArticleTasks.filter((t) => ['022', '023', '091', '092', '093', '094'].includes(t.id));
+const aiProviders = getActiveProviders().filter((p) => p.supportsAiClaim).slice(0, 12);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: 'AI工具', path: '/digital/ai/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="AI工具网络使用条件、ChatGPT/Gemini/Claude支持地区与故障排查 | LINKWISE连线指南"
+  description="核查 ChatGPT、Google Gemini、Anthropic Claude 等主流 AI 平台的官方支持国家/地区资格、共享 IP 风控成因及兼容 AI 解锁宣传的网络服务清单。"
+  canonicalPath="/digital/ai/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-10">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">17 AI工具</span>
+        <span class="text-[var(--text-secondary)]">官方条款与网络风控合规参考</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">全球主流 AI 工具使用条件与网络排查指南</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        访问国际 AI 服务既取决于所在国家/地区是否处于平台官方支持列表，也与出口 IP 信誉度、浏览器缓存状态和分流规则是否完整覆盖相关 API 域名密切相关。本站严格遵循服务条款，不提供绕过平台安全风控、账号验证或身份欺诈的操作。
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="lw-card p-5 space-y-2">
+        <h2 class="text-base font-extrabold m-0">OpenAI ChatGPT</h2>
+        <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+          对数据中心共享出口极易触发人机验证或风控拦截；注意香港通常不在 OpenAI 官方支持服务地区清单内，需配合支持地区（如新加坡、日本、美欧合规区）出口使用。
+        </p>
+        <a href="https://openai.com/policies/supported-countries/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[var(--accent-forest)] underline block pt-1">
+          官方支持国家/地区核对 ↗
+        </a>
+      </div>
+      <div class="lw-card p-5 space-y-2">
+        <h2 class="text-base font-extrabold m-0">Google Gemini</h2>
+        <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+          除出口节点地区资格外，Gemini 还会核查您的 Google 账号关联国家与年龄资质，确保浏览器 DNS 与代理出口所在区域一致。
+        </p>
+        <a href="https://support.google.com/gemini/answer/13575153" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[var(--accent-forest)] underline block pt-1">
+          Google 官方地区可用清单 ↗
+        </a>
+      </div>
+      <div class="lw-card p-5 space-y-2">
+        <h2 class="text-base font-extrabold m-0">Anthropic Claude</h2>
+        <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+          风控敏感度较高。同一免费节点上多人高频并发容易触发 Cloudflare 拦截或账号异常保护，建议固定使用较少切换的纯净合规节点并开启两步验证。
+        </p>
+        <a href="https://www.anthropic.com/supported-countries" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[var(--accent-forest)] underline block pt-1">
+          Anthropic 支持地区清单 ↗
+        </a>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">AI 工具指南深度文章 ({aiArticles.length} 篇)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {aiArticles.map((art) => (
+          <a href={art.targetUrl} class="lw-card p-4 no-underline hover:border-[var(--accent-amber)] block">
+            <div class="font-mono-num text-[11px] text-[var(--text-secondary)]">#{art.id} · {art.keyword}</div>
+            <div class="font-bold text-sm text-[var(--text-primary)] mt-1">{art.publishTitle}</div>
+            <p class="text-xs text-[var(--text-secondary)] mt-1 m-0">{art.searchIntent}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
+      <h2 class="text-xl font-extrabold m-0">资料中明确宣传支持 AI 服务解锁的在售品牌参考</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+        {aiProviders.map((p) => (
+          <a href={`/providers/${p.slug}/`} class="lw-card p-3 no-underline hover:border-[var(--accent-amber)]">
+            <div class="font-bold text-sm text-[var(--text-primary)] truncate">{p.name}</div>
+            <div class="font-mono-num text-[11px] text-[var(--text-secondary)] mt-1">{p.lineTypes[0]}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

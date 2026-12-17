@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "clash-verge-rev",
+    "name": "Clash Verge Rev",
+    "core": "Mihomo (原 Clash.Meta)",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "license": "开源 GPL-3.0",
+    "latestVersion": "v2.6.0",
+    "releaseDate": "2026-12-15",
+    "officialRepo": "https://github.com/clash-verge-rev/clash-verge-rev",
+    "downloadUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0",
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS (Reality)",
+      "Trojan",
+      "Hysteria2",
+      "TUIC",
+      "AnyTLS"
+    ],
+    "guideUrl": "/clients/clash/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "mihomo",
+    "name": "Mihomo (Clash Meta 内核)",
+    "core": "Mihomo Core",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android (CMFA)",
+      "Router"
+    ],
+    "license": "开源 GPL-3.0",
+    "latestVersion": "v1.19.35",
+    "releaseDate": "2026-12-12",
+    "officialRepo": "https://github.com/MetaCubeX/mihomo",
+    "downloadUrl": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35",
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria2",
+      "TUIC",
+      "AnyTLS",
+      "WireGuard"
+    ],
+    "guideUrl": "/clients/clash/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "shadowrocket",
+    "name": "Shadowrocket (小火箭)",
+    "core": "专有高性能规则代理核心",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS (Apple Silicon)"
+    ],
+    "license": "商业付费 ($2.99 美区 App Store)",
+    "latestVersion": "App Store 持续迭代版",
+    "releaseDate": "2026-12 线上商店版",
+    "officialRepo": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "downloadUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria2",
+      "TUIC",
+      "AnyTLS"
+    ],
+    "guideUrl": "/clients/shadowrocket/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "quantumult-x",
+    "name": "Quantumult X (圈X)",
+    "core": "专有规则与 HTTP 复写核心",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS"
+    ],
+    "license": "商业付费 ($7.99 外区 App Store)",
+    "latestVersion": "App Store 线上版",
+    "releaseDate": "2026 线上商店版",
+    "officialRepo": "https://github.com/crossutility/Quantumult-X",
+    "downloadUrl": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan"
+    ],
+    "guideUrl": "/clients/downloads/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "surge",
+    "name": "Surge (iOS / Mac)",
+    "core": "专业网络调试与代理引擎",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS"
+    ],
+    "license": "商业订阅/买断授权",
+    "latestVersion": "Surge 5 / Mac 5 官方版",
+    "releaseDate": "2026 官网发布版",
+    "officialRepo": "https://nssurge.com/",
+    "downloadUrl": "https://nssurge.com/",
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "Trojan",
+      "Hysteria2",
+      "TUIC",
+      "Snell"
+    ],
+    "guideUrl": "/clients/downloads/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "stash",
+    "name": "Stash",
+    "core": "Clash 配置兼容苹果生态客户端",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS",
+      "tvOS"
+    ],
+    "license": "商业付费 (外区 App Store)",
+    "latestVersion": "App Store 线上版",
+    "releaseDate": "2026 线上商店版",
+    "officialRepo": "https://stash.ws/",
+    "downloadUrl": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
+    "protocols": [
+      "Shadowsocks",
+      "VMess",
+      "VLESS",
+      "Trojan",
+      "Hysteria2",
+      "TUIC"
+    ],
+    "guideUrl": "/clients/downloads/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "v2rayn",
+    "name": "v2rayN",
+    "core": "Xray-core / sing-box / Mihomo 多核切换",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "license": "开源 GPL-3.0",
+    "latestVersion": "7.25.6",
+    "releaseDate": "2026-10-11",
+    "officialRepo": "https://github.com/2dust/v2rayN",
+    "downloadUrl": "https://github.com/2dust/v2rayN/releases/tag/7.25.6",
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC"
+    ],
+    "guideUrl": "/clients/downloads/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "v2rayng",
+    "name": "v2rayNG",
+    "core": "AndroidLibXrayLite / sing-box 兼容",
+    "platforms": [
+      "Android"
+    ],
+    "license": "开源 GPL-3.0",
+    "latestVersion": "2.3.15",
+    "releaseDate": "2026-11-01",
+    "officialRepo": "https://github.com/2dust/v2rayNG",
+    "downloadUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15",
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2"
+    ],
+    "guideUrl": "/clients/downloads/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "sing-box",
+    "name": "sing-box",
+    "core": "SagerNet 通用代理平台内核与客户端",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "tvOS"
+    ],
+    "license": "开源 GPL-3.0",
+    "latestVersion": "v1.14.9",
+    "releaseDate": "2026-12-11",
+    "officialRepo": "https://github.com/SagerNet/sing-box",
+    "downloadUrl": "https://github.com/SagerNet/sing-box/releases/tag/v1.14.9",
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC",
+      "AnyTLS",
+      "ShadowTLS"
+    ],
+    "guideUrl": "/clients/downloads/",
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "slug": "hiddify",
+    "name": "Hiddify",
+    "core": "基于 libbox / sing-box 跨平台客户端",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS"
+    ],
+    "license": "开源 GPL-3.0",
+    "latestVersion": "v5.9.15",
+    "releaseDate": "2026-11-19",
+    "officialRepo": "https://github.com/hiddify/hiddify-app",
+    "downloadUrl": "https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15",
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC"
+    ],
+    "guideUrl": "/clients/downloads/",
+    "verifiedDate": "2026-12-17"
+  }
+]

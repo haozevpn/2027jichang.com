@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SmartFinder from '../../../components/providers/SmartFinder';
+import { getActiveProviders, getActivePlans, type PlanRecord, type ProviderRecord } from '../../../lib/data';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+interface GuideConfig {
+  slug: string;
+  navId: string;
+  label: string;
+  title: string;
+  description: string;
+  directAnswer: string;
+  finderPreset: {
+    cycle: 'all' | 'monthly' | 'yearly' | 'one_time';
+    maxBudget: number;
+    minTraffic: number;
+  };
+  filterFn: (plan: PlanRecord, provider: ProviderRecord) => boolean;
+  principles: string[];
+}
+
+export function getStaticPaths() {
+  const configs: GuideConfig[] = [
+    {
+      slug: 'reliability',
+      navId: '03',
+      label: '稳定机场',
+      title: '稳定机场推荐指南：抗断网架构、退款承诺与月付避坑原则',
+      description: '如何判断并选购稳定机场？整理提供明确SLA/退款保障、多线IPLC/IEPL冗余架构及不限并发设备的建档套餐，提示避开已跑路高危服务。',
+      directAnswer: '真正的“稳定机场”没有单一跑分神话，而是通过：① 优先选择 IPLC/IEPL 物理内网专线或三网 BGP 多线冗余架构；② 新手阶段坚持纯月付试错、绝不轻信超长年付；③ 避开奈云/隐云等风险主体并配套主备双线方案实现高可用。',
+      finderPreset: { cycle: 'monthly', maxBudget: 0, minTraffic: 100 },
+      filterFn: (pl, pr) =>
+        !pl.isHistorical &&
+        pl.billingCycle === 'monthly' &&
+        (/IEPL|IPLC|Anycast|BGP/.test(pl.lineTypes.join(' ')) || /SLA|退款|老牌/.test(pr.summary)),
+      principles: [
+        '优先考察服务商是否提供清晰的退款条款（如灯塔机场 24 小时保障、边界云 3 天退款声明）或自研端容灾能力。',
+        '保留 1 家月付专线主力 + 1 家按量不限时备份服务商，避免单线维护或域名阻断期间彻底失联。',
+        '站内已确认跑路的“奈云”及同主体高危“隐云”已从正常筛选池彻底隔离，选购任何新服务前可先查风险存档。',
+      ],
+    },
+    {
+      slug: 'budget',
+      navId: '04',
+      label: '便宜机场',
+      title: '便宜机场推荐与低预算套餐盘点（月付 ¥6–¥15 档位实测对照）',
+      description: '汇总全库月付 ¥15 以内及年付折合 ¥7–¥10 的高性价比便宜机场套餐，如实披露暂无正规 ¥5 以下常规月付产品，严防超低价陷阱。',
+      directAnswer: '经对全库 45 家在售机场核对，当前常规月付最低门槛为 ¥6.00/月（九云机场 150GB、锦云 50GB、山海机场 45GB），不存在任何已核验的 ¥5 以下常规月付套餐；¥8–¥15 档位可覆盖极速cloud、青云梯、可达加速器、Lumina 与速界等 10 余家主流选项。',
+      finderPreset: { cycle: 'monthly', maxBudget: 15, minTraffic: 0 },
+      filterFn: (pl) =>
+        !pl.isHistorical &&
+        pl.priceCNY !== null &&
+        ((pl.billingCycle === 'monthly' && pl.priceCNY <= 15.5) ||
+          (pl.billingCycle === 'yearly' && (pl.monthlyEquivalentCNY ?? 99) <= 10)),
+      principles: [
+        '警惕“月付 1 元/5 元买几百 GB”的违规引流套路——物理跨境带宽采购存在刚性成本，过低报价往往伴随着重度超售或短命跑路风险。',
+        '注意区分“纯月付低价”（如九云 ¥6/月）与“年付折合月均”（如光年梯 ¥90/年折合 ¥7.5/月），后者需要一次性预付全年费用。',
+        '预算紧缩但使用频次极低的同学，亦可改看 30 款一次性不限时套餐以节省月度浪费。',
+      ],
+    },
+    {
+      slug: 'dedicated',
+      navId: '05',
+      label: '专线机场',
+      title: '专线机场推荐：IEPL 与 IPLC 物理内网专线服务套餐汇总',
+      description: '全面比较宣称采用 IPLC 或 IEPL 物理内网专线的机场套餐价格、流量配额、协议栈与独享带宽档位差异。',
+      directAnswer: 'IPLC 与 IEPL 跨境专线不经过常规公网国际出口拥塞队列，晚高峰抖动与丢包率通常优于普通公网直连。目前库内宣称提供 IEPL/IPLC 专线的在售月付套餐覆盖极连云(¥15.50起)、光年梯(¥18起)、大佬云(¥19.99起)、闪电鼠、榴莲云及花云(¥39起)等。',
+      finderPreset: { cycle: 'monthly', maxBudget: 0, minTraffic: 0 },
+      filterFn: (pl) => !pl.isHistorical && pl.lineTypes.some((l) => /IEPL|IPLC/.test(l)),
+      principles: [
+        '并非所有标注“IEPL 专线”的套餐体验都相同：同样是专线，月付 ¥15 档位与 ¥39–¥129 档位在节点单用户带宽冗余和超售比上差异极大。',
+        '若需真正独占公网 IP 与独立带宽，需关注类似光年梯 ¥680/月“独享私人专线”等明确写明独立物理资源的档位。',
+        '源数据中线路属性属于服务商官方宣传声称（尚未进行长期跨网电路级实测），强烈建议月付试错后确认本地宽带延迟表现。',
+      ],
+    },
+    {
+      slug: 'pay-as-you-go',
+      navId: '06',
+      label: '按量机场',
+      title: '按量付费机场推荐：一次性按量流量包与一元试用体验盘点',
+      description: '对比站内支持按量购买不限时流量包以及低价/免费试用的机场方案，适合备用防失联及极低频检索用户。',
+      directAnswer: '按量付费机场核心分为两类：① 极低门槛试错体验（如鲲鹏加速 ¥1.00 / 1GB 体验、大哥云限量试用）；② 30 款一次性购买、长期有效的按量流量包（最低山海机场 ¥45/100GB，九云 ¥50/200GB）。按量付费单位 GB 成本通常高于包月，但不存在到期清零浪费。',
+      finderPreset: { cycle: 'one_time', maxBudget: 0, minTraffic: 0 },
+      filterFn: (pl) => !pl.isHistorical && (pl.billingCycle === 'one_time' || pl.billingCycle === 'trial'),
+      principles: [
+        '计算公式差异：一次性按量包绝不可除以 12 折合月价，其实际消耗周期完全由您自己的用量决定。',
+        '非常适合作为“防失联备用气囊”，绑定在主力客户端的备用策略组中，主力出现波动时秒切使用。',
+        '所谓“永久有效”的寿命前提是该机场持续正常运营，请勿一次性囤积远超半年用量的超大额不限时包。',
+      ],
+    },
+    {
+      slug: 'no-expiry',
+      navId: '07',
+      label: '不限时机场',
+      title: '不限时流量机场推荐：全部 30 款永久有效流量包单价对照',
+      description: '完整收录 30 款在售一次性不限时机场套餐的总价、总 GB 容量、设备并发上限与每 GB 单位成本排行。',
+      directAnswer: '不限时流量套餐的核心价值在于“用完为止、跨月不清零”。全库 30 款不限时包总价跨越 ¥45（山海 100GB）至 ¥399（极连云 600GB），单价集中在 ¥0.198/GB（极速云机场 ¥99/500GB）至 ¥0.665/GB（极连云）之间。',
+      finderPreset: { cycle: 'one_time', maxBudget: 0, minTraffic: 0 },
+      filterFn: (pl) => !pl.isHistorical && pl.trafficCycle === 'lifetime_once',
+      principles: [
+        '如果您的每月稳定流量消耗超过 50GB，不限时包的单位成本通常比包月套餐贵 2–4 倍，包月更经济。',
+        '如果您的每月消耗不到 15GB（仅查文献、收发 Gmail、偶尔访问 GitHub），买一份 ¥45–¥99 的不限时包可用半年以上。',
+        '选购时请留意设备并发限制，部分品牌（如云图限 5 台、灯塔限 6 台）即使不限时也限制在线终端数量。',
+      ],
+    },
+    {
+      slug: 'high-traffic',
+      navId: '08',
+      label: '大流量机场',
+      title: '大流量机场推荐：500GB 至 1200GB 高配月付及年付超大流量分析',
+      description: '为 4K/8K 视频串流、跨境团队与高强度文件同步用户整理 500GB、600GB、1000GB 及 1200GB 大流量机场套餐单价矩阵。',
+      directAnswer: '当月度流量需求达到 500GB 以上时，规模效应会使每 GB 成本大幅摊薄至 ¥0.028–¥0.145/GB。全库共有超过 25 档 ≥500GB 套餐，涵盖极速云机场(500GB ¥15 / 1TB ¥28)、Lumina(800GB ¥35)、瞬云(600GB ¥55)、速界(600GB ¥55)及极连云(1TB ¥120.50)等。',
+      finderPreset: { cycle: 'monthly', maxBudget: 0, minTraffic: 500 },
+      filterFn: (pl) => !pl.isHistorical && (pl.trafficGB ?? 0) >= 400,
+      principles: [
+        '高码率 4K YouTube 视频约消耗 7–10 GB/小时，若每日观看 2 小时则月消耗超过 400GB，需预留节点倍率余量。',
+        '大流量极低价套餐（如 ¥15–¥35 享 500GB–1000GB）与高价 IEPL 专线（¥120+ 享 1000GB）在高峰期并发拥塞控制策略通常不同。',
+        '大流量用户务必核查客户端分流规则是否正确绕过国内网盘、系统镜像及 BT 下载流量，防止白白跑光代理配额。',
+      ],
+    },
+  ];
+
+  return configs.map((config) => ({
+    params: { slug: config.slug },
+    props: { config },
+  }));
+}
+
+const { config } = Astro.props as { config: GuideConfig };
+const activeProviders = getActiveProviders();
+const activePlans = getActivePlans();
+const providerMap = new Map(activeProviders.map((p) => [p.slug, p]));
+
+const matchedPlans = activePlans
+  .filter((pl) => {
+    const pr = providerMap.get(pl.providerSlug);
+    return pr ? config.filterFn(pl, pr) : false;
+  })
+  .sort((a, b) => (a.priceCNY ?? 9999) - (b.priceCNY ?? 9999));
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '机场推荐', path: '/recommend/' },
+    { name: config.label, path: `/guides/${config.slug}/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`${config.title} | LINKWISE连线指南`}
+  description={config.description}
+  canonicalPath={`/guides/${config.slug}/`}
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">
+          {config.navId} {config.label}
+        </span>
+        <span class="text-[var(--text-secondary)]">2026-12-17 核验数据专题</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">{config.title}</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        {config.description}
+      </p>
+    </header>
+
+    <!-- Answer-First 结论框 -->
+    <section class="rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-2">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">
+        DIRECT ANSWER · 本专题核心消费结论
+      </div>
+      <p class="text-sm sm:text-base font-medium m-0 leading-relaxed">{config.directAnswer}</p>
+    </section>
+
+    <!-- 消费决策准则 -->
+    <section class="lw-card p-5 space-y-2.5">
+      <h2 class="text-base font-extrabold m-0">选购与风控核心注意事项</h2>
+      <ul class="space-y-1.5 text-sm text-[var(--text-secondary)] list-disc pl-5 m-0">
+        {config.principles.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 符合该专题的全部真实在售套餐矩阵 -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-extrabold m-0">
+        符合“{config.label}”条件的在售套餐清单（共 {matchedPlans.length} 档）
+      </h2>
+      <div tabindex={0} role="region" aria-label={`${config.label} 套餐表`} class="lw-table-wrap">
+        <table class="lw-table">
+          <thead>
+            <tr>
+              <th>机场品牌</th>
+              <th>套餐名称</th>
+              <th>计费与流量周期</th>
+              <th>标牌价格</th>
+              <th>流量配额</th>
+              <th>每GB单价</th>
+              <th>线路 / 设备</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matchedPlans.slice(0, 40).map((pl) => (
+              <tr>
+                <th>
+                  <a href={`/providers/${pl.providerSlug}/`} class="font-bold text-[var(--text-primary)] hover:underline">
+                    {pl.providerName}
+                  </a>
+                </th>
+                <td>{pl.name}</td>
+                <td class="font-mono-num text-xs">
+                  {pl.billingCycle === 'monthly'
+                    ? '月付·每月重置'
+                    : pl.billingCycle === 'yearly'
+                    ? pl.trafficCycle === 'yearly_total'
+                      ? '年付·年总流量'
+                      : '年付·每月重置'
+                    : pl.billingCycle === 'one_time'
+                    ? '一次性·永久'
+                    : '试用'}
+                </td>
+                <td class="font-mono-num font-bold">{pl.priceRaw.split('（')[0]}</td>
+                <td class="font-mono-num">{pl.trafficRaw}</td>
+                <td class="font-mono-num font-bold text-[var(--accent-forest)]">
+                  {pl.pricePerGB !== null ? `¥${pl.pricePerGB.toFixed(4)}/GB` : '—'}
+                </td>
+                <td class="text-xs text-[var(--text-secondary)]">
+                  {pl.lineTypes.join('/')} · {pl.deviceLimitText}
+                </td>
+                <td>
+                  <a href={`/providers/${pl.providerSlug}/`} class="text-xs font-bold text-[var(--accent-forest)] underline">
+                    查看
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 预设交互选购器 -->
+    <section class="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
+      <h2 class="text-xl font-extrabold m-0">进一步结合个人条件微调过滤</h2>
+      <SmartFinder
+        client:visible
+        providers={activeProviders}
+        plans={activePlans}
+        initialCycle={config.finderPreset.cycle}
+        initialMaxBudget={config.finderPreset.maxBudget}
+        initialMinTraffic={config.finderPreset.minTraffic}
+      />
+    </section>
+  </div>
+</BaseLayout>

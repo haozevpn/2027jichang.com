@@ -1,0 +1,1136 @@
+[
+  {
+    "id": 1,
+    "question": "机场是什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 2,
+    "question": "机场和 VPN 有什么区别？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 3,
+    "question": "机场和梯子是一回事吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 4,
+    "question": "为什么很多人把机场叫做梯子？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 5,
+    "question": "科学上网工具是什么意思？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 6,
+    "question": "魔法上网工具是什么意思？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 7,
+    "question": "机场推荐应该看哪些因素？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 8,
+    "question": "2026 年还有稳定机场推荐吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 9,
+    "question": "新手怎么选择机场？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 10,
+    "question": "机场适合新手使用吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 11,
+    "question": "机场一般怎么使用？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 12,
+    "question": "机场订阅链接是什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 13,
+    "question": "机场订阅链接怎么导入 Clash？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 14,
+    "question": "机场订阅链接怎么导入 Shadowrocket？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 15,
+    "question": "机场订阅链接怎么导入 v2rayN？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 16,
+    "question": "机场订阅链接怎么导入 Stash？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 17,
+    "question": "机场订阅链接怎么导入 Quantumult X？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 18,
+    "question": "机场订阅链接怎么导入 sing-box？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 19,
+    "question": "Clash 机场推荐怎么选？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 20,
+    "question": "Shadowrocket 机场推荐怎么选？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 21,
+    "question": "小火箭机场推荐怎么选？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 22,
+    "question": "v2rayN 机场推荐怎么选？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 23,
+    "question": "安卓手机用什么机场客户端？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 24,
+    "question": "iPhone 用什么机场客户端？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 25,
+    "question": "Windows 电脑怎么用机场？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 26,
+    "question": "Mac 电脑怎么用机场？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 27,
+    "question": "机场节点是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 28,
+    "question": "机场节点倍率是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 29,
+    "question": "机场节点延迟怎么看？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 30,
+    "question": "机场节点速度怎么看？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 31,
+    "question": "机场节点越多越好吗？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 32,
+    "question": "机场节点地区怎么选？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 33,
+    "question": "香港节点适合什么场景？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 34,
+    "question": "台湾节点适合什么场景？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 35,
+    "question": "日本节点适合什么场景？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 36,
+    "question": "新加坡节点适合什么场景？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 37,
+    "question": "美国节点适合什么场景？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 38,
+    "question": "机场晚高峰卡顿正常吗？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 39,
+    "question": "机场晚高峰卡怎么办？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 40,
+    "question": "机场为什么白天快晚上慢？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 41,
+    "question": "机场速度慢是什么原因？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 42,
+    "question": "机场连不上是什么原因？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 43,
+    "question": "机场订阅链接失效怎么办？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 44,
+    "question": "机场节点全红怎么办？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 45,
+    "question": "机场显示超时怎么办？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 46,
+    "question": "Clash 导入订阅失败怎么办？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 47,
+    "question": "Shadowrocket 导入订阅失败怎么办？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 48,
+    "question": "v2rayN 连接失败怎么办？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 49,
+    "question": "机场流量用完了怎么办？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 50,
+    "question": "机场流量每月会重置吗？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 51,
+    "question": "机场流量倍率怎么计算？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 52,
+    "question": "机场套餐里的 100G 够用吗？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 53,
+    "question": "小流量用户适合买什么机场？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 54,
+    "question": "大流量用户适合买什么机场？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 55,
+    "question": "按量计费机场适合哪些人？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 56,
+    "question": "不限时机场是什么意思？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 57,
+    "question": "不限时机场和月付机场哪个好？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 58,
+    "question": "月付机场适合哪些用户？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 59,
+    "question": "季付机场划算吗？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 60,
+    "question": "年付机场值得买吗？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 61,
+    "question": "机场买月付还是年付？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 62,
+    "question": "机场可以长期使用吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 63,
+    "question": "便宜机场靠谱吗？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 64,
+    "question": "低价机场有什么风险？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 65,
+    "question": "便宜机场推荐看哪些指标？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 66,
+    "question": "高性价比机场怎么判断？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 67,
+    "question": "稳定机场推荐看什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 68,
+    "question": "专线机场是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 69,
+    "question": "IPLC 机场是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 70,
+    "question": "IEPL 机场是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 71,
+    "question": "中转机场是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 72,
+    "question": "直连机场是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 73,
+    "question": "专线机场和中转机场哪个好？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 74,
+    "question": "IPLC 和 IEPL 有什么区别？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 75,
+    "question": "直连机场和中转机场有什么区别？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 76,
+    "question": "专线机场为什么更贵？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 77,
+    "question": "普通用户有必要买专线机场吗？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 78,
+    "question": "机场能解锁 Netflix 吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 79,
+    "question": "机场能解锁 Disney+ 吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 80,
+    "question": "机场能看 YouTube 吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 81,
+    "question": "机场能用 TikTok 吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 82,
+    "question": "机场能用 ChatGPT 吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 83,
+    "question": "机场能用 Gemini 吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 84,
+    "question": "机场能用 Claude 吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 85,
+    "question": "ChatGPT 机场推荐怎么选？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 86,
+    "question": "流媒体解锁机场怎么选？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 87,
+    "question": "Netflix 机场推荐看什么？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 88,
+    "question": "TikTok 机场推荐看什么？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 89,
+    "question": "机场原生 IP 是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 90,
+    "question": "原生 IP 机场有什么用？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 91,
+    "question": "机场住宅 IP 是什么意思？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 92,
+    "question": "机场动态 IP 和静态 IP 有什么区别？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 93,
+    "question": "机场为什么有些节点不能看流媒体？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 94,
+    "question": "机场为什么有些节点不能用 AI 工具？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 95,
+    "question": "机场优惠码在哪里找？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 96,
+    "question": "机场折扣码怎么用？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 97,
+    "question": "机场优惠活动靠谱吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 98,
+    "question": "免费试用机场安全吗？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 99,
+    "question": "一元试用机场值得买吗？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 100,
+    "question": "机场试用应该测试什么？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 101,
+    "question": "机场购买前要注意什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 102,
+    "question": "机场跑路是什么意思？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 103,
+    "question": "怎么判断机场会不会跑路？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 104,
+    "question": "机场官网打不开怎么办？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 105,
+    "question": "机场客服联系不上怎么办？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 106,
+    "question": "机场订阅突然不能用了怎么办？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 107,
+    "question": "机场被封了怎么办？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 108,
+    "question": "机场换域名怎么办？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 109,
+    "question": "机场公告在哪里看？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 110,
+    "question": "机场备用官网有什么用？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 111,
+    "question": "机场导航是什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 112,
+    "question": "梯子导航是什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 113,
+    "question": "机场排行榜靠谱吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 114,
+    "question": "机场天梯榜靠谱吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 115,
+    "question": "2026 机场天梯榜怎么排名？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 116,
+    "question": "机场推荐榜单应该看哪些维度？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 117,
+    "question": "机场评测文章可信吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 118,
+    "question": "机场推荐知乎可信吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 119,
+    "question": "机场推荐 GitHub 可信吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 120,
+    "question": "机场推荐 Reddit 可信吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 121,
+    "question": "机场评测应该看速度还是稳定性？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 122,
+    "question": "机场评测应该看价格还是线路？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 123,
+    "question": "机场推荐里常见的坑有哪些？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 124,
+    "question": "机场新手最容易踩哪些坑？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 125,
+    "question": "机场套餐名字怎么看？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 126,
+    "question": "机场在线设备数是什么意思？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 127,
+    "question": "机场限制设备数量吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 128,
+    "question": "机场可以多人共用吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 129,
+    "question": "机场共享账号安全吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 130,
+    "question": "机场账号被封是什么原因？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 131,
+    "question": "机场订阅链接可以分享给别人吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 132,
+    "question": "机场订阅链接泄露怎么办？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 133,
+    "question": "机场是否支持 Clash Verge？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 134,
+    "question": "机场是否支持 Clash Meta？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 135,
+    "question": "机场是否支持 Mihomo？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 136,
+    "question": "机场是否支持 Shadowrocket？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 137,
+    "question": "机场是否支持 Quantumult X？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 138,
+    "question": "机场是否支持 Surge？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 139,
+    "question": "机场是否支持 Stash？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 140,
+    "question": "机场是否支持 v2rayN？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 141,
+    "question": "机场是否支持 v2rayNG？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 142,
+    "question": "机场是否支持 sing-box？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 143,
+    "question": "机场是否支持 Hiddify？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 144,
+    "question": "机场和代理有什么区别？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 145,
+    "question": "机场和节点订阅有什么区别？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 146,
+    "question": "机场订阅和代理软件是什么关系？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 147,
+    "question": "机场需要自己搭建吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 148,
+    "question": "自建节点和买机场哪个好？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 149,
+    "question": "机场适合外贸用户吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 150,
+    "question": "机场适合留学生吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 151,
+    "question": "机场适合程序员吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 152,
+    "question": "机场适合跨境电商吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 153,
+    "question": "机场适合刷短视频吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 154,
+    "question": "机场适合看流媒体吗？",
+    "category": "AI工具与流媒体解锁",
+    "mappedUrl": "/digital/ai/"
+  },
+  {
+    "id": 155,
+    "question": "机场适合打游戏吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 156,
+    "question": "游戏加速能用机场吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 157,
+    "question": "机场延迟低就一定快吗？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 158,
+    "question": "机场速度快就一定稳定吗？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 159,
+    "question": "机场节点丢包是什么意思？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 160,
+    "question": "机场测速怎么看才准确？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 161,
+    "question": "机场测速软件可信吗？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 162,
+    "question": "机场测速结果和实际体验为什么不一样？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 163,
+    "question": "机场推荐页面应该怎么对比套餐？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 164,
+    "question": "机场品牌页应该看哪些信息？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 165,
+    "question": "机场官网入口怎么辨别真假？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 166,
+    "question": "机场备用地址怎么保存？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 167,
+    "question": "机场购买后如何开始使用？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 168,
+    "question": "机场使用过程中需要注意什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 169,
+    "question": "机场长期使用怎么降低风险？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 170,
+    "question": "机场推荐 2026 应该怎么更新？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 171,
+    "question": "机场相关内容为什么需要经常更新？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 172,
+    "question": "机场品牌词落地页应该写哪些问题？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 173,
+    "question": "机场替代推荐是什么意思？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 174,
+    "question": "某个机场打不开时可以换什么？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 175,
+    "question": "某个机场跑路后怎么处理？",
+    "category": "故障排查与避坑",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 176,
+    "question": "机场导航页应该收录哪些内容？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 177,
+    "question": "梯子推荐页应该解决哪些问题？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 178,
+    "question": "科学上网工具推荐页应该写什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 179,
+    "question": "魔法上网工具推荐页应该写什么？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 180,
+    "question": "机场优惠码页面应该写哪些问题？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 181,
+    "question": "免费试用机场页面应该写哪些问题？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 182,
+    "question": "按量计费机场页面应该写哪些问题？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 183,
+    "question": "便宜机场推荐页面应该写哪些问题？",
+    "category": "套餐计费与优惠",
+    "mappedUrl": "/offers/"
+  },
+  {
+    "id": 184,
+    "question": "稳定机场推荐页面应该写哪些问题？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 185,
+    "question": "专线机场推荐页面应该写哪些问题？",
+    "category": "线路技术与参数",
+    "mappedUrl": "/academy/routes/"
+  },
+  {
+    "id": 186,
+    "question": "Clash 机场推荐页面应该写哪些问题？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 187,
+    "question": "Shadowrocket 机场推荐页面应该写哪些问题？",
+    "category": "客户端与订阅教程",
+    "mappedUrl": "/clients/downloads/"
+  },
+  {
+    "id": 188,
+    "question": "2026 梯子推荐页面应该写哪些问题？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  },
+  {
+    "id": 189,
+    "question": "2026 机场推荐页面应该写哪些问题？",
+    "category": "基础概念与选购决策",
+    "mappedUrl": "/help/"
+  }
+]

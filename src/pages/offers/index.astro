@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DiscountCalculator } from '../../components/calculators/AllCalculators';
+import { allCoupons, getActivePlans, getActiveProviders } from '../../lib/data';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const activePlans = getActivePlans();
+const activeProviders = getActiveProviders();
+const providerMap = new Map(activeProviders.map((p) => [p.slug, p]));
+const trialPlans = activePlans.filter((p) => p.billingCycle === 'trial');
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '机场优惠', path: '/offers/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="2026年12月机场优惠码、折扣码与一元试用体验汇总 | LINKWISE连线指南"
+  description="汇总极连云 JLY888、光年梯 GNT80、快狸 kl888、云界线 yjx888、速界 sujie888 等 11 家机场优惠码、多周期阶梯折扣及试用方案，并提供折后首单与续费均摊计算器。"
+  canonicalPath="/offers/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">10 机场优惠</span>
+        <span class="text-[var(--text-secondary)]">核验日 2026-12-17 · 区分首单优惠与续费原价</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">机场优惠码、阶梯折扣与试用体验汇总</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        优惠码能降低首单或单次试错成本，但需要注意区分“仅首单 8 折（如 yjx888）”与“长期循环折扣”及“年付特惠包除外条款”。以下信息均来自建档服务商公开说明，实际折减请在结算页实测确认。
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-extrabold m-0">已建档品牌优惠码与多周期折减台账 ({allCoupons.length} 条)</h2>
+      <div class="lw-table-wrap">
+        <table class="lw-table">
+          <thead>
+            <tr>
+              <th>机场品牌</th>
+              <th>优惠码</th>
+              <th>折扣描述</th>
+              <th>适用范围边界</th>
+              <th>有效期与核验</th>
+              <th>直达档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allCoupons.map((c) => {
+              const prov = providerMap.get(c.providerSlug);
+              return (
+                <tr>
+                  <th class="font-bold">{c.providerName}</th>
+                  <td class="font-mono-num font-extrabold text-[var(--accent-amber-ink)]">
+                    {c.code || '无需输码(自动阶梯)'}
+                  </td>
+                  <td class="font-medium">{c.description}</td>
+                  <td class="text-xs">{c.scope}</td>
+                  <td class="text-xs text-[var(--text-secondary)]">{c.validUntil}</td>
+                  <td class="whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <a href={`/providers/${c.providerSlug}/`} class="text-xs font-bold text-[var(--accent-forest)] underline">
+                        档案
+                      </a>
+                      {prov?.allowOutboundPromo && prov.registerUrl && (
+                        <a href={prov.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="text-xs font-semibold text-[var(--text-primary)] underline">
+                          官网
+                        </a>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-extrabold m-0">低价 / 免费试用体验条目 ({trialPlans.length} 项)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {trialPlans.map((t) => (
+          <div class="lw-card p-4 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-extrabold m-0">{t.providerName} · {t.name}</h3>
+              <p class="text-xs text-[var(--text-secondary)] mt-1 m-0">
+                {t.priceRaw} · {t.trafficRaw} · {t.featuresRaw}
+              </p>
+            </div>
+            <a href={`/providers/${t.providerSlug}/`} class="lw-btn-secondary !text-xs shrink-0">查看详情</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
+      <h2 class="text-xl font-extrabold m-0">在线折扣与续费均摊计算器</h2>
+      <DiscountCalculator client:visible coupons={allCoupons} plans={activePlans} />
+    </section>
+  </div>
+</BaseLayout>

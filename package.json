@@ -1,0 +1,42 @@
+{
+  "name": "linkwise",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "description": "LINKWISE 连线指南 — 机场推荐博客、机场套餐对比平台、消费决策指南与网络技术知识库",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "playwright test",
+    "content:bootstrap": "tsx scripts/bootstrap-content.ts",
+    "content:weekly": "tsx scripts/weekly-update.ts",
+    "seo:audit": "tsx scripts/seo-audit.ts",
+    "cloudflare:init": "tsx scripts/cloudflare-init.ts"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.2.5",
+    "@astrojs/react": "^4.2.2",
+    "@tailwindcss/vite": "^4.1.4",
+    "lucide-react": "^0.511.0",
+    "motion": "^12.9.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "pagefind": "^1.3.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "yaml": "^2.7.1"
+  }
+}

@@ -1,0 +1,577 @@
+{
+  "baselineDate": "2026-12-17",
+  "note": "2026-12-17 首次导入建立价格、优惠码与客户端基线快照。真实历史变更仅在 weekly-update.ts 检测到实际差异时追加记录。",
+  "providerSnapshots": [
+    {
+      "slug": "jilianyun",
+      "name": "极连云",
+      "status": "active_partner",
+      "minPureMonthlyCNY": 15.5,
+      "minMonthlyEquivalentCNY": 8,
+      "planCount": 6,
+      "couponCode": "JLY888",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "guangnianti",
+      "name": "光年梯",
+      "status": "active_partner",
+      "minPureMonthlyCNY": 18,
+      "minMonthlyEquivalentCNY": 7.5,
+      "planCount": 6,
+      "couponCode": "GNT80",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "kuaili",
+      "name": "快狸",
+      "status": "active_partner",
+      "minPureMonthlyCNY": 18,
+      "minMonthlyEquivalentCNY": 10,
+      "planCount": 5,
+      "couponCode": "kl888",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "dalaoyun",
+      "name": "大佬云",
+      "status": "active_partner",
+      "minPureMonthlyCNY": 19.99,
+      "minMonthlyEquivalentCNY": 8,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "sujie",
+      "name": "速界",
+      "status": "active_partner",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 7.5,
+      "planCount": 5,
+      "couponCode": "sujie888",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "shunyun",
+      "name": "瞬云",
+      "status": "active_partner",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 8.25,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "huanqiuti",
+      "name": "环球梯",
+      "status": "active_partner",
+      "minPureMonthlyCNY": 19,
+      "minMonthlyEquivalentCNY": 8,
+      "planCount": 3,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "shenxing",
+      "name": "神行加速",
+      "status": "active_partner",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": 1.66,
+      "planCount": 3,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "guangsuyun",
+      "name": "光速云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 8.25,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "quanqiuyun",
+      "name": "全球云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 20,
+      "minMonthlyEquivalentCNY": 20,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "shanshuiyun",
+      "name": "山水云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 14.99,
+      "minMonthlyEquivalentCNY": 14.99,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "yingzi",
+      "name": "影子VPN",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 18.8,
+      "minMonthlyEquivalentCNY": 18.8,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "bianjieyun",
+      "name": "边界云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 22,
+      "minMonthlyEquivalentCNY": 12.33,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "jisuyun",
+      "name": "极速云机场",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 8.25,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "duolaameng",
+      "name": "哆啦A梦",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 10,
+      "minMonthlyEquivalentCNY": 10,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "miaomiaoyun",
+      "name": "秒秒云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 14,
+      "minMonthlyEquivalentCNY": 14,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "feimaoyun",
+      "name": "飞猫云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 25,
+      "minMonthlyEquivalentCNY": 7,
+      "planCount": 6,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "liulianyun",
+      "name": "榴莲云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": 2,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "huanyuyun",
+      "name": "寰宇云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 7.42,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "yunjiexian",
+      "name": "云界线",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 19.88,
+      "minMonthlyEquivalentCNY": 8,
+      "planCount": 4,
+      "couponCode": "yjx888",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "lumina",
+      "name": "Lumina",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 10,
+      "minMonthlyEquivalentCNY": 10,
+      "planCount": 3,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "lingmao",
+      "name": "灵猫网络",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 7.08,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "bianyuanjiedian",
+      "name": "边缘节点",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 16,
+      "minMonthlyEquivalentCNY": 9,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "longmaoyun",
+      "name": "龙猫云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 15,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "feiniaoyun",
+      "name": "飞鸟机场",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 15,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "jinyun",
+      "name": "锦云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 6,
+      "minMonthlyEquivalentCNY": 6,
+      "planCount": 3,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "shandianshu",
+      "name": "闪电鼠",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 19.88,
+      "minMonthlyEquivalentCNY": 8,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "xingdaomeng",
+      "name": "星岛梦",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 16,
+      "minMonthlyEquivalentCNY": 16,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "edge-x",
+      "name": "Edge-X",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 16.8,
+      "minMonthlyEquivalentCNY": 16.8,
+      "planCount": 4,
+      "couponCode": "xk808",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "nicejiasu",
+      "name": "Nice加速",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 20,
+      "minMonthlyEquivalentCNY": 10,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "xundavpn",
+      "name": "迅达VPN",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 15,
+      "minMonthlyEquivalentCNY": 15,
+      "planCount": 3,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "kedajiasuqi",
+      "name": "可达加速器",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 10,
+      "minMonthlyEquivalentCNY": 10,
+      "planCount": 3,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "qingyunti",
+      "name": "青云梯",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 8,
+      "minMonthlyEquivalentCNY": 8,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "dageyun",
+      "name": "大哥云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 19.9,
+      "minMonthlyEquivalentCNY": 19.9,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "lizione",
+      "name": "LiZione",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 10,
+      "minMonthlyEquivalentCNY": 10,
+      "planCount": 3,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "99ba",
+      "name": "99吧",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 14.9,
+      "minMonthlyEquivalentCNY": 7.5,
+      "planCount": 4,
+      "couponCode": "2026-99",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "yuntujichang",
+      "name": "云图机场",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 20,
+      "minMonthlyEquivalentCNY": 20,
+      "planCount": 5,
+      "couponCode": "yt88",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "shanhai",
+      "name": "山海机场",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 6,
+      "minMonthlyEquivalentCNY": 6,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "dengta",
+      "name": "灯塔机场",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 22,
+      "minMonthlyEquivalentCNY": 16.58,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "jisucloud",
+      "name": "极速cloud",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 8.9,
+      "minMonthlyEquivalentCNY": 8.9,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "kexinyun",
+      "name": "可信云",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 16,
+      "minMonthlyEquivalentCNY": 8,
+      "planCount": 5,
+      "couponCode": "kxy80",
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "huayun",
+      "name": "花云 (FlowerCloud)",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 39,
+      "minMonthlyEquivalentCNY": 10.67,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "pinhaolian",
+      "name": "拼好连 (Runway Cloud)",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 9.9,
+      "minMonthlyEquivalentCNY": 9.9,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "kunpeng",
+      "name": "鲲鹏加速",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 12,
+      "minMonthlyEquivalentCNY": 12,
+      "planCount": 5,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "jiuyun",
+      "name": "九云机场",
+      "status": "active_catalog",
+      "minPureMonthlyCNY": 6,
+      "minMonthlyEquivalentCNY": 6,
+      "planCount": 4,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "ermaoyun",
+      "name": "二猫云",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "firefly",
+      "name": "firefly",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "wuyoulink",
+      "name": "无忧链接",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "liyun",
+      "name": "鲤云",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "weifeng",
+      "name": "微风网络",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "u1s1",
+      "name": "U1S1",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "xiongmao",
+      "name": "熊猫",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "langwang",
+      "name": "浪网",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "kuajieyun",
+      "name": "跨界云",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "weituyun",
+      "name": "唯兔云",
+      "status": "unverified_pending",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 0,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "naiyun",
+      "name": "奈云",
+      "status": "defunct",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 1,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    },
+    {
+      "slug": "yinyun",
+      "name": "隐云",
+      "status": "high_risk",
+      "minPureMonthlyCNY": null,
+      "minMonthlyEquivalentCNY": null,
+      "planCount": 1,
+      "couponCode": null,
+      "recordedAt": "2026-12-17"
+    }
+  ],
+  "priceChanges": []
+}

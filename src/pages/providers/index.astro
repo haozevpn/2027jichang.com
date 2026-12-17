@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  allProviders,
+  getPartnerProviders,
+  getActiveProviders,
+  getPendingProviders,
+  getRiskProviders,
+} from '../../lib/data';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+
+const partners = getPartnerProviders();
+const allActive = getActiveProviders();
+const nonPartnerActive = allActive.filter((p) => p.serviceStatus === 'active_catalog');
+const pendingList = getPendingProviders();
+const riskList = getRiskProviders();
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '机场大全', path: '/providers/' },
+  ]),
+  buildItemListSchema(
+    'LINKWISE 机场品牌全量建档索引',
+    allActive.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
+  ),
+];
+---
+
+<BaseLayout
+  title="机场大全与全部建档品牌索引(57家核验状态) | LINKWISE连线指南"
+  description={`LINKWISE 连线指南完整收录 ${allProviders.length} 家机场品牌档案：固定前 8 位合作品牌披露、${nonPartnerActive.length} 家固定随机种子排序在售机场、${pendingList.length} 家待补全品牌与 ${riskList.length} 家跑路高危隔离档案。`}
+  canonicalPath="/providers/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-10">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">09 机场大全</span>
+        <span class="text-[var(--text-secondary)]">建档总量 {allProviders.length} 家 · 核验日 2026-12-17</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">全站机场品牌档案与服务状态索引</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        本页面严格遵循商业展示与独立目录分离规范：1–8 位为固定合作展示位；第 9–45 位为已核对完整套餐的其余正常品牌，采用固定随机种子（<code class="font-mono-num">20261217</code>）静态稳定排列，刷新页面不会随机跳变；仅有链接缺套餐资料的 {pendingList.length} 家暂缓推广外链；已跑路或高危品牌彻底隔离禁推。
+      </p>
+    </header>
+
+    <!-- 一、固定合作展示 8 家 -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">一、重点合作展示机场（固定顺序 1–8，商业合作披露）</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {partners.map((p) => (
+          <div class="lw-card p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <img src={p.logo} alt={p.name} width={48} height={48} class="w-12 h-12 rounded-lg object-cover border border-[var(--border-hairline)] shrink-0 bg-white" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono-num text-xs font-bold bg-[var(--accent-amber-soft)] text-[var(--accent-amber-ink)] px-1.5 py-0.5 rounded">
+                      合作 #{p.partnerRank}
+                    </span>
+                    <h3 class="text-base font-extrabold m-0">
+                      <a href={`/providers/${p.slug}/`} class="text-[var(--text-primary)] no-underline hover:underline">{p.name}</a>
+                    </h3>
+                  </div>
+                  <span class="font-mono-num text-xs font-bold text-[var(--accent-forest)]">
+                    {p.minPureMonthlyCNY ? `¥${p.minPureMonthlyCNY}/月起` : '见详情'}
+                  </span>
+                </div>
+                <p class="text-xs text-[var(--text-secondary)] mt-1.5 m-0 line-clamp-2">{p.summary}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-hairline)] text-xs">
+              <span class="font-mono-num text-[var(--text-secondary)]">{p.lineTypes.join(' / ')} · {p.planCount} 档</span>
+              <div class="flex items-center gap-2">
+                <a href={`/providers/${p.slug}/`} class="lw-btn-secondary !py-1 !px-2.5 !text-xs">档案详情</a>
+                {p.allowOutboundPromo && p.registerUrl && (
+                  <a href={p.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="lw-btn-primary !py-1 !px-2.5 !text-xs">
+                    注册官网
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 二、其余在售目录 37 家（固定种子排列） -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">二、常规在售机场目录（共 {nonPartnerActive.length} 家 · 固定种子静默排序）</h2>
+      <div class="lw-table-wrap">
+        <table class="lw-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>机场品牌</th>
+              <th>线路宣传</th>
+              <th>纯月付最低</th>
+              <th>最低每GB</th>
+              <th>设备限制</th>
+              <th>按量包</th>
+              <th>档案页</th>
+            </tr>
+          </thead>
+          <tbody>
+            {nonPartnerActive.map((p, idx) => (
+              <tr>
+                <td class="font-mono-num text-xs text-[var(--text-secondary)]">{String(idx + 9).padStart(2, '0')}</td>
+                <th>
+                  <a href={`/providers/${p.slug}/`} class="flex items-center gap-2 text-[var(--text-primary)] no-underline hover:underline">
+                    <img src={p.logo} alt={p.name} width={24} height={24} loading="lazy" class="w-6 h-6 rounded object-cover border border-[var(--border-hairline)] bg-white" />
+                    <span>{p.name}</span>
+                  </a>
+                </th>
+                <td class="text-xs">{p.lineTypes.join(' / ')}</td>
+                <td class="font-mono-num font-bold">
+                  {p.minPureMonthlyCNY !== null ? `¥${p.minPureMonthlyCNY.toFixed(2)}/月` : '—'}
+                </td>
+                <td class="font-mono-num text-[var(--accent-forest)] font-bold">
+                  {p.minPricePerGB !== null ? `¥${p.minPricePerGB.toFixed(3)}` : '—'}
+                </td>
+                <td class="text-xs">{p.deviceLimitText}</td>
+                <td class="text-xs font-mono-num">{p.hasPayAsYouGo ? '有不限时包' : '无'}</td>
+                <td>
+                  <a href={`/providers/${p.slug}/`} class="text-xs font-bold text-[var(--accent-forest)] underline">
+                    查看 ({p.planCount}档)
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 三、待补全核验（暂缓开放推广入口） -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">三、资料待补充品牌（共 {pendingList.length} 家 · 暂缓开放推广链接）</h2>
+      <p class="text-xs text-[var(--text-secondary)] m-0">
+        根据第 13 节核验标准，以下品牌仅在原始链接清单中记录名称与入口，尚未获得完整套餐价目与服务状态核验，故在本站暂停一切外部推广跳转按钮，仅保留信息档案入口。
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        {pendingList.map((p) => (
+          <a href={`/providers/${p.slug}/`} class="lw-card p-3 no-underline hover:border-[var(--border-strong)]">
+            <div class="text-sm font-bold text-[var(--text-primary)]">{p.name}</div>
+            <div class="text-[11px] font-mono-num text-[var(--text-secondary)] mt-1">状态：待补充核验</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 四、高危与已跑路品牌风险归档 -->
+    <section id="risk-archive" class="space-y-4">
+      <h2 class="text-xl font-extrabold text-[var(--danger-ink)] m-0">
+        四、风险与跑路预警归档（共 {riskList.length} 家 · 禁止购买）
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {riskList.map((p) => (
+          <div class="rounded-xl border-2 border-[var(--danger-ink)]/50 bg-[var(--danger-soft)] p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-[var(--danger-ink)] m-0">{p.name}</h3>
+              <span class="font-mono-num text-xs font-bold bg-[var(--danger-ink)] text-white px-2 py-0.5 rounded">
+                {p.serviceStatus === 'defunct' ? '已确认跑路' : '高危预警'}
+              </span>
+            </div>
+            <p class="text-xs text-[var(--text-primary)] m-0 leading-relaxed">{p.summary}</p>
+            <a href={`/providers/${p.slug}/`} class="inline-block text-xs font-bold text-[var(--danger-ink)] underline">
+              查阅历史存档详情（已禁止外链购买） →
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+import { OPEN_INDEX_NAV, SITE_CONFIG } from '../../config/site';
+import BrandMark from './BrandMark.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const normalizedPath = currentPath === '/' ? '/' : currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+
+function isNavActive(href: string): boolean {
+  if (normalizedPath === href) return true;
+  if (href === '/providers/' && normalizedPath.startsWith('/providers/')) return true;
+  if (href === '/tools/' && normalizedPath.startsWith('/tools/')) return true;
+  return false;
+}
+---
+
+<header class="border-b border-[var(--border-strong)] bg-[var(--bg-surface)]">
+  <!-- 顶部品牌工具栏：保留 Logo、全站搜索触发按钮与主题切换 -->
+  <div class="lw-container py-3 flex flex-wrap items-center justify-between gap-3">
+    <BrandMark />
+
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <button
+        type="button"
+        data-open-search
+        class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent-amber)] transition-colors cursor-pointer"
+        aria-label="打开全站搜索 (快捷键 Ctrl+K 或 Cmd+K)"
+      >
+        <svg class="w-4 h-4 text-[var(--text-secondary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span>全站搜索</span>
+        <kbd class="hidden sm:inline-block rounded bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-1.5 py-0.5 text-[11px] font-mono-num text-[var(--text-secondary)]">
+          ⌘K
+        </kbd>
+      </button>
+
+      <ThemeSwitch />
+    </div>
+  </div>
+
+  <!-- 全展开索引式导航（Open Index Navigation）：石墨黑底、白色文字、20 入口平级直接铺开，无一二级折叠与隐藏菜单 -->
+  <nav
+    aria-label="全站20项平级索引导航"
+    class="bg-[#20221F] text-[#F7F5EF] border-t border-[#383B35]"
+  >
+    <div class="lw-container py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#383B35] text-[11px] text-[#A9ACA5]">
+        <span class="font-mono-num uppercase tracking-wider">
+          OPEN INDEX NAVIGATION · 20 项全展开平级检索目录
+        </span>
+        <span class="font-mono-num">
+          资料核验基线：{SITE_CONFIG.verifiedDate}
+        </span>
+      </div>
+
+      <ul class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-10 gap-1.5 list-none m-0 p-0">
+        {OPEN_INDEX_NAV.map((item) => {
+          const active = isNavActive(item.href);
+          return (
+            <li class="min-w-0">
+              <a
+                href={item.href}
+                class="lw-open-nav-link"
+                aria-current={active ? 'page' : undefined}
+              >
+                <span class="truncate">{item.label}</span>
+                <span class="font-mono-num text-[10px] opacity-60 shrink-0">{item.id}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </nav>
+</header>

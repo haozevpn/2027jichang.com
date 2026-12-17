@@ -1,0 +1,203 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { SITE_CONFIG } from '../config/site';
+import { buildCanonicalUrl, buildOrganizationSchema } from '../lib/seo';
+import { getActiveProviders, allClients, allArticleTasks } from '../lib/data';
+import { OPEN_INDEX_NAV } from '../config/site';
+import OpenIndexNav from '../components/open-navigation/OpenIndexNav.astro';
+import CommandSearchModal, { type SearchIndexItem } from '../components/command-search/CommandSearchModal';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  omitCanonical?: boolean;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  showReadingProgress?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  omitCanonical = false,
+  ogType = 'website',
+  noindex = false,
+  schemas = [],
+  showReadingProgress = false,
+} = Astro.props;
+
+const canonicalUrl = buildCanonicalUrl(canonicalPath);
+const orgSchema = buildOrganizationSchema();
+const allSchemas = [orgSchema, ...schemas];
+
+// 构造轻量级全站快速检索目录（供离线/dev/快速导航弹窗使用，正式构建叠加 Pagefind 全文搜索）
+const searchItems: SearchIndexItem[] = [
+  ...OPEN_INDEX_NAV.map((n) => ({
+    type: 'nav' as const,
+    title: `${n.id} ${n.label}`,
+    subtitle: `站内核心频道 · ${n.href}`,
+    url: n.href,
+    tags: [n.label],
+  })),
+  ...getActiveProviders().map((p) => ({
+    type: 'provider' as const,
+    title: p.name,
+    subtitle: `${p.lineTypes.join('/')} · ${p.minPureMonthlyCNY ? `月付¥${p.minPureMonthlyCNY}起` : '见套餐表'} · ${p.couponCode ? `优惠码 ${p.couponCode}` : '无优惠码'}`,
+    url: `/providers/${p.slug}/`,
+    tags: [p.slug, ...p.lineTypes, ...p.protocols],
+  })),
+  ...allClients.map((c) => ({
+    type: 'client' as const,
+    title: `${c.name} (${c.latestVersion})`,
+    subtitle: `${c.platforms.join(' / ')} · ${c.core}`,
+    url: c.guideUrl,
+    tags: c.platforms,
+  })),
+  ...[
+    { name: '机场智能选购器', desc: '按预算、流量、周期与设备数过滤', url: '/tools/finder/' },
+    { name: '机场套餐对比器', desc: '同时对比 2–4 个真实套餐与单价', url: '/tools/compare/' },
+    { name: '流量消耗计算器', desc: '估算视频、AI与远程办公月消耗GB', url: '/tools/traffic/' },
+    { name: '优惠码价格计算器', desc: '计算首单8折与阶梯折扣实付金额', url: '/tools/discount/' },
+    { name: '每GB流量成本计算器', desc: '区分月付/年付/不限时核实每GB成本', url: '/tools/unit-cost/' },
+    { name: '年度订阅费用计算器', desc: '对照月付×12、年付与阶梯年总费用', url: '/tools/annual-cost/' },
+    { name: '文件传输时间计算器', desc: '按有效带宽估算GB级传输耗时', url: '/tools/transfer/' },
+    { name: '网络延迟记录工具', desc: '记录本地HTTP基准RTT与局限说明', url: '/tools/latency/' },
+  ].map((t) => ({
+    type: 'tool' as const,
+    title: t.name,
+    subtitle: t.desc,
+    url: t.url,
+  })),
+  ...allArticleTasks
+    .filter((t) => t.disposition === 'standalone_article')
+    .slice(0, 40)
+    .map((a) => ({
+      type: 'article' as const,
+      title: a.publishTitle,
+      subtitle: `${a.group} · 关键词: ${a.keyword}`,
+      url: a.targetUrl,
+      tags: [a.keyword, ...a.secondaryKeywords],
+    })),
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var m = localStorage.getItem('color-scheme');
+        if (m === 'light' || m === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', m);
+        }
+      } catch (e) {}
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <meta
+        name="robots"
+        content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      />
+    )}
+
+    {SITE_CONFIG.bingVerification && <meta name="msvalidate.01" content={SITE_CONFIG.bingVerification} />}
+    {SITE_CONFIG.googleVerification && (
+      <meta name="google-site-verification" content={SITE_CONFIG.googleVerification} />
+    )}
+
+    <link rel="sitemap" type="application/xml" title="Sitemap" href={`${SITE_CONFIG.siteUrl}/sitemap.xml`} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE_CONFIG.brandEn} ${SITE_CONFIG.brandCn} RSS`}
+      href={`${SITE_CONFIG.siteUrl}/rss.xml`}
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs Context Summary"
+      href={`${SITE_CONFIG.siteUrl}/llms.txt`}
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={`${SITE_CONFIG.brandEn} ${SITE_CONFIG.brandCn}`} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={`${SITE_CONFIG.siteUrl}/images/og-cover.svg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {allSchemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <ClientRouter />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[#20221F] focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-[#FFBE36]"
+    >
+      跳至正文内容
+    </a>
+
+    {showReadingProgress && (
+      <div
+        id="lw-reading-progress"
+        aria-hidden="true"
+        class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none"
+      >
+        <div
+          id="lw-reading-progress-bar"
+          class="h-full w-0 bg-[var(--accent-amber)] transition-[width] duration-75"
+        />
+      </div>
+    )}
+
+    <OpenIndexNav currentPath={canonicalPath} />
+
+    <main id="main-content" class="min-h-[60vh]" data-pagefind-body>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <CommandSearchModal client:load items={searchItems} />
+
+    {showReadingProgress && (
+      <script>
+        function updateReadingProgress() {
+          const bar = document.getElementById('lw-reading-progress-bar');
+          if (!bar) return;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          bar.style.width = `${pct.toFixed(1)}%`;
+        }
+        if (!(window as any).__lwProgressBound) {
+          (window as any).__lwProgressBound = true;
+          window.addEventListener('scroll', updateReadingProgress, { passive: true });
+          document.addEventListener('astro:page-load', updateReadingProgress);
+        }
+        updateReadingProgress();
+      </script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPartnerProviders } from '../../lib/data';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const partners = getPartnerProviders();
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '商业合作披露', path: '/disclosure/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="商业合作与推广链接披露 | LINKWISE连线指南"
+  description="完整披露 LINKWISE 的重点合作品牌固定展示顺序、推广外链属性(rel=sponsored)以及客观排序零干预原则。"
+  canonicalPath="/disclosure/"
+  schemas={schemas}
+>
+  <div class="lw-container py-10 max-w-4xl space-y-6">
+    <h1 class="text-3xl font-extrabold m-0">商业合作与推广链接透明披露</h1>
+    <div class="lw-card p-5 space-y-4 text-sm text-[var(--text-secondary)] leading-relaxed">
+      <p class="m-0">
+        为维持站点基础设施、自动化数据核验脚本与开源工具的长期运营，LINKWISE 部分机场品牌入驻页面及官网直达按钮包含推广邀请参数（外链均严格附加 <code class="font-mono-num">rel="sponsored nofollow noopener noreferrer"</code> 属性）。
+      </p>
+      <h2 class="text-base font-extrabold text-[var(--text-primary)] m-0">固定合作展示名单（1–8 席位）</h2>
+      <p class="m-0 font-mono-num text-xs bg-[var(--bg-subtle)] p-3 rounded">
+        {partners.map((p) => `${p.partnerRank}. ${p.name}`).join(' · ')}
+      </p>
+      <p class="m-0">
+        上述顺序仅为合作展示协议序位，<strong>不代表任何独立性能评测名次</strong>。其余 37 家完整建档正常在售品牌按固定种子（20261217）静止展示；风险隔离品牌（奈云、隐云）与未核验品牌（10 家）已全面禁用商业推广按钮。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import { SITE_CONFIG, OPEN_INDEX_NAV } from '../config/site';
+import BrandMark from './open-navigation/BrandMark.astro';
+---
+
+<footer class="mt-16 border-t-2 border-[var(--text-primary)] bg-[#20221F] text-[#F7F5EF]">
+  <div class="lw-container py-12 space-y-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#383B35]">
+      <div class="md:col-span-5 space-y-3">
+        <div class="inline-block bg-[#F7F5EF] text-[#20221F] px-3 py-2 rounded-lg">
+          <BrandMark compact />
+        </div>
+        <p class="text-sm text-[#D0CFC7] max-w-md m-0">
+          {SITE_CONFIG.brandEn} {SITE_CONFIG.brandCn}专注机场套餐消费账本对比、计费周期防坑、客户端版本实测核验与跨境网络工程科普。
+          当前数据核验日期：<span class="font-mono-num text-[#FFBE36]">{SITE_CONFIG.verifiedDate}</span>。
+        </p>
+        <p class="text-xs text-[#A9ACA5] m-0 leading-relaxed">
+          商业透明声明：首页“八大重点合作品牌”席位为固定合作展示（非独立测速排名）；客观价格排序、筛选与对比工具严格依据公开套餐数值计算，不受推广费影响。未完成服务核验的品牌已暂缓推广入口。
+        </p>
+      </div>
+
+      <div class="md:col-span-4 space-y-2.5">
+        <h2 class="text-xs font-mono-num uppercase tracking-wider text-[#FFBE36] m-0">
+          核心消费专题与工具入口
+        </h2>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs list-none m-0 p-0">
+          {OPEN_INDEX_NAV.slice(0, 12).map((nav) => (
+            <li>
+              <a href={nav.href} class="text-[#D0CFC7] hover:text-[#FFBE36] transition-colors no-underline">
+                {nav.id} {nav.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5">
+        <h2 class="text-xs font-mono-num uppercase tracking-wider text-[#FFBE36] m-0">
+          编辑合规、披露与站点索引
+        </h2>
+        <ul class="space-y-2 text-xs list-none m-0 p-0">
+          <li><a href="/about/" class="text-[#D0CFC7] hover:text-[#FFBE36] no-underline">关于我们与品牌定位</a></li>
+          <li><a href="/editorial-policy/" class="text-[#D0CFC7] hover:text-[#FFBE36] no-underline">编辑与数据核验原则</a></li>
+          <li><a href="/disclosure/" class="text-[#D0CFC7] hover:text-[#FFBE36] no-underline">商业合作与推广链接披露</a></li>
+          <li><a href="/privacy/" class="text-[#D0CFC7] hover:text-[#FFBE36] no-underline">隐私政策与免责声明</a></li>
+          <li><a href="/contact/" class="text-[#D0CFC7] hover:text-[#FFBE36] no-underline">联系方式与更正反馈</a></li>
+          <li class="pt-1 flex flex-wrap gap-3 font-mono-num text-[11px] text-[#A9ACA5]">
+            <a href="/sitemap.xml" class="hover:text-[#FFBE36] no-underline">sitemap.xml</a>
+            <a href="/rss.xml" class="hover:text-[#FFBE36] no-underline">rss.xml</a>
+            <a href="/llms.txt" class="hover:text-[#FFBE36] no-underline">llms.txt</a>
+            <a href="/robots.txt" class="hover:text-[#FFBE36] no-underline">robots.txt</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#A9ACA5] font-mono-num">
+      <span>© 2026 {SITE_CONFIG.brandEn} {SITE_CONFIG.brandCn} · {SITE_CONFIG.taglineEn}</span>
+      <span>静态构建（Astro Static + Pagefind）· 请理性按月试错 · 严禁用于违法用途</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,102 @@
+name: LINKWISE 每周自动化运营与审核流
+
+on:
+  schedule:
+    # UTC 每周一 01:00 = 北京时间 (Asia/Shanghai) 每周一 09:00
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '仅试运行并输出周报，不创建变更 PR'
+        required: false
+        default: 'false'
+
+# 禁止多个内容更新任务同时并发运行
+concurrency:
+  group: linkwise-weekly-content
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-content-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: 安装锁定依赖
+        run: npm ci
+
+      - name: 安装 Playwright Chromium (用于功能冒烟测试)
+        run: npx playwright install --with-deps chromium
+
+      - name: 运行每周选题研究、数据核验与周报构建
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://2027jichang.com' }}
+          AI_API_BASE_URL: ${{ vars.AI_API_BASE_URL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            npm run content:weekly -- --dry-run
+          else
+            npm run content:weekly
+          fi
+
+      - name: 校验静态构建与 SEO 审计
+        run: |
+          npm run check
+          npm run build
+          npm run seo:audit
+          npx tsx scripts/validate-content.ts
+          npx tsx scripts/check-links.ts
+
+      - name: 执行 Playwright 端到端功能验收
+        run: npm run test
+
+      - name: 创建内容更新审核 Pull Request (默认 requireReview=true 不直接覆盖 main)
+        if: github.event.inputs.dry_run != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(content): 每周机场资料核验与运营更新报告'
+          branch: 'chore/weekly-update'
+          delete-branch: true
+          title: '每周运营更新：机场价格/客户端核验与内容审核队列'
+          body: |
+            本 PR 由 `.github/workflows/weekly-content.yml` 在北京时间每周一上午 09:00 自动生成。
+            - 已通过 `npm run check`、`npm run build`、`npm run seo:audit` 与 `npm run test`。
+            - 请审核 `reports/weekly/` 最新运营周报、套餐价格变化与新增文章后再合并至 `main` 分支，由 Cloudflare Pages 自动构建部署。
+
+  notify-indexnow-after-merge:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: 生产部署成功后推送变更 URL 至 IndexNow
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ -n "$INDEXNOW_KEY" ] && [ -n "$SITE_URL" ]; then
+            npx tsx scripts/indexnow.ts
+          else
+            echo "未配置 SITE_URL 或 INDEXNOW_KEY，跳过实网推送。"
+          fi

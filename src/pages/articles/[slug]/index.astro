@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../../components/article/ArticleLayout.astro';
+import ArticleTopologyDiagram from '../../../components/article/ArticleTopologyDiagram.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('articles');
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\.mdx?$/, '') },
+    props: { post, allPosts: posts },
+  }));
+}
+
+const { post, allPosts } = Astro.props;
+const { Content, headings } = await render(post);
+const slug = post.id.replace(/\.mdx?$/, '');
+
+// 找同分组或邻近文章作延伸阅读
+const adjacent = allPosts
+  .filter((p) => p.id !== post.id && !p.data.noindex && p.data.group === post.data.group)
+  .slice(0, 4)
+  .map((p) => ({
+    title: p.data.title,
+    url: `/articles/${p.id.replace(/\.mdx?$/, '')}/`,
+    group: p.data.group,
+  }));
+---
+
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  group={post.data.group}
+  category={post.data.category}
+  keyword={post.data.keyword}
+  publishedAt={post.data.publishedAt}
+  updatedAt={post.data.updatedAt}
+  verifiedDate={post.data.verifiedDate}
+  directAnswer={post.data.directAnswer}
+  relatedProviders={post.data.relatedProviders}
+  headings={headings}
+  faqs={post.data.faqs}
+  sources={post.data.sources}
+  canonicalPath={`/articles/${slug}/`}
+  noindex={post.data.noindex}
+  adjacentArticles={adjacent}
+>
+  <Content components={{ ArticleTopologyDiagram }} />
+</ArticleLayout>

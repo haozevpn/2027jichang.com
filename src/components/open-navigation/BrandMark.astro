@@ -1,0 +1,38 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a
+  href="/"
+  class="inline-flex items-center gap-2.5 text-decoration-none group focus-visible:outline-2 focus-visible:outline-[var(--accent-amber)]"
+  aria-label="LINKWISE 连线指南 首页"
+>
+  <svg
+    viewBox="0 0 64 64"
+    width={compact ? 34 : 40}
+    height={compact ? 34 : 40}
+    class="shrink-0 rounded-lg border border-[var(--border-strong)] transition-transform duration-200 group-hover:scale-[1.03]"
+    aria-hidden="true"
+  >
+    <rect width="64" height="64" rx="12" fill="#20221F" />
+    <path d="M18 18V46H34" fill="none" stroke="#F7F5EF" stroke-width="5" stroke-linecap="square" />
+    <path d="M31 20L46 44" fill="none" stroke="#FFBE36" stroke-width="5" stroke-linecap="square" />
+    <circle cx="46" cy="20" r="4.5" fill="#FFBE36" />
+    <circle cx="18" cy="18" r="2.5" fill="#375B46" />
+  </svg>
+  <span class="flex flex-col leading-tight">
+    <span class="flex items-center gap-1.5">
+      <span class="font-extrabold tracking-wider text-base sm:text-lg text-[var(--text-primary)]">LINKWISE</span>
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-amber)]" aria-hidden="true"></span>
+      <span class="font-bold text-sm sm:text-base text-[var(--text-primary)]">连线指南</span>
+    </span>
+    {!compact && (
+      <span class="text-[11px] text-[var(--text-secondary)] tracking-wide">
+        每一次连接，都值得更好的选择
+      </span>
+    )}
+  </span>
+</a>

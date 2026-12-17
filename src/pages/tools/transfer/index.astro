@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { TransferTimeCalculator } from '../../../components/calculators/AllCalculators';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+    { name: '文件传输时间计算器', path: '/tools/transfer/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="文件传输时间计算器：含隧道开销折算大文件下载预计耗时 | LINKWISE连线指南"
+  description="输入文件体积(GB/MB)、有效可用带宽(Mbps)及代理隧道效率折减系数，精确计算跨国代码仓拉取、Docker镜像或大文件传输耗时。"
+  canonicalPath="/tools/transfer/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-5 border-b border-[var(--border-strong)] space-y-2">
+      <div class="text-xs font-mono-num text-[var(--accent-forest)] font-bold">TOOL 07 · 文件传输时间计算器</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold m-0">大文件与镜像跨境传输时间计算器</h1>
+      <p class="text-sm text-[var(--text-secondary)] max-w-3xl m-0">
+        计入 TLS 握手、代理加密开销与晚高峰丢包折减，避免按照理论端口速率低估下载时长。
+      </p>
+    </header>
+
+    <TransferTimeCalculator client:load />
+
+    <section class="lw-card p-4 space-y-2 text-xs">
+      <h2 class="text-sm font-extrabold m-0">公式与网络常识说明</h2>
+      <p class="text-[var(--text-secondary)] m-0">
+        <code>实际字节速率 (MB/s) = (带宽 Mbps × 效率系数) ÷ 8</code>。例如 100Mbps 线路在 85% 有效传输效率下实际约 10.63 MB/s。延伸阅读：
+        <a href="/articles/line-speed-bandwidth-delay-product-relationship/" class="underline font-bold text-[var(--accent-forest)]">机场线路速度与地理距离的关系</a> ·
+        <a href="/articles/high-speed-airport-bandwidth-buying-guide/" class="underline font-bold text-[var(--accent-forest)]">高速机场带宽规格解析</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

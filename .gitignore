@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.bootstrap.lock
+.weekly.lock
+test-results/
+playwright-report/
+.DS_Store

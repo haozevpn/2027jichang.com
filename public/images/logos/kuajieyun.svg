@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="跨界云 标识">
+  <rect width="80" height="80" rx="14" fill="#F0EDE4"/>
+  <rect x="4" y="4" width="72" height="72" rx="10" fill="none" stroke="#375B46" stroke-width="1.5" stroke-opacity="0.55"/>
+  <rect x="10" y="10" width="8" height="8" rx="2" fill="#375B46"/>
+  <text x="40" y="49" text-anchor="middle" font-family="Manrope, 'Noto Sans SC', sans-serif" font-weight="700" font-size="22" fill="#20221F" letter-spacing="0.5">跨界</text>
+</svg>

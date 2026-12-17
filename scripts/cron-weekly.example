@@ -1,0 +1,6 @@
+# LINKWISE Linux Cron 备用定时方案（每周一北京时间 09:00 执行）
+# 请确保系统时区设为 Asia/Shanghai，或使用 CRON_TZ=Asia/Shanghai
+# 使用 flock 防止上一个更新任务未结束时重复启动
+
+CRON_TZ=Asia/Shanghai
+0 9 * * 1 cd /path/to/linkwise && /usr/bin/flock -n /tmp/linkwise-weekly.lock -c 'npx tsx scripts/weekly-update.ts >> reports/weekly/cron.log 2>&1 && npm run build >> reports/weekly/cron.log 2>&1 && npm run seo:audit >> reports/weekly/cron.log 2>&1'

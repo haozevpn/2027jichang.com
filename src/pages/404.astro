@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) | LINKWISE连线指南"
+  description="请求的页面不存在或已被归档迁移，请使用顶部 20 项全展开导航或全站搜索查找所需内容。"
+  canonicalPath="/404.html"
+  omitCanonical={true}
+  noindex={true}
+>
+  <div class="lw-container py-16 text-center space-y-5 max-w-2xl">
+    <div class="font-mono-num text-5xl font-extrabold text-[var(--accent-amber-ink)]">404</div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold m-0">未找到您访问的页面</h1>
+    <p class="text-sm text-[var(--text-secondary)] m-0">
+      该路由可能已规范化跳转或尚未发布。您可以直接按 <kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-strong)] font-mono-num">Ctrl / ⌘ + K</kbd> 搜索，或返回下方核心入口：
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <a href="/" class="lw-btn-primary">返回首页</a>
+      <a href="/recommend/" class="lw-btn-secondary">机场推荐</a>
+      <a href="/providers/" class="lw-btn-secondary">机场大全</a>
+      <a href="/tools/finder/" class="lw-btn-secondary">智能选购器</a>
+    </div>
+  </div>
+</BaseLayout>

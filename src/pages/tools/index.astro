@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+
+const tools = [
+  {
+    num: '01',
+    name: '机场智能选购器',
+    url: '/tools/finder/',
+    formula: '7 维硬性约束严格过滤 (月预算 / 月流量 / 周期 / 线路 / 并发 / 客户端 / 场景)',
+    desc: '剔除缺失字段及风险品牌，按纯月付/年付/一次性口径输出可核验匹配方案。',
+  },
+  {
+    num: '02',
+    name: '机场套餐对比器',
+    url: '/tools/compare/',
+    formula: '2–4 套餐多维度并排矩阵 + 参数化分享 URL + CSV 导出',
+    desc: '在同一消费账本下对照月均成本、周期容量、设备数与线路架构，杜绝周期错位比较。',
+  },
+  {
+    num: '03',
+    name: '流量消耗计算器',
+    url: '/tools/traffic/',
+    formula: '月计费消耗 = (网页浏览 + 1080P×2.5GB + 4K×7.2GB + AI开发 + 下载) × 节点倍率',
+    desc: '量化估算不同清晰度串流、编程拉取与高倍率节点叠加后的月度所需流量配额。',
+  },
+  {
+    num: '04',
+    name: '优惠码价格计算器',
+    url: '/tools/discount/',
+    formula: '多期等效月均 = [首期实付(原价×折率) + 原价×(周期-1)] ÷ 周期数',
+    desc: '内置全库优惠码，拆穿“首单8折”与“循环折扣”在长期续费中的实付差别。',
+  },
+  {
+    num: '05',
+    name: '每GB流量成本计算器',
+    url: '/tools/unit-cost/',
+    formula: '真实单价 = 周期实付 ÷ (周期总GB × 利用率 ÷ 节点倍率)',
+    desc: '严格隔离月付、年付月重置、年付总包与一次性不限时流量，绝不误把不限时包除以12。',
+  },
+  {
+    num: '06',
+    name: '年度订阅费用计算器',
+    url: '/tools/annual-cost/',
+    formula: '对比 月付×12、季付×4、年付全款 与 季付+不限时备用 四种组合资金暴露',
+    desc: '直观呈现不同续费周期下的节省空间与极端停服时的沉没资金风险。',
+  },
+  {
+    num: '07',
+    name: '文件传输时间计算器',
+    url: '/tools/transfer/',
+    formula: '耗时(s) = 文件总比特数 ÷ (有效带宽 bps × 隧道效率系数)',
+    desc: '计入 TLS/代理协议及晚高峰抖动折减，预估 GB 级安装包或模型文件下载时长。',
+  },
+  {
+    num: '08',
+    name: '网络延迟记录工具',
+    url: '/tools/latency/',
+    formula: '本地 Browser Fetch RTT 基准 + 第三方测得样本 P50 / P95 / 抖动统计',
+    desc: '透明声明浏览器无权发送 ICMP Ping，供用户客观统计客户端实测样本分位数。',
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+  ]),
+  buildItemListSchema(
+    'LINKWISE 八大独立在线消费与网络计算工具',
+    tools.map((t) => ({ name: t.name, path: t.url }))
+  ),
+];
+---
+
+<BaseLayout
+  title="八大网络在线消费与成本计算工具工作台 | LINKWISE连线指南"
+  description="提供机场智能选购器、套餐横向对比器、流量消耗计算器、优惠码均摊计算器、每GB单价核算、年度费用对比、文件传输时长与网络延迟统计工具。"
+  canonicalPath="/tools/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">20 网络工具</span>
+        <span class="text-[var(--text-secondary)]">纯客户端计算 · 透明公式 · 无虚假测速</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">消费决策与网络工程在线工具工作台</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        所有计算逻辑全部在您的浏览器本地实时演算完成，绝不向服务端上传任何个人账号或订阅参数。每一项工具均公开计算公式、适用边界及对应数据源限制。
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {tools.map((t) => (
+        <a href={t.url} class="lw-card p-5 no-underline hover:border-[var(--accent-amber)] flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-num text-xs font-bold bg-[#20221F] text-[#FFBE36] px-2 py-0.5 rounded">
+                TOOL #{t.num}
+              </span>
+              <span class="font-mono-num text-xs text-[var(--accent-forest)] font-bold">打开工具 →</span>
+            </div>
+            <h2 class="text-lg font-extrabold text-[var(--text-primary)] m-0">{t.name}</h2>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{t.desc}</p>
+          </div>
+          <div class="rounded bg-[var(--bg-subtle)] px-3 py-2 font-mono-num text-[11px] text-[var(--text-primary)]">
+            {t.formula}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

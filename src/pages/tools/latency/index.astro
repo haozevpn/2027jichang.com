@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LatencyRecorderTool } from '../../../components/calculators/AllCalculators';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+    { name: '网络延迟记录工具', path: '/tools/latency/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="网络延迟记录工具：本机HTTP RTT测量与样本分位数(P50/P95)统计 | LINKWISE连线指南"
+  description="声明浏览器无法直接运行ICMP Ping的技术边界，提供本机HTTP握手基准采样及客户端实测延迟样本的均值、P50、P95与抖动方差自动计算。"
+  canonicalPath="/tools/latency/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-5 border-b border-[var(--border-strong)] space-y-2">
+      <div class="text-xs font-mono-num text-[var(--accent-forest)] font-bold">TOOL 08 · 网络延迟记录工具</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold m-0">网络延迟记录与样本分位数统计台</h1>
+      <p class="text-sm text-[var(--text-secondary)] max-w-3xl m-0">
+        不虚构任何机场节点的测速数值！支持记录本机 HTTP 请求耗时与手动汇入客户端实测样本，输出 P50 / P95 分位指标。
+      </p>
+    </header>
+
+    <LatencyRecorderTool client:load />
+
+    <section class="lw-card p-4 space-y-2 text-xs">
+      <h2 class="text-sm font-extrabold m-0">相关网络测量原理阅读</h2>
+      <p class="text-[var(--text-secondary)] m-0">
+        建议结合阅读：<a href="/articles/how-to-evaluate-evening-peak-network-quality/" class="underline font-bold text-[var(--accent-forest)]">机场晚高峰网络质量应该如何判断</a> ·
+        <a href="/articles/us-and-europe-nodes-latency-characteristics/" class="underline font-bold text-[var(--accent-forest)]">美国与欧洲线路的延迟特点</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

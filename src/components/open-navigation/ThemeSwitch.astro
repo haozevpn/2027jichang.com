@@ -1,0 +1,113 @@
+---
+---
+
+<div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0.5" role="group" aria-label="界面主题切换">
+  <button
+    type="button"
+    data-theme-btn="system"
+    class="lw-theme-opt px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer"
+    title="跟随系统主题"
+    aria-pressed="false"
+  >
+    跟随系统
+  </button>
+  <button
+    type="button"
+    data-theme-btn="light"
+    class="lw-theme-opt px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer"
+    title="固定浅色暖瓷模式"
+    aria-pressed="false"
+  >
+    浅色
+  </button>
+  <button
+    type="button"
+    data-theme-btn="dark"
+    class="lw-theme-opt px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer"
+    title="固定深色炭墨模式"
+    aria-pressed="false"
+  >
+    深色
+  </button>
+</div>
+
+<style>
+  .lw-theme-opt {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+  }
+  .lw-theme-opt[aria-pressed='true'] {
+    background-color: #20221F;
+    color: #FFBE36;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  const THEME_KEY = 'color-scheme';
+
+  function applyThemeState(mode: string | null) {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+      meta.setAttribute('content', mode === 'light' || mode === 'dark' ? mode : 'light dark');
+    }
+    const activeMode = mode === 'light' || mode === 'dark' ? mode : 'system';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-btn]').forEach((btn) => {
+      const val = btn.getAttribute('data-theme-btn');
+      btn.setAttribute('aria-pressed', String(val === activeMode));
+    });
+  }
+
+  function initThemeSwitch() {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch {
+      saved = null;
+    }
+    applyThemeState(saved);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-btn]').forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-theme-btn');
+        try {
+          if (mode === 'light' || mode === 'dark') {
+            localStorage.setItem(THEME_KEY, mode);
+          } else {
+            localStorage.removeItem(THEME_KEY);
+          }
+        } catch {
+          // 忽略隐私模式写入限制
+        }
+        applyThemeState(mode === 'light' || mode === 'dark' ? mode : null);
+      });
+    });
+  }
+
+  if (!(window as any).__lwThemeListenersBound) {
+    (window as any).__lwThemeListenersBound = true;
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY) {
+        applyThemeState(e.newValue);
+      }
+    });
+    document.addEventListener('astro:before-swap', (event: any) => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch {
+        saved = null;
+      }
+      const nextMeta = event.newDocument?.querySelector('meta[name="color-scheme"]');
+      if (nextMeta) {
+        nextMeta.setAttribute('content', saved === 'light' || saved === 'dark' ? saved : 'light dark');
+      }
+    });
+    document.addEventListener('astro:page-load', initThemeSwitch);
+  }
+
+  initThemeSwitch();
+</script>

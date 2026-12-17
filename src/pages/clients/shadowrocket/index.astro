@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allClients, getActiveProviders } from '../../../lib/data';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const shadowrocket = allClients.find((c) => c.slug === 'shadowrocket')!;
+const stash = allClients.find((c) => c.slug === 'stash')!;
+const qx = allClients.find((c) => c.slug === 'quantumult-x')!;
+const surge = allClients.find((c) => c.slug === 'surge')!;
+const compatibleProviders = getActiveProviders().filter((p) =>
+  p.clientsSupported.join(' ').includes('Shadowrocket')
+);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '小火箭教程', path: '/clients/shadowrocket/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Shadowrocket小火箭下载安装、订阅导入教程与机场推荐 | LINKWISE连线指南"
+  description="iPhone/iPad 使用 Shadowrocket（小火箭）权威操作指南：外区 App Store 正版获取条件、防盗版提示、小火箭节点配置分流及适配通用订阅的机场清单。"
+  canonicalPath="/clients/shadowrocket/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-10">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">13 小火箭教程</span>
+        <span class="text-[var(--text-secondary)]">iOS / iPadOS / Apple Silicon Mac</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">Shadowrocket（小火箭）下载、使用与机场订阅指南</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        Shadowrocket 是苹果移动生态使用最广泛的轻量规则代理客户端。需特别提醒：中国大陆区 App Store 已下架相关应用，任何国内区搜索到的同名软件均为仿冒或诈骗应用，请务必通过非中国大陆区 Apple ID 购买正版。
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="lw-card p-5 space-y-3">
+        <h2 class="text-lg font-extrabold m-0">正版获取与安全红线</h2>
+        <ul class="space-y-2 text-sm text-[var(--text-secondary)] pl-5 list-disc m-0">
+          <li><strong class="text-[var(--text-primary)]">官方商店地址：</strong>App Store 英文原名 <code class="font-mono-num">Shadowrocket</code>（ID: <code class="font-mono-num">id932747118</code>），正版售价约 $2.99。</li>
+          <li><strong class="text-[var(--text-primary)]">切勿在“设置 → iCloud”登录不明共享账号：</strong>若借用他人或公开外区账号下载，仅在“App Store 商店头像”内登录下载并第一时间退出，防止设备被远程锁死（激活锁敲诈）。</li>
+          <li><strong class="text-[var(--text-primary)]">推荐配合指南：</strong>先阅读 <a href="/articles/us-apple-id-official-requirements-and-faq/" class="underline font-bold text-[var(--accent-forest)]">美区 Apple ID 注册条件说明</a> 及 <a href="/articles/shadowrocket-download-install-and-guide/" class="underline font-bold text-[var(--accent-forest)]">小火箭完整图解教程</a>。</li>
+        </ul>
+        <div class="pt-2">
+          <a href={shadowrocket.downloadUrl} target="_blank" rel="noopener noreferrer" class="lw-btn-primary !text-xs">
+            查看 Apple App Store 官方页面 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="lw-card p-5 space-y-3">
+        <h2 class="text-lg font-extrabold m-0">iOS 生态四款主力客户端功能对比</h2>
+        <div class="lw-table-wrap">
+          <table class="lw-table text-xs">
+            <thead>
+              <tr>
+                <th>应用名</th>
+                <th>核心定位</th>
+                <th>授权方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[shadowrocket, stash, qx, surge].map((app) => (
+                <tr>
+                  <th class="font-bold">{app.name}</th>
+                  <td>{app.core}</td>
+                  <td>{app.license}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">支持 Shadowrocket 通用订阅的代表在售机场 ({compatibleProviders.length} 家)</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+        {compatibleProviders.slice(0, 18).map((p) => (
+          <a href={`/providers/${p.slug}/`} class="lw-card p-3 no-underline hover:border-[var(--accent-amber)]">
+            <div class="font-bold text-sm text-[var(--text-primary)] truncate">{p.name}</div>
+            <div class="font-mono-num text-[11px] text-[var(--accent-forest)] mt-1">
+              {p.minPureMonthlyCNY ? `¥${p.minPureMonthlyCNY}/月起` : '见档案'}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

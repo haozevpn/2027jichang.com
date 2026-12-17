@@ -1,0 +1,80 @@
+---
+interface Props {
+  caption?: string;
+}
+const { caption = '跨境代理链路拓扑对比示意：公网直连 vs BGP多线中转 vs IPLC/IEPL内网专线（仅原理结构演示，非特定服务商物理拓扑）' } = Astro.props;
+---
+
+<figure class="my-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-hairline)]">
+    <span class="font-mono-num text-xs font-bold text-[var(--text-primary)]">
+      NETWORK TOPOLOGY DIAGRAM · 网络链路架构对照图
+    </span>
+    <button
+      type="button"
+      data-zoom-diagram
+      class="text-xs font-semibold px-2.5 py-1 rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--accent-amber)] cursor-pointer"
+    >
+      点击放大查看
+    </button>
+  </div>
+
+  <div class="overflow-x-auto">
+    <svg viewBox="0 0 880 280" class="w-full min-w-[600px] h-auto" role="img" aria-label={caption}>
+      <rect width="880" height="280" rx="8" fill="#FAF8F3" />
+      <!-- Row 1: 直连 -->
+      <g transform="translate(24,22)">
+        <rect width="832" height="68" rx="6" fill="#FFFFFF" stroke="#E6E2D8" />
+        <text x="16" y="39" font-family="sans-serif" font-size="13" font-weight="700" fill="#20221F">A. 公网直连</text>
+        <rect x="135" y="16" width="120" height="36" rx="4" fill="#EFECE3" stroke="#CFC9BA" />
+        <text x="195" y="39" text-anchor="middle" font-size="12" fill="#20221F">本地三网宽带</text>
+        <line x1="255" y1="34" x2="545" y2="34" stroke="#B43427" stroke-width="2" stroke-dasharray="5 4" />
+        <text x="400" y="25" text-anchor="middle" font-size="11" fill="#B43427">公网国际出口（晚高峰易拥塞/QoS）</text>
+        <rect x="545" y="16" width="130" height="36" rx="4" fill="#EFECE3" stroke="#CFC9BA" />
+        <text x="610" y="39" text-anchor="middle" font-size="12" fill="#20221F">境外落地 VPS</text>
+        <line x1="675" y1="34" x2="725" y2="34" stroke="#686B65" stroke-width="2" />
+        <rect x="725" y="16" width="90" height="36" rx="4" fill="#20221F" />
+        <text x="770" y="39" text-anchor="middle" font-size="11" fill="#F7F5EF">目标服务</text>
+      </g>
+
+      <!-- Row 2: BGP中转 -->
+      <g transform="translate(24,106)">
+        <rect width="832" height="68" rx="6" fill="#FFFFFF" stroke="#E6E2D8" />
+        <text x="16" y="39" font-family="sans-serif" font-size="13" font-weight="700" fill="#20221F">B. BGP中转</text>
+        <rect x="135" y="16" width="120" height="36" rx="4" fill="#EFECE3" stroke="#CFC9BA" />
+        <text x="195" y="39" text-anchor="middle" font-size="12" fill="#20221F">本地三网宽带</text>
+        <line x1="255" y1="34" x2="315" y2="34" stroke="#375B46" stroke-width="2" />
+        <rect x="315" y="16" width="150" height="36" rx="4" fill="#EAF1EC" stroke="#375B46" />
+        <text x="390" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#375B46">国内BGP多线入口</text>
+        <line x1="465" y1="34" x2="545" y2="34" stroke="#686B65" stroke-width="2" />
+        <text x="505" y="25" text-anchor="middle" font-size="10" fill="#686B65">加密隧道</text>
+        <rect x="545" y="16" width="130" height="36" rx="4" fill="#EFECE3" stroke="#CFC9BA" />
+        <text x="610" y="39" text-anchor="middle" font-size="12" fill="#20221F">境外落地节点</text>
+        <line x1="675" y1="34" x2="725" y2="34" stroke="#686B65" stroke-width="2" />
+        <rect x="725" y="16" width="90" height="36" rx="4" fill="#20221F" />
+        <text x="770" y="39" text-anchor="middle" font-size="11" fill="#F7F5EF">目标服务</text>
+      </g>
+
+      <!-- Row 3: IPLC/IEPL -->
+      <g transform="translate(24,190)">
+        <rect width="832" height="68" rx="6" fill="#FFFFFF" stroke="#FFBE36" stroke-width="1.5" />
+        <text x="16" y="39" font-family="sans-serif" font-size="13" font-weight="800" fill="#7A5100">C. IEPL/IPLC</text>
+        <rect x="135" y="16" width="120" height="36" rx="4" fill="#FFF4D6" stroke="#FFBE36" />
+        <text x="195" y="39" text-anchor="middle" font-size="12" fill="#20221F">就近国内入口</text>
+        <line x1="255" y1="34" x2="315" y2="34" stroke="#7A5100" stroke-width="2.5" />
+        <rect x="315" y="16" width="205" height="36" rx="4" fill="#20221F" />
+        <text x="417" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#FFBE36">跨境点对点内网专线通道</text>
+        <line x1="520" y1="34" x2="545" y2="34" stroke="#7A5100" stroke-width="2.5" />
+        <rect x="545" y="16" width="130" height="36" rx="4" fill="#FFF4D6" stroke="#FFBE36" />
+        <text x="610" y="39" text-anchor="middle" font-size="12" fill="#20221F">境外专线对端</text>
+        <line x1="675" y1="34" x2="725" y2="34" stroke="#686B65" stroke-width="2" />
+        <rect x="725" y="16" width="90" height="36" rx="4" fill="#20221F" />
+        <text x="770" y="39" text-anchor="middle" font-size="11" fill="#F7F5EF">目标服务</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="text-xs text-[var(--text-secondary)] mt-2.5">
+    {caption}
+  </figcaption>
+</figure>

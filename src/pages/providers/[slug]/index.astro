@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProviderPlanSwitcher from '../../../components/providers/ProviderPlanSwitcher';
+import {
+  allProviders,
+  getPlansByProvider,
+  getCouponByProvider,
+  contentHistory,
+  getActiveProviders,
+  type ProviderRecord,
+} from '../../../lib/data';
+import { buildBreadcrumbSchema, buildFaqPageSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return allProviders.map((provider) => ({
+    params: { slug: provider.slug },
+    props: { provider },
+  }));
+}
+
+const { provider } = Astro.props as { provider: ProviderRecord };
+const plans = getPlansByProvider(provider.slug);
+const coupon = getCouponByProvider(provider.slug);
+const isRisk = provider.serviceStatus === 'defunct' || provider.serviceStatus === 'high_risk';
+const isPending = provider.serviceStatus === 'unverified_pending';
+const isPartner = provider.serviceStatus === 'active_partner';
+
+// 合并自 031-038 八大重点品牌的权威深度选购分析（避免单品牌文章与品牌页内部关键词竞争）
+const PARTNER_DEEP_NOTES: Record<string, { targetUsers: string; caution: string; comparisonTip: string }> = {
+  jilianyun: {
+    targetUsers: '适合预算 ¥15.50–¥30.50/月区间、需要同时兼顾 Clash Verge Rev/Mihomo/Shadowrocket 通用订阅以及不限设备数量的个人及家庭用户；同时提供 ¥96/年轻享与 ¥399/600GB 不限时可选。',
+    caution: '优惠码 JLY888 标明为长期 8 折，但仍需下单结账页实时检验可用性；未经过独立 30 天跨运营商测速，首次入手建议从 ¥15.50 基础月付套餐验证当地晚高峰表现。',
+    comparisonTip: '在八大重点合作品牌中，极连云 ¥15.50/100GB（¥0.155/GB）属于月付门槛偏低的一档；同价位可重点与光年梯（¥18/110GB）、速界（¥15/120GB）及瞬云（¥15/120GB）做横向对比。',
+  },
+  guangnianti: {
+    targetUsers: '偏好经典 Shadowsocks 协议低开销特性的用户、及从 ¥90/年 50GB 轻度档位跨越到 ¥680/月 500GB 独享私人专线企业级用户的不同预算人群。',
+    caution: '由于主推经典 SS 协议，需先确认本地网络对协议特征的稳定性表现；此外 ¥680/月独享公网 IP 专线与常规共享带宽套餐差异巨大，切忌按常规档位混同衡量。优惠码 GNT80 需在结账页确认。',
+    comparisonTip: '光年梯具备八大合作品牌中罕见的“独享公网 IP”高阶企业档，标准入门月付 ¥18.00/110GB（¥0.1636/GB）略高于极连云基础版，若你更看重 VLESS/Trojan 多协议可优先对照神行加速。',
+  },
+  kuaili: {
+    targetUsers: '不熟悉 Clash/Shadowrocket 订阅导入流程的纯新手用户（提供官方自研傻瓜式一键客户端），以及不限制并发设备数的家庭与多终端用户。',
+    caution: '如果依赖自研客户端运行，需额外在购前向客服确认是否支持直接导出标准 Clash/Mihomo 通用订阅链接；另其轻量年付为 30GB/月折合 ¥10/月，相对月均流量偏少。',
+    comparisonTip: '与同样提供自研客户端及不限设备并发的速界相比，快狸入门月付 ¥18.00/100GB、不限时包 ¥110/200GB，单价均略高于速界（¥15/120GB 及 ¥99/200GB），建议对照节点覆盖做出决策。',
+  },
+  dalaoyun: {
+    targetUsers: '电商运营、ChatGPT/Claude 高频办公且需要 99.9% SLA 高可用宣传保障、港台日韩新美多区域节点的个人及团队用户。',
+    caution: '资料中未列出额外公开优惠码，也未提供一次性不限时流量包；所有 2.5Gbps 峰值与 99.9% SLA 参数均来自来源宣传，建议先购买 ¥19.99 福利版月付验证当地宽带路由。',
+    comparisonTip: '大佬云的 ¥96/年（60GB/月）与 ¥180/年（120GB/月）和闪电鼠定价接近，月付 ¥19.99/100GB 与神行加速 ¥19.88/100GB 处于同一价格带。',
+  },
+  sujie: {
+    targetUsers: '看重月付 ¥15.00 享 120GB 大起步流量（¥0.125/GB）、不限设备并发、并希望拥有自研一键客户端简化上手流程的高性价比用户。',
+    caution: '优惠码 sujie888 在源资料中未标明具体折数与首单/续费范围，需下单结算时实测扣减效果；且自研端与通用 Clash 订阅共存边界需购买前与官方客服确认。',
+    comparisonTip: '速界在八大品牌中基础月付每 GB 单价处于低位区间（¥0.125/GB），旗舰 600GB 月付更压低至 ¥0.0917/GB，同时配有 ¥99/200GB 不限时流量包作为应急选项。',
+  },
+  shunyun: {
+    targetUsers: '对多地区智能入口负载均衡（Anycast 架构）、全节点无倍率且低入门单价（¥15.00/120GB）有明确偏好的常规月付及一次性备用用户。',
+    caution: 'Anycast 多入口宣传需要配合用户本地电信/联通/移动三网实际晚高峰体验验证，不存在所有运营商无差别的绝对表现；当前未记录额外折扣优惠码。',
+    comparisonTip: '瞬云的基础档（¥15/120GB）、进阶档（¥28/260GB）、旗舰档（¥55/600GB）与速界价格带高度接近，差异点在于 Anycast 智能入口架构 vs 自研一键端。',
+  },
+  huanqiuti: {
+    targetUsers: '高码率 4K/8K 视频串流重度用户，以及偶尔当月流量爆表希望通过“按次流量重置包（¥15–¥18/次）”应急续命而不愿立刻升级整月档位的用户。',
+    caution: '目前建档仅录有 3 档常规套餐，无公开优惠码及永久不限时流量包；按次重置包与下月月度重置时间点的重合损耗需要计算清楚（如月底剩两天慎买重置包）。',
+    comparisonTip: '环球轻享 ¥19.00/110GB（¥0.1727/GB）及环球畅享 ¥29.00/200GB（¥0.145/GB）定位中端影音市场，若你只需 100GB 且预算在 ¥15 左右可对照瞬云或极连云。',
+  },
+  shenxing: {
+    targetUsers: '偏好 VLESS 现代协议、需要港台日新美 50+ 原生节点、且打算在月付实测稳定后升级季付（9折）/半年（8.5折）/年付（8折）获取阶梯折让的用户。',
+    caution: '资料冲突提示：年付特惠版（¥96/年）明确标明不参与部分活动7折优惠，而其余包月套餐仅享受自带多周期阶梯折减；当前暂未收录高流量（500GB+）或一次性不限时档位。',
+    comparisonTip: '神行加速的性价比包 ¥19.88/100GB（年付折合 ¥15.90/月）与云界线、闪电鼠同档位完全重合，核心优势在于明确标注了 50+ 节点分布与 VLESS 协议。',
+  },
+};
+
+const partnerNote = PARTNER_DEEP_NOTES[provider.slug];
+const peerAlternatives = getActiveProviders()
+  .filter((p) => p.slug !== provider.slug)
+  .slice(0, 4);
+
+const providerFaqs = isRisk
+  ? [
+      {
+        q: `${provider.name}目前还可以购买或继续续费吗？`,
+        a: `不可购买。根据 LINKWISE 风险档案记录（核验日期 ${provider.verifiedDate}），${provider.name}当前状态为高危/已停止服务（${provider.securityWarning || provider.summary}），本站已停止一切推广与外链出口。`,
+      },
+      {
+        q: `曾经购买过${provider.name}的用户应该如何止损？`,
+        a: '请立即在本地 Clash、Shadowrocket 等客户端内删除残留订阅链接；若注册时复用了常用邮箱与通用密码，请第一时间修改重要个人账号密码并切换至低沉没成本的合规在售服务。',
+      },
+    ]
+  : [
+      {
+        q: `${provider.name}的入门价格和每 GB 流量成本是多少？`,
+        a: `截至 ${provider.verifiedDate}，${provider.name}共收录 ${plans.length} 档套餐。${provider.minPureMonthlyCNY !== null ? `标准纯月付最低 ¥${provider.minPureMonthlyCNY}/月起` : '目前公开数据以非纯月付为主'}${provider.minPricePerGB !== null ? `，在售套餐最低每 GB 基准单价约 ¥${provider.minPricePerGB.toFixed(4)}/GB（按 1.0x 基础倍率估算）` : ''}。`,
+      },
+      {
+        q: `${provider.name}支持哪些代理客户端与设备限制？`,
+        a: `资料标注兼容 ${provider.clientsSupported.join('、')}，支持 ${provider.protocols.join(' / ')} 协议，设备限制说明为“${provider.deviceLimitText}”。具体客户端订阅格式建议下单后在面板核对。`,
+      },
+      {
+        q: `初次购买${provider.name}建议选择月付还是年付？`,
+        a: `${coupon?.code ? `该品牌目前记录有优惠码 ${coupon.code}（${coupon.description}，结账页请以实际抵扣为准）。` : ''}由于站点未对其开展长期跨三网独立测速，建议初次入手坚持先买最短月付周期验证当地晚高峰连通表现，确认稳定后再决定是否长期续费。`,
+      },
+    ];
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '机场大全', path: '/providers/' },
+    { name: provider.name, path: `/providers/${provider.slug}/` },
+  ]),
+  ...(!isPending ? [buildFaqPageSchema(providerFaqs)] : []),
+];
+---
+
+<BaseLayout
+  title={`${provider.name}怎么样？套餐价格、线路参数与购买核验档案 | LINKWISE连线指南`}
+  description={`${provider.name} 完整消费档案（核验日期 ${provider.verifiedDate}）：含 ${plans.length} 档套餐价格表、${provider.lineTypes.join('/')} 线路特性、${provider.deviceLimitText}、客户端兼容性及避坑提示。`}
+  canonicalPath={`/providers/${provider.slug}/`}
+  noindex={isPending}
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <!-- 面包屑 -->
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-secondary)] flex flex-wrap items-center gap-1.5">
+      <a href="/" class="hover:text-[var(--text-primary)]">首页</a>
+      <span>/</span>
+      <a href="/providers/" class="hover:text-[var(--text-primary)]">机场大全</a>
+      <span>/</span>
+      <span class="font-semibold text-[var(--text-primary)]">{provider.name}</span>
+    </nav>
+
+    <!-- 高危/跑路强制红牌警示 -->
+    {isRisk && (
+      <div class="rounded-xl border-2 border-[var(--danger-ink)] bg-[var(--danger-soft)] p-5 space-y-2">
+        <div class="font-mono-num text-xs font-extrabold uppercase text-[var(--danger-ink)]">
+          CRITICAL RISK ARCHIVE · 风险与跑路隔离警告
+        </div>
+        <h2 class="text-xl font-extrabold text-[var(--danger-ink)] m-0">
+          警告：{provider.name} 属于{provider.serviceStatus === 'defunct' ? '已确认跑路失联' : '高危关联异常'}品牌，严禁充值购买！
+        </h2>
+        <p class="text-sm text-[var(--text-primary)] m-0">{provider.summary}</p>
+        <p class="text-xs text-[var(--text-secondary)] m-0">
+          依据 LINKWISE 第 13 节编辑准则，本站已禁用该品牌的全部推广跳转外链，仅保留历史快照用于消费警示与防踩坑研究。
+        </p>
+      </div>
+    )}
+
+    <!-- 仅链接待补全声明 -->
+    {isPending && (
+      <div class="rounded-xl border border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] p-4 text-xs space-y-1">
+        <strong class="text-sm text-[var(--text-primary)]">暂缓开放推广入口声明</strong>
+        <p class="text-[var(--text-secondary)] m-0">
+          该服务商当前仅有来源清单中的注册链接，尚未完成公开套餐价目、客服状态与真实性核验，因此本档案页暂不开放外部推广跳转且已标记 <code class="font-mono-num">noindex</code>。
+        </p>
+      </div>
+    )}
+
+    <!-- 品牌抬头档案卡 -->
+    <header class="lw-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="flex items-start gap-4 min-w-0">
+        <img
+          src={provider.logo}
+          alt={`${provider.name} 官方标识`}
+          width={72}
+          height={72}
+          class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-[var(--border-strong)] bg-white shrink-0"
+        />
+        <div class="space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-extrabold m-0">{provider.name} 品牌产品档案</h1>
+            {isPartner && (
+              <span class="rounded bg-[#20221F] px-2 py-0.5 font-mono-num text-xs font-bold text-[#FFBE36]">
+                合作展示席位 #{provider.partnerRank}
+              </span>
+            )}
+            <span class="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono-num text-xs text-[var(--text-secondary)]">
+              资料核验日：{provider.verifiedDate}
+            </span>
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] m-0 leading-relaxed max-w-3xl">
+            {provider.summary}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
+        {provider.allowOutboundPromo && provider.registerUrl ? (
+          <a
+            href={provider.registerUrl}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            class="lw-btn-primary text-center"
+          >
+            前往 {provider.name} 官方注册页 ↗
+          </a>
+        ) : (
+          <span class="rounded-lg border border-[var(--danger-ink)] px-3 py-2 text-xs font-bold text-[var(--danger-ink)]">
+            已锁定外链（风险/待核验）
+          </span>
+        )}
+        <span class="text-[11px] text-[var(--text-secondary)] font-mono-num">
+          {isPartner ? 'rel=sponsored · 含商业推广披露' : '资料来源记录 · 请优先月付试用'}
+        </span>
+      </div>
+    </header>
+
+    <!-- 明文传输/裸IP安全提醒 -->
+    {provider.securityWarning && (
+      <div class="rounded-lg border border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] px-4 py-3 text-xs text-[var(--text-primary)]">
+        <strong>连接安全核查提示：</strong> {provider.securityWarning}
+      </div>
+    )}
+
+    <!-- 核心结构化指标条 -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <div class="lw-card p-4">
+        <div class="text-xs text-[var(--text-secondary)]">纯月付门槛（来源标牌）</div>
+        <div class="font-mono-num text-xl font-extrabold mt-1">
+          {provider.minPureMonthlyCNY !== null ? `¥${provider.minPureMonthlyCNY.toFixed(2)}/月` : '无纯月付或待补全'}
+        </div>
+      </div>
+      <div class="lw-card p-4">
+        <div class="text-xs text-[var(--text-secondary)]">最低单位流量成本</div>
+        <div class="font-mono-num text-xl font-extrabold text-[var(--accent-forest)] mt-1">
+          {provider.minPricePerGB !== null ? `¥${provider.minPricePerGB.toFixed(4)}/GB` : '—'}
+        </div>
+      </div>
+      <div class="lw-card p-4">
+        <div class="text-xs text-[var(--text-secondary)]">设备并发限制</div>
+        <div class="text-sm font-bold mt-1.5">{provider.deviceLimitText}</div>
+      </div>
+      <div class="lw-card p-4">
+        <div class="text-xs text-[var(--text-secondary)]">优惠码 / 折减</div>
+        <div class="font-mono-num text-sm font-bold text-[var(--accent-amber-ink)] mt-1.5">
+          {coupon?.code ? `${coupon.code} (${coupon.description})` : provider.couponDescription}
+        </div>
+      </div>
+    </section>
+
+    <!-- 完整套餐价格表（带计费周期切换） -->
+    {plans.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold m-0">套餐价格与流量周期明细（{plans.length} 档）</h2>
+        <ProviderPlanSwitcher client:load plans={plans} />
+      </section>
+    )}
+
+    <!-- 技术规格、客户端兼容与来源核验边界表 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="lw-card p-5 space-y-3">
+        <h2 class="text-lg font-extrabold m-0">线路、协议与客户端兼容性核查</h2>
+        <dl class="space-y-2.5 text-sm m-0">
+          <div class="flex justify-between gap-4 border-b border-[var(--border-hairline)] pb-2">
+            <dt class="text-[var(--text-secondary)]">宣称线路类型</dt>
+            <dd class="font-semibold text-right m-0">{provider.lineTypes.join(' / ')}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-[var(--border-hairline)] pb-2">
+            <dt class="text-[var(--text-secondary)]">传输协议栈</dt>
+            <dd class="font-mono-num text-right m-0">{provider.protocols.join(' · ')}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-[var(--border-hairline)] pb-2">
+            <dt class="text-[var(--text-secondary)]">支持客户端范围</dt>
+            <dd class="text-right m-0 text-xs">{provider.clientsSupported.join('、')}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-[var(--border-hairline)] pb-2">
+            <dt class="text-[var(--text-secondary)]">流媒体与 AI 解锁声明</dt>
+            <dd class="text-right m-0 text-xs">
+              AI: {provider.supportsAiClaim ? '宣称支持' : '未提及'} · 流媒体: {provider.supportsStreamingClaim ? '宣称支持' : '未提及'}
+            </dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="text-[var(--text-secondary)]">资料核验边界</dt>
+            <dd class="text-right m-0 text-xs text-[var(--accent-amber-ink)] font-semibold">
+              {provider.sourceAttribution}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lw-card p-5 space-y-3">
+        <h2 class="text-lg font-extrabold m-0">信息可信度分层与购买注意事项</h2>
+        <ul class="space-y-2 text-xs text-[var(--text-secondary)] pl-4 list-disc m-0 leading-relaxed">
+          <li>
+            <strong class="text-[var(--text-primary)]">服务商宣传信息（未独立实测）：</strong>
+            简介中的峰值速率（如 2.5Gbps）、99.9% SLA 保障、晚高峰不限速与全平台原生解锁声明均来源于服务商/资料介绍，实际体验取决于您当地运营商晚高峰路由。
+          </li>
+          <li>
+            <strong class="text-[var(--text-primary)]">本站独立核算信息：</strong>
+            本档案页显示的每 GB 单价、月均折算价格、计费周期划分（严格区分年付每月重置 vs 一次性流量）及明文 HTTP 提示均由 LINKWISE 数据管道核对公式生成。
+          </li>
+          <li>
+            <strong class="text-[var(--text-primary)]">尚未确认信息：</strong>
+            各地区出口节点实时可用率、具体落地 ASN 住宅属性与长期售后响应时效暂缺连续测速采样，本站绝不编造虚构分数或“实测第一”用语。
+          </li>
+          <li>
+            <strong class="text-[var(--text-primary)]">消费安全建议：</strong>
+            初次购买请坚持按最小周期（月付或低门槛体验包）试错；保存官方发布地址，定期备份非敏感订阅清单。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 合并自选题 031-038 的权威深度消费决策分析 -->
+    {partnerNote && (
+      <section class="lw-card p-5 sm:p-6 space-y-4 border-l-4 border-l-[var(--accent-amber)]">
+        <h2 class="text-xl font-extrabold m-0">{provider.name} 深度选购分析（适用场景、风险与同档比较）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono-num uppercase text-[var(--accent-forest)] m-0">适用人群与选档建议</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{partnerNote.targetUsers}</p>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono-num uppercase text-[var(--accent-amber-ink)] m-0">购买注意事项与边界</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{partnerNote.caution}</p>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono-num uppercase text-[var(--text-primary)] m-0">同价格带横向对照</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{partnerNote.comparisonTip}</p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 价格变动历史记录 & 同类对比链接 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="lw-card p-5 space-y-2.5">
+        <h2 class="text-base font-extrabold m-0">价格基线与变更记录</h2>
+        <p class="text-xs text-[var(--text-secondary)] m-0">
+          建档基线日期：<span class="font-mono-num">{contentHistory.baselineDate}</span>。截至本次静态构建，该品牌尚无历史涨降价变动记录；每周自动核验脚本检测到官方价格或优惠调整时，将把变更条目追加到本区域。
+        </p>
+      </div>
+
+      <div class="lw-card p-5 space-y-2.5">
+        <h2 class="text-base font-extrabold m-0">同类替代品牌档案直达</h2>
+        <div class="flex flex-wrap gap-2">
+          {peerAlternatives.map((peer) => (
+            <a href={`/providers/${peer.slug}/`} class="lw-btn-secondary !py-1.5 !px-3 !text-xs">
+              {peer.name} ({peer.minPureMonthlyCNY ? `¥${peer.minPureMonthlyCNY}/月起` : '详情'})
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 购前与售后常见问答（与页面 FAQPage 结构化数据严格一致） -->
+    <section class="lw-card p-5 sm:p-6 space-y-3" aria-label="品牌常见问题">
+      <h2 class="text-lg font-extrabold m-0">{provider.name} 常见消费问答 (核验日 {provider.verifiedDate})</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {providerFaqs.map((faq) => (
+          <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3.5 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

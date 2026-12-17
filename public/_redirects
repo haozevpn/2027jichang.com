@@ -1,0 +1,13 @@
+# LINKWISE 规范化重定向（严格兼容 trailingSlash: always）
+/rankings/ /ranking/ 301
+/guide/ /recommend/ 301
+/guides/ /recommend/ 301
+/coupons/ /offers/ 301
+/deals/ /offers/ 301
+/clients/ /clients/downloads/ 301
+/faq/ /help/ 301
+/tools/compare/ /compare/ 301
+/digital/ /digital/ai/ 301
+/academy/ /academy/routes/ 301
+/services/ /providers/ 301
+/service/:slug /providers/:slug/ 301

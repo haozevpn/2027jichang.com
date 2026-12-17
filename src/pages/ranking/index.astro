@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlanPriceMatrix from '../../components/providers/PlanPriceMatrix';
+import { getActiveProviders, getActivePlans, getPartnerProviders } from '../../lib/data';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+
+const activeProviders = getActiveProviders();
+const activePlans = getActivePlans();
+const partners = getPartnerProviders();
+
+// 三组完全客观的数值排行（与商业合作位彻底脱钩）
+const rankedByPureMonthly = [...activeProviders]
+  .filter((p) => p.minPureMonthlyCNY !== null)
+  .sort((a, b) => (a.minPureMonthlyCNY ?? 999) - (b.minPureMonthlyCNY ?? 999))
+  .slice(0, 15);
+
+const rankedByUnitPrice = [...activeProviders]
+  .filter((p) => p.minPricePerGB !== null)
+  .sort((a, b) => (a.minPricePerGB ?? 999) - (b.minPricePerGB ?? 999))
+  .slice(0, 15);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '机场排行榜', path: '/ranking/' },
+  ]),
+  buildItemListSchema(
+    '客观纯月付低价机场排行榜 Top 15',
+    rankedByPureMonthly.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
+  ),
+];
+---
+
+<BaseLayout
+  title="2026年12月机场排行榜与机场天梯榜（双轨透明排序） | LINKWISE连线指南"
+  description="拒绝黑箱主观评分！LINKWISE 机场排行榜将商业合作展示位与按月付最低价、每GB流量单价的客观排序完全拆分，覆盖全部 45 家在售机场透明参数。"
+  canonicalPath="/ranking/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-10">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">02 机场排行榜</span>
+        <span class="text-[var(--text-secondary)]">独立数值排序 · 杜绝伪造测速评分</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">机场排行榜与透明排序方法（2026年12月核验）</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        传统“机场天梯榜”常将广告排序包装成实测得分。LINKWISE 坚持<strong class="text-[var(--text-primary)]">展示与排行彻底分离</strong>：固定合作 1–8 席位只作为商业合作展示；下方排行榜全部基于公开套餐数据库实时算出的<strong class="text-[var(--text-primary)]">纯月付门槛</strong>与<strong class="text-[var(--text-primary)]">每 GB 单位流量单价</strong>排序。
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 榜一：客观纯月付入门价排行 -->
+      <div class="space-y-3">
+        <h2 class="text-lg font-extrabold m-0">榜单 A：客观纯月付价格门槛榜 (Top 15)</h2>
+        <p class="text-xs text-[var(--text-secondary)] m-0">
+          不包含年付折合月均，仅比较“单独买一个月”的实际最低花费。
+        </p>
+        <div class="lw-table-wrap">
+          <table class="lw-table text-xs">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>机场品牌</th>
+                <th>最低月付</th>
+                <th>合作关系</th>
+                <th>线路宣传</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rankedByPureMonthly.map((p, idx) => (
+                <tr>
+                  <td class="font-mono-num font-bold">{String(idx + 1).padStart(2, '0')}</td>
+                  <th>
+                    <a href={`/providers/${p.slug}/`} class="font-bold text-[var(--text-primary)] hover:underline">{p.name}</a>
+                  </th>
+                  <td class="font-mono-num font-extrabold text-[var(--accent-forest)]">
+                    ¥{p.minPureMonthlyCNY!.toFixed(2)}/月
+                  </td>
+                  <td class="text-[11px] text-[var(--text-secondary)]">
+                    {p.partnerRank ? `合作 #${p.partnerRank}` : '非合作目录'}
+                  </td>
+                  <td>{p.lineTypes.slice(0, 2).join('/')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 榜二：客观最低单位成本排行 -->
+      <div class="space-y-3">
+        <h2 class="text-lg font-extrabold m-0">榜单 B：客观每 GB 流量单价榜 (Top 15)</h2>
+        <p class="text-xs text-[var(--text-secondary)] m-0">
+          取各品牌所有在售套餐中最低的名义每 GB 价格（按 1.0x 基准核算）。
+        </p>
+        <div class="lw-table-wrap">
+          <table class="lw-table text-xs">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>机场品牌</th>
+                <th>最低每GB单价</th>
+                <th>合作关系</th>
+                <th>设备并发</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rankedByUnitPrice.map((p, idx) => (
+                <tr>
+                  <td class="font-mono-num font-bold">{String(idx + 1).padStart(2, '0')}</td>
+                  <th>
+                    <a href={`/providers/${p.slug}/`} class="font-bold text-[var(--text-primary)] hover:underline">{p.name}</a>
+                  </th>
+                  <td class="font-mono-num font-extrabold text-[var(--accent-amber-ink)]">
+                    ¥{p.minPricePerGB!.toFixed(4)}/GB
+                  </td>
+                  <td class="text-[11px] text-[var(--text-secondary)]">
+                    {p.partnerRank ? `合作 #${p.partnerRank}` : '非合作目录'}
+                  </td>
+                  <td>{p.deviceLimitText}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold m-0">全库动态实时排序价格表（{activePlans.length} 档套餐）</h2>
+        <span class="text-xs text-[var(--text-secondary)]">固定合作席位参考：{partners.map((p) => p.name).join(' · ')}</span>
+      </div>
+      <PlanPriceMatrix client:visible plans={activePlans} providers={activeProviders} />
+    </section>
+  </div>
+</BaseLayout>

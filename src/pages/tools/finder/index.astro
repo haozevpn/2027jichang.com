@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SmartFinder from '../../../components/providers/SmartFinder';
+import { getActiveProviders, getActivePlans } from '../../../lib/data';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const activeProviders = getActiveProviders();
+const activePlans = getActivePlans();
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+    { name: '机场智能选购器', path: '/tools/finder/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="机场智能选购器：按月预算、流量、线路与设备数精准过滤 | LINKWISE连线指南"
+  description="按每月预算上限、预计月流量、付费周期、IPLC/IEPL专线或BGP中转架构、并发设备与客户端类型实时过滤 45 家在售机场套餐。"
+  canonicalPath="/tools/finder/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-5 border-b border-[var(--border-strong)] space-y-2">
+      <div class="text-xs font-mono-num text-[var(--accent-forest)] font-bold">TOOL 01 · 机场智能选购器</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold m-0">机场智能选购器（硬性约束排除引擎）</h1>
+      <p class="text-sm text-[var(--text-secondary)] max-w-3xl m-0">
+        采用严格排除逻辑：未知或缺失参数的套餐不会被视作满足您的硬性条件；重点合作品牌亦必须服从相同的过滤规则，绝不绕过筛选置顶。
+      </p>
+    </header>
+
+    <SmartFinder client:load providers={activeProviders} plans={activePlans} />
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[var(--border-hairline)] text-xs">
+      <div class="lw-card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold m-0">筛选逻辑与口径说明</h2>
+        <ul class="space-y-1 text-[var(--text-secondary)] pl-4 list-disc m-0">
+          <li><strong>预算折算公式：</strong>月付与年付套餐按每月等效实付成本校验；一次性不限时包则直接以其购入总价对标，禁止除 12 混淆。</li>
+          <li><strong>设备并发规则：</strong>仅标注“不限设备”的套餐才通过“必须明确不限设备数”校验；标注 5 台、6 台及未知限制的均排除。</li>
+          <li><strong>风险隔离：</strong>奈云、隐云及 10 家缺完整套餐资料的待核验服务不参与选购推荐。</li>
+        </ul>
+      </div>
+      <div class="lw-card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold m-0">相关消费选购文章</h2>
+        <ul class="space-y-1.5 pl-4 list-disc m-0">
+          <li><a href="/articles/budget-tiered-airport-buying-guide/" class="font-semibold text-[var(--accent-forest)] underline">不同预算下的机场选购指南（2026年12月核验）</a></li>
+          <li><a href="/articles/airports-under-5-yuan-per-month-fact-check/" class="font-semibold text-[var(--accent-forest)] underline">每月5元以内的机场套餐有哪些（真实门槛核实）</a></li>
+          <li><a href="/articles/billing-cycle-risk-monthly-vs-yearly-analysis/" class="font-semibold text-[var(--accent-forest)] underline">适合长期使用的机场付费周期分析</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

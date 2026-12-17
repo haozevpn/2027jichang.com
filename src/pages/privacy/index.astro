@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '隐私政策', path: '/privacy/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="隐私政策与免责声明 | LINKWISE连线指南"
+  description="说明 LINKWISE 纯静态站点的数据处理原则、本地工具计算隐私与法律合规提示。"
+  canonicalPath="/privacy/"
+  schemas={schemas}
+>
+  <div class="lw-container py-10 max-w-4xl space-y-6">
+    <h1 class="text-3xl font-extrabold m-0">隐私政策与合规免责声明</h1>
+    <div class="lw-card p-5 space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+      <p class="m-0">
+        <strong>纯静态零追踪架构：</strong>LINKWISE 基于 Astro 静态生成，所有页面、套餐筛选、每 GB 成本核算、流量计算及延迟统计全部在您的本地浏览器完成，站方不收集、不存储用户的账号凭据、订阅链接或个人身份信息。主题偏好仅保存于浏览器本地 <code class="font-mono-num">localStorage</code>。
+      </p>
+      <p class="m-0">
+        <strong>第三方外链说明：</strong>当您点击任何服务商官网、App Store 或 GitHub 外部链接时，后续交互与隐私政策受目标第三方服务条款约束。请勿在不明第三方页面输入您的主力邮箱常用密码。
+      </p>
+      <p class="m-0">
+        <strong>合规使用提示：</strong>本站全部网络工程知识、客户端教程及工具仅供跨境科研检索、合规开发者文档查阅与消费决策透明度研究，请自觉遵守所在地法律法规。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { AnnualCostCalculator } from '../../../components/calculators/AllCalculators';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+    { name: '年度订阅费用计算器', path: '/tools/annual-cost/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="年度订阅费用计算器：月付、季付、年付与主备组合沉没风险对照 | LINKWISE连线指南"
+  description="计算连续 12 个月纯月付、季付阶梯折扣、一次性年付及季付+不限时备线方案的年度总支出，量化单次最大预付风险暴露金额。"
+  canonicalPath="/tools/annual-cost/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-5 border-b border-[var(--border-strong)] space-y-2">
+      <div class="text-xs font-mono-num text-[var(--accent-forest)] font-bold">TOOL 06 · 年度订阅费用计算器</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold m-0">年度订阅成本与沉没资金风险对比器</h1>
+      <p class="text-sm text-[var(--text-secondary)] max-w-3xl m-0">
+        帮您权衡“年付8折省钱金额”与“半年失联时的潜在剩余价值损失”，做出更稳妥的付费周期决策。
+      </p>
+    </header>
+
+    <AnnualCostCalculator client:load />
+
+    <section class="lw-card p-4 space-y-2 text-xs">
+      <h2 class="text-sm font-extrabold m-0">实用参考文章与决策说明</h2>
+      <p class="text-[var(--text-secondary)] m-0">
+        相关指南：<a href="/articles/top-8-airports-annual-cost-comparison/" class="underline font-bold text-[var(--accent-forest)]">八大主流机场年度付费成本对比</a> ·
+        <a href="/articles/billing-cycle-risk-monthly-vs-yearly-analysis/" class="underline font-bold text-[var(--accent-forest)]">适合长期使用的机场付费周期分析</a> ·
+        <a href="/articles/minimize-loss-when-airport-shuts-down/" class="underline font-bold text-[var(--accent-forest)]">机场服务停止运营后如何降低损失</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

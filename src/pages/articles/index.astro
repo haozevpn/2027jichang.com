@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allArticleTasks } from '../../lib/data';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const posts = (await getCollection('articles')).sort((a, b) =>
+  a.data.backlogId.localeCompare(b.data.backlogId)
+);
+
+const mergedTasks = allArticleTasks.filter((t) => t.disposition === 'merged_to_provider_page');
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '全部研究文章', path: '/articles/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="全部 100 篇选题生产档案与深度指南索引 | LINKWISE连线指南"
+  description="完整收录 LINKWISE V2.2 初始 100 篇研究队列的发布文章（92 篇独立长文 + 8 篇合并至权威品牌详情页），全面覆盖选购攻略、品牌比价、客户端教程与故障排查。"
+  canonicalPath="/articles/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-10">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">内容生产档案</span>
+        <span class="text-[var(--text-secondary)]">独立正文 {posts.length} 篇 + 品牌页合并 {mergedTasks.length} 篇 = {posts.length + mergedTasks.length} 项全处理</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">全站机场消费指南与技术文章目录</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0">
+        遵循第 14 节消除内部关键词竞争要求，原 031–038 号单品牌测评已合并注入对应品牌的权威产品档案页（`/providers/[slug]/`），其余 92 篇独立深度文章均提供完整正文、真实数据库表格与核验来源。
+      </p>
+    </header>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">一、合并至权威品牌页的 8 项品牌深度评测（031–038）</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {mergedTasks.map((t) => (
+          <a href={t.targetUrl} class="lw-card p-3.5 no-underline hover:border-[var(--accent-amber)]">
+            <div class="font-mono-num text-[11px] text-[var(--accent-amber-ink)] font-bold">#{t.id} · 已合并权威页</div>
+            <div class="font-bold text-sm text-[var(--text-primary)] mt-1">{t.backlogTitle}</div>
+            <div class="text-[11px] font-mono-num text-[var(--text-secondary)] mt-1">→ {t.targetUrl}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">二、已发布独立长文全集 ({posts.length} 篇)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {posts.map((post) => (
+          <a
+            href={`/articles/${post.id.replace(/\.mdx?$/, '')}/`}
+            class="lw-card p-4 no-underline flex flex-col justify-between gap-2 hover:border-[var(--accent-amber)]"
+          >
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono-num text-[var(--text-secondary)]">
+                <span>#{post.data.backlogId} · {post.data.group}</span>
+                <span>{post.data.verifiedDate}</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-[var(--text-primary)] mt-1.5 m-0">{post.data.title}</h3>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] line-clamp-2 m-0">{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

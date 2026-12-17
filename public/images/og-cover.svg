@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="LINKWISE 连线指南分享封面">
+  <rect width="1200" height="630" fill="#F7F5EF"/>
+  <g stroke="#E6E2D8" stroke-width="1">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="530" x2="1200" y2="530"/>
+    <line x1="80" y1="0" x2="80" y2="630"/>
+    <line x1="1120" y1="0" x2="1120" y2="630"/>
+  </g>
+  <rect x="80" y="54" width="48" height="48" rx="10" fill="#20221F"/>
+  <path d="M95 66V90H108" fill="none" stroke="#F7F5EF" stroke-width="4"/>
+  <path d="M105 68L116 88" fill="none" stroke="#FFBE36" stroke-width="4"/>
+  <circle cx="116" cy="68" r="3.5" fill="#FFBE36"/>
+  <text x="148" y="86" font-family="Manrope, 'Noto Sans SC', sans-serif" font-size="24" font-weight="800" fill="#20221F" letter-spacing="2">LINKWISE · 连线指南</text>
+  <rect x="920" y="64" width="200" height="32" rx="4" fill="#20221F"/>
+  <text x="1020" y="85" text-anchor="middle" font-family="monospace" font-size="14" fill="#FFBE36">OPEN INDEX · 2026-12</text>
+
+  <text x="80" y="240" font-family="'Noto Sans SC', Manrope, sans-serif" font-size="58" font-weight="800" fill="#20221F">每一次连接，都值得更好的选择。</text>
+  <text x="80" y="302" font-family="Manrope, sans-serif" font-size="26" font-weight="600" fill="#686B65">Find the Right Connection for Your Digital Life.</text>
+
+  <rect x="80" y="365" width="320" height="110" rx="8" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="2"/>
+  <text x="104" y="405" font-family="'Noto Sans SC', sans-serif" font-size="16" fill="#686B65">建档服务商与套餐库</text>
+  <text x="104" y="452" font-family="monospace" font-size="34" font-weight="700" fill="#20221F">57 品牌 / 194 档</text>
+
+  <rect x="440" y="365" width="320" height="110" rx="8" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="2"/>
+  <text x="464" y="405" font-family="'Noto Sans SC', sans-serif" font-size="16" fill="#686B65">消费决策与成本工具</text>
+  <text x="464" y="452" font-family="monospace" font-size="34" font-weight="700" fill="#375B46">8 大独立算价器</text>
+
+  <rect x="800" y="365" width="320" height="110" rx="8" fill="#20221F"/>
+  <text x="824" y="405" font-family="'Noto Sans SC', sans-serif" font-size="16" fill="#A5A8A0">全展开平级检索架构</text>
+  <text x="824" y="452" font-family="monospace" font-size="34" font-weight="700" fill="#FFBE36">20 入口直达</text>
+
+  <text x="80" y="582" font-family="monospace" font-size="16" fill="#686B65">透明套餐对比 · 计费周期分离 · 商业合作披露 · 客户端版本核验</text>
+</svg>

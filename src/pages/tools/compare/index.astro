@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PlanComparator from '../../../components/comparison/PlanComparator';
+import { getActiveProviders, getActivePlans } from '../../../lib/data';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const activeProviders = getActiveProviders();
+const activePlans = getActivePlans();
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+    { name: '机场套餐对比器', path: '/tools/compare/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="机场套餐对比器：多品牌套餐同屏参数比较与CSV导出 | LINKWISE连线指南"
+  description="选择 2 至 4 个在售机场套餐横向比对标牌价、月均成本、每 GB 单价、设备限制及线路协议，并支持生成参数化对比链接与 CSV 表格下载。"
+  canonicalPath="/tools/compare/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-5 border-b border-[var(--border-strong)] space-y-2">
+      <div class="text-xs font-mono-num text-[var(--accent-forest)] font-bold">TOOL 02 · 机场套餐对比器</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold m-0">机场套餐多维对比工作台</h1>
+      <p class="text-sm text-[var(--text-secondary)] max-w-3xl m-0">
+        统一账本口径横评 2–4 个真实在售档位，支持参数链接分享与 CSV 离线保存。
+      </p>
+    </header>
+
+    <PlanComparator client:load providers={activeProviders} plans={activePlans} />
+
+    <section class="lw-card p-4 space-y-2 text-xs">
+      <h2 class="text-sm font-extrabold m-0">计算公式与适用范围说明</h2>
+      <p class="text-[var(--text-secondary)] m-0">
+        月均等效价格仅对按月或按年周期性续费套餐计算（年付÷12），一次性永久包保留“不适用”提示；每 GB 单位成本根据对应计费期内的标称总流量算得。
+        延伸阅读：<a href="/articles/top-8-airports-entry-plans-comparison/" class="underline font-bold text-[var(--accent-forest)]">八大主流机场入门套餐横向对比</a> · <a href="/articles/all-monthly-airport-plans-price-summary/" class="underline font-bold text-[var(--accent-forest)]">主流机场月付套餐价格汇总</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

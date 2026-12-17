@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SmartFinder from '../../../components/providers/SmartFinder';
+import { allClients, getActiveProviders, getActivePlans, allArticleTasks } from '../../../lib/data';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const activeProviders = getActiveProviders();
+const activePlans = getActivePlans();
+const clashVerge = allClients.find((c) => c.slug === 'clash-verge-rev')!;
+const mihomo = allClients.find((c) => c.slug === 'mihomo')!;
+const clientArticles = allArticleTasks.filter((t) => t.templateType === 'client_guide');
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: 'Clash教程', path: '/clients/clash/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Clash机场推荐与Clash Verge Rev / Mihomo安装使用教程(2026-12核验) | LINKWISE连线指南"
+  description="原版 Clash 已停止维护，2026 年推荐使用 Clash Verge Rev (v2.6.0) 与 Mihomo (v1.19.35) 内核。提供官方 GitHub 下载核对、订阅导入排查与兼容 Clash 订阅的机场筛选。"
+  canonicalPath="/clients/clash/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-10">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">12 Clash教程</span>
+        <span class="text-[var(--text-secondary)]">实测官方最新：{clashVerge.latestVersion} · {clashVerge.releaseDate}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">Clash Verge Rev 与 Mihomo (Clash Meta) 配置及兼容机场指南</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        原版 Clash for Windows 及 Clash 内核早已停止开源维护。当前桌面端应统一迁移至基于 <strong class="text-[var(--text-primary)]">Mihomo 内核 ({mihomo.latestVersion})</strong> 的 <strong class="text-[var(--text-primary)]">Clash Verge Rev ({clashVerge.latestVersion})</strong>，支持 VLESS-Reality、Hysteria2 与 TUIC 等现代协议。
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="lw-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold m-0">{clashVerge.name}</h2>
+          <span class="font-mono-num text-xs font-bold bg-[var(--accent-forest-soft)] text-[var(--accent-forest)] px-2 py-0.5 rounded">
+            官方最新版 {clashVerge.latestVersion}
+          </span>
+        </div>
+        <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+          基于 Tauri 与 Rust 构建的跨平台 GUI（支持 {clashVerge.platforms.join(' / ')}），内置 TUN 虚拟网卡、系统代理一键切换及 Mihomo 规则提供商引擎。
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href={clashVerge.downloadUrl} target="_blank" rel="noopener noreferrer" class="lw-btn-primary !py-1.5 !px-3 !text-xs">
+            前往 GitHub Releases 官方下载 ↗
+          </a>
+          <a href="/articles/clash-verge-rev-official-download-and-guide/" class="lw-btn-secondary !py-1.5 !px-3 !text-xs">
+            查看完整图文步骤教程
+          </a>
+        </div>
+      </div>
+
+      <div class="lw-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold m-0">{mihomo.name}</h2>
+          <span class="font-mono-num text-xs font-bold bg-[var(--bg-subtle)] text-[var(--text-primary)] px-2 py-0.5 rounded">
+            内核版本 {mihomo.latestVersion}
+          </span>
+        </div>
+        <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+          原 Clash Meta 的官方继任核心，全面兼容规则集（Rule-Providers）、GeoSite/GeoIP 分流数据库与新版加密协议。Android 用户可配合 Clash Meta for Android 使用。
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href={mihomo.downloadUrl} target="_blank" rel="noopener noreferrer" class="lw-btn-secondary !py-1.5 !px-3 !text-xs">
+            查看 MetaCubeX/mihomo 仓库 ↗
+          </a>
+          <a href="/articles/clash-meta-mihomo-core-guide/" class="lw-btn-secondary !py-1.5 !px-3 !text-xs">
+            阅读 Mihomo 内核指南
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lw-card p-5 space-y-3">
+      <h2 class="text-lg font-extrabold m-0">导入机场订阅的四步安全检查流程</h2>
+      <ol class="space-y-2 text-sm text-[var(--text-secondary)] pl-5 m-0">
+        <li><strong class="text-[var(--text-primary)]">校验安装来源：</strong>仅从 <code class="font-mono-num">github.com/clash-verge-rev/clash-verge-rev</code> 下载，坚决拒绝搜索引擎广告中的非官方汉化安装包。</li>
+        <li><strong class="text-[var(--text-primary)]">清理旧代理占用：</strong>导入新机场订阅链接前，关闭旧版系统代理或其他冲突 VPN 客户端，防止本地请求被阻断报错。</li>
+        <li><strong class="text-[var(--text-primary)]">确认支持 Clash 通用订阅：</strong>如某低价机场强制只能下载其自研 App、不提供标准 YAML 订阅 URL，请先在购前向客服核实兼容性。</li>
+        <li><strong class="text-[var(--text-primary)]">选择 Rule（规则分流）模式：</strong>日常切勿开启 Global 全局代理，以免国内网盘/视频流量白白消耗套餐额度。</li>
+      </ol>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">兼容 Clash / Mihomo 通用订阅的机场实时筛选</h2>
+      <SmartFinder client:visible providers={activeProviders} plans={activePlans} compact={true} />
+    </section>
+
+    <section class="space-y-3 pt-4 border-t border-[var(--border-hairline)]">
+      <h2 class="text-lg font-extrabold m-0">客户端全部教程文档 ({clientArticles.length} 篇)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {clientArticles.map((art) => (
+          <a href={art.targetUrl} class="lw-card p-3.5 no-underline hover:border-[var(--accent-amber)] block">
+            <div class="text-[11px] font-mono-num text-[var(--text-secondary)]">#{art.id} · {art.keyword}</div>
+            <div class="font-bold text-sm text-[var(--text-primary)] mt-1">{art.publishTitle}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

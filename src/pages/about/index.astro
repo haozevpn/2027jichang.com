@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '关于我们', path: '/about/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`关于 ${SITE_CONFIG.brandEn} ${SITE_CONFIG.brandCn} | LINKWISE连线指南`}
+  description="了解 LINKWISE 连线指南的定位、消费账本决策方法论与数据透明度原则。"
+  canonicalPath="/about/"
+  schemas={schemas}
+>
+  <div class="lw-container py-10 max-w-4xl space-y-6">
+    <h1 class="text-3xl font-extrabold m-0">关于 {SITE_CONFIG.brandEn}（{SITE_CONFIG.brandCn}）</h1>
+    <p class="text-base text-[var(--text-secondary)] leading-relaxed">
+      LINKWISE 连线指南是一个围绕网络消费决策、机场套餐透明账本对比、正版客户端配置及基础网络知识构建的中文指南站。我们的宣传语是“{SITE_CONFIG.taglineCn}”。
+    </p>
+    <div class="lw-card p-5 space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+      <h2 class="text-lg font-extrabold text-[var(--text-primary)] m-0">我们解决什么痛点？</h2>
+      <ul class="list-disc pl-5 space-y-1.5 m-0">
+        <li>拆穿“把年付除以12当月付”、“把一次性永久流量当每月重设”以及模糊试用价格的营销障眼法。</li>
+        <li>严格隔离商业合作展位（首页固定 1–8 席）与客观价格/单价排行，不允许推广费干预数值筛选条件。</li>
+        <li>对已核验失联跑路服务（如奈云）和高危关联品牌（如隐云）进行长期警示归档并切断一切商业外链。</li>
+        <li>实时对接 GitHub Releases 官方仓库核验 Clash Verge Rev、Mihomo、v2rayN、sing-box 等软件版本，绝不传播不明来历破解版安装包。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

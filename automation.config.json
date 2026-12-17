@@ -1,0 +1,35 @@
+{
+  "siteName": "LINKWISE",
+  "brandCn": "连线指南",
+  "timezone": "Asia/Shanghai",
+  "schedule": "0 1 * * 1",
+  "initialArticles": 100,
+  "weeklyNewArticles": 6,
+  "weeklyReviewArticles": 12,
+  "verifyAllProviders": true,
+  "verifyPricing": true,
+  "checkCoupons": true,
+  "checkBrokenLinks": true,
+  "crossSiteDeduplication": true,
+  "verifyOfficialSources": true,
+  "enableIndexNow": true,
+  "requireReview": true,
+  "autoDeploy": false,
+  "updateDateOnlyWhenChanged": true,
+  "allowFewerArticlesWhenNoQualityTopics": true,
+  "api": {
+    "baseUrlEnv": "AI_API_BASE_URL",
+    "apiKeyEnv": "AI_API_KEY",
+    "modelEnv": "AI_MODEL",
+    "maxTokensPerRun": 120000,
+    "maxConcurrency": 3,
+    "requestTimeoutMs": 45000,
+    "maxRetries": 2
+  },
+  "editorial": {
+    "baselineVerifiedDate": "2026-12-17",
+    "allowUnverifiedNextYearClaims": false,
+    "forbidFabricatedBenchmarks": true,
+    "duplicateSimilarityThreshold": 0.65
+  }
+}

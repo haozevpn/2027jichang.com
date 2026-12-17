@@ -1,0 +1,373 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getActiveProviders, allClients } from '../../lib/data';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqPageSchema } from '../../lib/seo';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  group: string;
+  category: string;
+  keyword: string;
+  publishedAt: string;
+  updatedAt: string;
+  verifiedDate: string;
+  directAnswer: string;
+  relatedProviders: string[];
+  headings: HeadingItem[];
+  faqs?: { q: string; a: string }[];
+  sources?: { label: string; url: string; note?: string }[];
+  canonicalPath: string;
+  noindex?: boolean;
+  adjacentArticles?: { title: string; url: string; group: string }[];
+}
+
+const {
+  title,
+  description,
+  group,
+  category,
+  keyword,
+  publishedAt,
+  updatedAt,
+  verifiedDate,
+  directAnswer,
+  relatedProviders,
+  headings,
+  faqs = [],
+  sources = [],
+  canonicalPath,
+  noindex = false,
+  adjacentArticles = [],
+} = Astro.props;
+
+const activeProviders = getActiveProviders();
+const linkedProviders = activeProviders.filter((p) => relatedProviders.includes(p.slug)).slice(0, 6);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const schemas = [
+  buildArticleSchema({
+    title,
+    description,
+    path: canonicalPath,
+    publishedAt,
+    updatedAt,
+  }),
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: group, path: '/recommend/' },
+    { name: title, path: canonicalPath },
+  ]),
+  ...(faqs.length > 0 ? [buildFaqPageSchema(faqs)] : []),
+];
+---
+
+<BaseLayout
+  title={`${title} | LINKWISE连线指南`}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  noindex={noindex}
+  schemas={schemas}
+  showReadingProgress={true}
+>
+  <article class="lw-container py-8 sm:py-10">
+    <!-- 面包屑 -->
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-secondary)] flex flex-wrap items-center gap-1.5 mb-5">
+      <a href="/" class="hover:text-[var(--text-primary)]">首页</a>
+      <span>/</span>
+      <a href="/recommend/" class="hover:text-[var(--text-primary)]">{group}</a>
+      <span>/</span>
+      <span class="text-[var(--text-primary)] font-semibold">{category}</span>
+    </nav>
+
+    <!-- 文章标题头部 -->
+    <header class="pb-6 border-b border-[var(--border-strong)] max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 text-xs font-bold text-[#FFBE36]">{category}</span>
+        <span class="rounded bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-mono-num text-[var(--text-secondary)]">
+          核心意图：{keyword}
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[var(--text-primary)] m-0">
+        {title}
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] mt-3 mb-4 leading-relaxed">
+        {description}
+      </p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-mono-num text-[var(--text-secondary)]">
+        <span>发布日期：{publishedAt}</span>
+        <span>最近实质更新：{updatedAt}</span>
+        <span class="text-[var(--accent-forest)] font-bold">数据核验日期：{verifiedDate}</span>
+      </div>
+    </header>
+
+    <!-- 正文双栏阅读骨架：桌面端右侧为可见目录+关联品牌+工具；移动端目录直接置于正文上方（无隐藏抽屉） -->
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 min-w-0">
+        <!-- GEO / Bing Answer-First 核心结论框 -->
+        <section
+          aria-label="核心结论直答"
+          class="mb-6 rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-4 sm:p-5"
+        >
+          <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-[var(--accent-amber-ink)] mb-1.5">
+            ANSWER-FIRST · 核心选购与解答结论（核验日期 {verifiedDate}）
+          </div>
+          <p class="text-sm sm:text-base font-medium leading-relaxed text-[var(--text-primary)] m-0">
+            {directAnswer}
+          </p>
+        </section>
+
+        <!-- 移动端直接可见目录（第25节明确规定不依赖隐藏折叠菜单） -->
+        {tocHeadings.length > 0 && (
+          <nav
+            aria-label="文章章节目录（移动端可见）"
+            class="lg:hidden mb-6 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-4"
+          >
+            <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+              文章目录导航 ({tocHeadings.length})
+            </div>
+            <ol class="space-y-1.5 text-sm pl-4 m-0">
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'ml-3 text-xs text-[var(--text-secondary)]' : 'font-semibold'}>
+                  <a href={`#${h.slug}`} class="text-[var(--text-primary)] hover:text-[var(--accent-forest)] no-underline">
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <!-- 文章正文区域 -->
+        <div class="lw-prose max-w-none" id="lw-article-body">
+          <slot />
+        </div>
+
+        <!-- FAQ 结构化问答区 -->
+        {faqs.length > 0 && (
+          <section class="mt-10 pt-8 border-t border-[var(--border-strong)] space-y-4">
+            <h2 class="text-xl font-extrabold m-0">延伸常见问题 (FAQ)</h2>
+            <div class="space-y-3">
+              {faqs.map((item) => (
+                <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+                  <h3 class="text-base font-bold text-[var(--text-primary)] m-0 mb-1.5">{item.q}</h3>
+                  <p class="text-sm text-[var(--text-secondary)] m-0 leading-relaxed">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- 可复核参考资料 -->
+        {sources.length > 0 && (
+          <section class="mt-8 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 sm:p-5 space-y-2">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider m-0">参考资料与官方核验来源</h2>
+            <ul class="space-y-1.5 text-xs list-disc pl-5 m-0">
+              {sources.map((src) => (
+                <li>
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent-forest)] underline">
+                    {src.label}
+                  </a>
+                  {src.note && <span class="text-[var(--text-secondary)]"> — {src.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <!-- 延伸阅读 -->
+        {adjacentArticles.length > 0 && (
+          <section class="mt-8 pt-6 border-t border-[var(--border-hairline)] space-y-3">
+            <h2 class="text-base font-extrabold m-0">继续阅读相关主题</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {adjacentArticles.map((art) => (
+                <a
+                  href={art.url}
+                  class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 no-underline hover:border-[var(--accent-amber)] transition-colors"
+                >
+                  <div class="text-[11px] font-mono-num text-[var(--text-secondary)]">{art.group}</div>
+                  <div class="font-bold text-sm text-[var(--text-primary)] mt-1">{art.title}</div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <!-- 桌面端右侧栏：动态目录 + 关联机场品牌 + 客户端与算价工具 -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-6">
+        {tocHeadings.length > 0 && (
+          <nav
+            aria-label="桌面端文章目录"
+            class="hidden lg:block rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4"
+          >
+            <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-[var(--text-secondary)] pb-2 mb-2.5 border-b border-[var(--border-hairline)]">
+              文章目录 · CONTENTS
+            </div>
+            <ul class="space-y-1.5 text-xs list-none m-0 p-0" id="lw-desktop-toc">
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'pl-3' : ''}>
+                  <a
+                    href={`#${h.slug}`}
+                    data-toc-link={h.slug}
+                    class="block py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] no-underline transition-colors"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        {linkedProviders.length > 0 && (
+          <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 space-y-3">
+            <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-[var(--text-secondary)] pb-2 border-b border-[var(--border-hairline)]">
+              本文提及与相关建档品牌
+            </div>
+            <div class="space-y-2.5">
+              {linkedProviders.map((p) => (
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <img src={p.logo} alt={p.name} width={28} height={28} class="w-7 h-7 rounded border border-[var(--border-hairline)] object-cover bg-white shrink-0" />
+                    <div class="min-w-0">
+                      <a href={`/providers/${p.slug}/`} class="font-bold text-[var(--text-primary)] truncate block no-underline hover:text-[var(--accent-forest)]">
+                        {p.name}
+                      </a>
+                      <span class="font-mono-num text-[11px] text-[var(--text-secondary)]">
+                        {p.minPureMonthlyCNY ? `月付¥${p.minPureMonthlyCNY}起` : '见详情档案'}
+                      </span>
+                    </div>
+                  </div>
+                  <a href={`/providers/${p.slug}/`} class="px-2 py-1 rounded border border-[var(--border-strong)] text-[11px] font-semibold no-underline text-[var(--text-primary)] shrink-0">
+                    详情
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 space-y-2.5">
+          <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-[var(--text-secondary)] pb-2 border-b border-[var(--border-hairline)]">
+            消费核验工具与客户端中心
+          </div>
+          <ul class="space-y-1.5 text-xs list-none m-0 p-0">
+            <li><a href="/tools/finder/" class="font-semibold text-[var(--accent-forest)] hover:underline">→ 机场智能选购器</a></li>
+            <li><a href="/compare/" class="font-semibold text-[var(--accent-forest)] hover:underline">→ 多套餐横向对比器</a></li>
+            <li><a href="/tools/unit-cost/" class="font-semibold text-[var(--accent-forest)] hover:underline">→ 每GB流量成本计算器</a></li>
+            <li><a href="/tools/annual-cost/" class="font-semibold text-[var(--accent-forest)] hover:underline">→ 年度订阅费用对比计算</a></li>
+            <li><a href="/clients/downloads/" class="font-semibold text-[var(--text-primary)] hover:underline">→ 官方开源客户端下载 ({allClients[0].latestVersion})</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <!-- 技术示意图放大看图弹窗（原生 Dialog） -->
+  <dialog id="lw-diagram-lightbox" class="lw-dialog" aria-label="拓扑示意图放大查看">
+    <div class="p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
+        <span class="text-xs font-mono-num font-bold">示意图放大视图 (按 Esc 关闭)</span>
+        <button type="button" data-close-lightbox class="lw-btn-secondary !py-1 !px-2.5 !text-xs">关闭</button>
+      </div>
+      <div id="lw-lightbox-body" class="overflow-auto"></div>
+    </div>
+  </dialog>
+
+  <script>
+    function initArticleEnhancements() {
+      // 1. 代码块添加一键复制按钮
+      document.querySelectorAll('#lw-article-body pre').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('lw-code-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'lw-code-wrap relative';
+        pre.parentNode?.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '复制代码';
+        btn.className =
+          'absolute top-2 right-2 rounded bg-[#20221F] border border-[#494D45] px-2 py-1 text-[11px] font-mono-num text-[#FFBE36] cursor-pointer hover:bg-[#333630]';
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pre.textContent || '');
+            btn.textContent = '已复制';
+            setTimeout(() => (btn.textContent = '复制代码'), 1800);
+          } catch {
+            btn.textContent = '复制失败';
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      // 2. 桌面目录滚动定位高亮（用单个 observer，并在切换页面前清理）
+      if ((window as any).__lwTocObserver) {
+        (window as any).__lwTocObserver.disconnect();
+      }
+      const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((link) => document.getElementById(link.dataset.tocLink || ''))
+          .filter((el): el is HTMLElement => Boolean(el));
+
+        const obs = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                tocLinks.forEach((l) => {
+                  const match = l.dataset.tocLink === id;
+                  l.style.color = match ? 'var(--accent-forest)' : 'var(--text-secondary)';
+                  l.style.fontWeight = match ? '700' : '400';
+                });
+              }
+            }
+          },
+          { rootMargin: '-15% 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => obs.observe(el));
+        (window as any).__lwTocObserver = obs;
+      }
+
+      // 3. 图片/示意图放大灯箱
+      const dlg = document.getElementById('lw-diagram-lightbox') as HTMLDialogElement | null;
+      const body = document.getElementById('lw-lightbox-body');
+      document.querySelectorAll<HTMLButtonElement>('[data-zoom-diagram]').forEach((btn) => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const figure = btn.closest('figure');
+          const svg = figure?.querySelector('svg');
+          if (dlg && body && svg) {
+            body.innerHTML = '';
+            const cloned = svg.cloneNode(true) as SVGElement;
+            cloned.classList.remove('min-w-[600px]');
+            cloned.classList.add('w-full', 'h-auto');
+            body.appendChild(cloned);
+            dlg.showModal();
+          }
+        });
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-close-lightbox]').forEach((btn) => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => dlg?.close());
+      });
+    }
+
+    if (!(window as any).__lwArticleHooked) {
+      (window as any).__lwArticleHooked = true;
+      document.addEventListener('astro:page-load', initArticleEnhancements);
+    }
+    initArticleEnhancements();
+  </script>
+</BaseLayout>

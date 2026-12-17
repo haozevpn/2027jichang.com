@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="LINKWISE 连线指南 Logo">
+  <rect width="64" height="64" rx="12" fill="#20221F"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#E6E2D8" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M18 18V46H34" fill="none" stroke="#F7F5EF" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M31 20L46 44" fill="none" stroke="#FFBE36" stroke-width="5" stroke-linecap="square"/>
+  <circle cx="46" cy="20" r="4.5" fill="#FFBE36"/>
+  <circle cx="18" cy="18" r="2.5" fill="#375B46"/>
+</svg>

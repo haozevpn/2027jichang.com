@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allFaqs, allArticleTasks } from '../../lib/data';
+import { buildBreadcrumbSchema, buildFaqPageSchema } from '../../lib/seo';
+
+const helpQuickFaqs = [
+  {
+    q: '导入机场订阅时出现超时或解析报错怎么解决？',
+    a: '先暂时关闭本地残留的系统代理或其它代理软件开关；随后核对客户端是否为最新维护版（如 Clash Verge Rev 或 Shadowrocket，已停更的原版 Clash 无法解析新型 VLESS/Hysteria2 节点），若仍超时再切换备用订阅域名。',
+  },
+  {
+    q: '显示还有大量剩余流量但所有节点全红超时怎么办？',
+    a: '首先校准本机系统的日期与时区精度（TLS/VMess 对时间误差极敏感）；其次登录机场官网确认套餐是否超期、面板是否已重置订阅链接 Token 或触发并发设备上限。',
+  },
+  {
+    q: '为什么晚上 20:00–23:00 看视频明显变慢或丢包？',
+    a: '该时段为国内国际出口带宽公网拥塞高峰，直连与普通中转易受电信/联通/移动三网突发丢包波及；可先尝试切换不同落地国家与低负载中转节点，避免在单晚高峰期间耗尽故障排查时间。',
+  },
+  {
+    q: '怀疑机场老板停服跑路时，如何最大程度避免安全风险？',
+    a: '当官网主域及备用通知长期彻底失联且所有地区宽带都无法访问时，应立即在客户端内删去失效订阅配置，并立刻更换与该机场相同账号密码的重要个人邮箱和网盘密码，切勿轻信任何付费解封或代找回私信。',
+  },
+];
+
+const helpArticles = allArticleTasks.filter((t) => t.templateType === 'troubleshooting');
+
+const categoryGroups = Array.from(
+  allFaqs.reduce((acc, item) => {
+    const arr = acc.get(item.category) || [];
+    arr.push(item);
+    acc.set(item.category, arr);
+    return acc;
+  }, new Map<string, typeof allFaqs>())
+);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '常见问题', path: '/help/' },
+  ]),
+  buildFaqPageSchema(helpQuickFaqs),
+];
+---
+
+<BaseLayout
+  title="机场使用常见问题与故障排查大全(189个长尾问题索引) | LINKWISE连线指南"
+  description="收录 189 个机场选购、订阅导入失败、节点全红超时、晚高峰卡顿、流量偷跑与停服应急避坑高频问题，并提供 10 篇分步诊断故障排查指南。"
+  canonicalPath="/help/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-10">
+    <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">16 常见问题</span>
+        <span class="text-[var(--text-secondary)]">收录长尾问题库 {allFaqs.length} 问 · 分步诊断中心</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">机场使用常见问题与故障排查中心</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
+        订阅链接报错、有流量却无法联网、晚高峰突然断流或服务商疑似停服时，先对照下面 10 篇实战故障排查指引逐层隔离定位原因。
+      </p>
+    </header>
+
+    <section class="space-y-3" aria-label="核心高频快速解答">
+      <h2 class="text-xl font-extrabold m-0">高频应急快速直答 (FAQ)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {helpQuickFaqs.map((faq) => (
+          <div class="lw-card p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold m-0">十大核心故障分步诊断手册</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {helpArticles.map((art) => (
+          <a href={art.targetUrl} class="lw-card p-4 no-underline hover:border-[var(--accent-amber)] block">
+            <div class="font-mono-num text-[11px] text-[var(--accent-amber-ink)] font-bold">#{art.id} · 排查手册</div>
+            <div class="font-bold text-sm text-[var(--text-primary)] mt-1">{art.publishTitle}</div>
+            <p class="text-xs text-[var(--text-secondary)] mt-1 m-0">{art.searchIntent}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-5 pt-4 border-t border-[var(--border-hairline)]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-xl font-extrabold m-0">用户长尾问题库全集索引 ({allFaqs.length} 条)</h2>
+        <input
+          type="search"
+          id="lw-faq-filter"
+          placeholder="输入关键词即时过滤问题（如：倍率、跑路、小火箭）"
+          aria-label="过滤长尾问题库"
+          class="w-full sm:w-80 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs"
+        />
+      </div>
+
+      <div class="space-y-6" id="lw-faq-groups">
+        {categoryGroups.map(([catName, items]) => (
+          <div class="lw-card p-4 sm:p-5 space-y-3" data-faq-group>
+            <h3 class="text-base font-extrabold m-0 flex items-center justify-between">
+              <span>{catName}</span>
+              <span class="font-mono-num text-xs text-[var(--text-secondary)]">{items.length} 问</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {items.map((item) => (
+                <a
+                  href={item.mappedUrl}
+                  data-faq-item={item.question.toLowerCase()}
+                  class="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs text-[var(--text-primary)] no-underline hover:border-[var(--accent-amber)]"
+                >
+                  <span class="font-mono-num text-[10px] text-[var(--text-secondary)] mr-1">
+                    {String(item.id).padStart(3, '0')}
+                  </span>
+                  {item.question}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function bindFaqFilter() {
+      const input = document.getElementById('lw-faq-filter') as HTMLInputElement | null;
+      if (!input || input.dataset.bound === '1') return;
+      input.dataset.bound = '1';
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        document.querySelectorAll<HTMLElement>('[data-faq-item]').forEach((el) => {
+          const text = el.getAttribute('data-faq-item') || '';
+          el.style.display = !q || text.includes(q) ? '' : 'none';
+        });
+      });
+    }
+    document.addEventListener('astro:page-load', bindFaqFilter);
+    bindFaqFilter();
+  </script>
+</BaseLayout>

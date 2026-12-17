@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { TrafficCalculator } from '../../../components/calculators/AllCalculators';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+    { name: '流量消耗计算器', path: '/tools/traffic/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="机场流量消耗计算器：4K视频、网页与倍率真实月度配额预估 | LINKWISE连线指南"
+  description="根据每日网页浏览、每周 1080P/4K 流媒体时长、AI 与镜像下载量及节点倍率系数，计算每月应该购买 60GB、100GB、200GB 还是 500GB 机场套餐。"
+  canonicalPath="/tools/traffic/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-5 border-b border-[var(--border-strong)] space-y-2">
+      <div class="text-xs font-mono-num text-[var(--accent-forest)] font-bold">TOOL 03 · 流量消耗计算器</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold m-0">月度代理流量消耗估算器</h1>
+      <p class="text-sm text-[var(--text-secondary)] max-w-3xl m-0">
+        量化计算流媒体码率与高倍率节点系数，避免买多浪费或买少月中提前耗尽。
+      </p>
+    </header>
+
+    <TrafficCalculator client:load />
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div class="lw-card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold m-0">计算公式与参数依据</h2>
+        <p class="text-[var(--text-secondary)] m-0 leading-relaxed">
+          <code>裸传输流量 = 每日网页小时×30×0.08 + 周1080P小时×4.3×2.5 + 周4K小时×4.3×7.2 + AI互动GB + 下载GB</code>；
+          <code>面板计费总额 = 裸传输流量 × 节点扣费倍率</code>。1080P 流媒体约按 2.5GB/小时估计，4K 视频约按 7.2GB/小时估计（HDR/60fps 可能更高）。
+        </p>
+      </div>
+      <div class="lw-card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold m-0">相关深度指南</h2>
+        <ul class="space-y-1.5 pl-4 list-disc m-0">
+          <li><a href="/articles/100gb-monthly-airport-plans-comparison/" class="font-semibold text-[var(--accent-forest)] underline">100GB流量机场套餐横向对比</a></li>
+          <li><a href="/articles/4k-streaming-video-airport-traffic-guide/" class="font-semibold text-[var(--accent-forest)] underline">适合高清视频用户的机场流量选购指南</a></li>
+          <li><a href="/articles/troubleshoot-excessive-traffic-consumption/" class="font-semibold text-[var(--accent-forest)] underline">机场流量消耗过快如何排查</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

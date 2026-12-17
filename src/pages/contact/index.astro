@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '联系方式与更正', path: '/contact/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="联系方式与价格资料更正提交 | LINKWISE连线指南"
+  description="如发现机场套餐变更、优惠码失效或官网链接异常，欢迎联系 LINKWISE 编辑组核验更正。"
+  canonicalPath="/contact/"
+  schemas={schemas}
+>
+  <div class="lw-container py-10 max-w-4xl space-y-6">
+    <h1 class="text-3xl font-extrabold m-0">联系方式与资料勘误反馈</h1>
+    <div class="lw-card p-5 space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+      <p class="m-0">
+        网络服务套餐价格、流量规则、优惠码及官网域名随时可能发生调整。若您发现任意建档品牌的标牌价格变更、优惠码失效或存在跑路预警线索，请附带可复核截图或公告链接联系我们：
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5 m-0">
+        <li>编辑核验与数据勘误：<code class="font-mono-num text-[var(--text-primary)]">{SITE_CONFIG.contactEmail}</code></li>
+        <li>每周自动核验周期：北京时间每周一上午 09:00 触发（经人工审核后发布更新）。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

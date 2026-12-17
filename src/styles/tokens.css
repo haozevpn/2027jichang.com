@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light dark;
+
+  /* 浅色模式原始色板（暖瓷工业风格） */
+  --lw-canvas-light: #F7F5EF;
+  --lw-surface-light: #FFFFFF;
+  --lw-subtle-light: #EFECE3;
+  --lw-elevated-light: #FAF8F3;
+  --lw-ink-light: #20221F;
+  --lw-muted-light: #686B65;
+  --lw-border-light: #E6E2D8;
+  --lw-border-strong-light: #CFC9BA;
+  --lw-forest-light: #375B46;
+  --lw-forest-soft-light: #EAF1EC;
+  --lw-amber-ink-light: #7A5100;
+  --lw-amber-soft-light: #FFF4D6;
+  --lw-danger-light: #B43427;
+  --lw-danger-soft-light: #FCECE9;
+
+  /* 深色模式原始色板（暖炭墨色） */
+  --lw-canvas-dark: #151715;
+  --lw-surface-dark: #1D1F1C;
+  --lw-subtle-dark: #252824;
+  --lw-elevated-dark: #2A2D28;
+  --lw-ink-dark: #F3EFE6;
+  --lw-muted-dark: #A6A8A0;
+  --lw-border-dark: #333630;
+  --lw-border-strong-dark: #494D45;
+  --lw-forest-dark: #6BA784;
+  --lw-forest-soft-dark: #1E2E25;
+  --lw-amber-ink-dark: #FFD269;
+  --lw-amber-soft-dark: #332912;
+  --lw-danger-dark: #F27266;
+  --lw-danger-soft-dark: #361C19;
+
+  /* 语义映射（Fallback -> prefers-color-scheme -> light-dark） */
+  --bg-canvas: var(--lw-canvas-light);
+  --bg-surface: var(--lw-surface-light);
+  --bg-subtle: var(--lw-subtle-light);
+  --bg-elevated: var(--lw-elevated-light);
+  --text-primary: var(--lw-ink-light);
+  --text-secondary: var(--lw-muted-light);
+  --border-hairline: var(--lw-border-light);
+  --border-strong: var(--lw-border-strong-light);
+  --accent-forest: var(--lw-forest-light);
+  --accent-forest-soft: var(--lw-forest-soft-light);
+  --accent-amber: #FFBE36;
+  --accent-amber-ink: var(--lw-amber-ink-light);
+  --accent-amber-soft: var(--lw-amber-soft-light);
+  --danger-ink: var(--lw-danger-light);
+  --danger-soft: var(--lw-danger-soft-light);
+
+  /* 恒定石墨黑导航带 */
+  --nav-bg: #20221F;
+  --nav-surface: #2A2D29;
+  --nav-border: #383B35;
+  --nav-text: #F7F5EF;
+  --nav-muted: #A9ACA5;
+
+  /* 排版栈 */
+  --font-sans: 'Manrope', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--lw-canvas-dark);
+    --bg-surface: var(--lw-surface-dark);
+    --bg-subtle: var(--lw-subtle-dark);
+    --bg-elevated: var(--lw-elevated-dark);
+    --text-primary: var(--lw-ink-dark);
+    --text-secondary: var(--lw-muted-dark);
+    --border-hairline: var(--lw-border-dark);
+    --border-strong: var(--lw-border-strong-dark);
+    --accent-forest: var(--lw-forest-dark);
+    --accent-forest-soft: var(--lw-forest-soft-dark);
+    --accent-amber-ink: var(--lw-amber-ink-dark);
+    --accent-amber-soft: var(--lw-amber-soft-dark);
+    --danger-ink: var(--lw-danger-dark);
+    --danger-soft: var(--lw-danger-soft-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--lw-canvas-light), var(--lw-canvas-dark));
+    --bg-surface: light-dark(var(--lw-surface-light), var(--lw-surface-dark));
+    --bg-subtle: light-dark(var(--lw-subtle-light), var(--lw-subtle-dark));
+    --bg-elevated: light-dark(var(--lw-elevated-light), var(--lw-elevated-dark));
+    --text-primary: light-dark(var(--lw-ink-light), var(--lw-ink-dark));
+    --text-secondary: light-dark(var(--lw-muted-light), var(--lw-muted-dark));
+    --border-hairline: light-dark(var(--lw-border-light), var(--lw-border-dark));
+    --border-strong: light-dark(var(--lw-border-strong-light), var(--lw-border-strong-dark));
+    --accent-forest: light-dark(var(--lw-forest-light), var(--lw-forest-dark));
+    --accent-forest-soft: light-dark(var(--lw-forest-soft-light), var(--lw-forest-soft-dark));
+    --accent-amber-ink: light-dark(var(--lw-amber-ink-light), var(--lw-amber-ink-dark));
+    --accent-amber-soft: light-dark(var(--lw-amber-soft-light), var(--lw-amber-soft-dark));
+    --danger-ink: light-dark(var(--lw-danger-light), var(--lw-danger-dark));
+    --danger-soft: light-dark(var(--lw-danger-soft-light), var(--lw-danger-soft-dark));
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}

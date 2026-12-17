@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { UnitCostCalculator } from '../../../components/calculators/AllCalculators';
+import { buildBreadcrumbSchema } from '../../../lib/seo';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '网络工具', path: '/tools/' },
+    { name: '每GB流量成本计算器', path: '/tools/unit-cost/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="每GB流量成本计算器：隔离月付、年付与不限时单价公式 | LINKWISE连线指南"
+  description="严格区分月度重置、年度总量与一次性不限时流量包口径，叠加流量实际利用率与节点扣费倍率，精准算出每 GB 真实流量消费单价。"
+  canonicalPath="/tools/unit-cost/"
+  schemas={schemas}
+>
+  <div class="lw-container py-8 sm:py-10 space-y-8">
+    <header class="pb-5 border-b border-[var(--border-strong)] space-y-2">
+      <div class="text-xs font-mono-num text-[var(--accent-forest)] font-bold">TOOL 05 · 每GB流量成本计算器</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold m-0">每 GB 流量真实单位成本计算器</h1>
+      <p class="text-sm text-[var(--text-secondary)] max-w-3xl m-0">
+        月付、年付与一次性不限时套餐采用截然不同的核算逻辑；绝不把一次性流量错误折算为固定月度流量。
+      </p>
+    </header>
+
+    <UnitCostCalculator client:load />
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div class="lw-card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold m-0">四类计费口径算法差异</h2>
+        <ul class="space-y-1 text-[var(--text-secondary)] pl-4 list-disc m-0">
+          <li><strong>月付/年付总配额：</strong>周期内名义总流量 = 标称容量；每月实付/折合 = 总价或总价÷12。</li>
+          <li><strong>年付每月重置：</strong>周期内名义总流量 = 月配额 × 12（前提是不跨月结转）。</li>
+          <li><strong>一次性不限时包：</strong>仅用总价÷总配额得出单价（通常 ¥0.20–¥0.66/GB），月均现金流标记为“不适用”。</li>
+        </ul>
+      </div>
+      <div class="lw-card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold m-0">延伸阅读</h2>
+        <ul class="space-y-1.5 pl-4 list-disc m-0">
+          <li><a href="/articles/traffic-multiplier-and-real-unit-cost/" class="font-semibold text-[var(--accent-forest)] underline">机场线路流量倍率与套餐成本的关系</a></li>
+          <li><a href="/articles/cost-effective-airport-unit-price-comparison/" class="font-semibold text-[var(--accent-forest)] underline">高性价比机场消费账本：每GB流量单价分析</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
