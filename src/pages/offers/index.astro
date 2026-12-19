@@ -2,25 +2,46 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DiscountCalculator } from '../../components/calculators/AllCalculators';
 import { allCoupons, getActivePlans, getActiveProviders } from '../../lib/data';
-import { buildBreadcrumbSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqPageSchema, buildItemListSchema } from '../../lib/seo';
 
 const activePlans = getActivePlans();
 const activeProviders = getActiveProviders();
 const providerMap = new Map(activeProviders.map((p) => [p.slug, p]));
 const trialPlans = activePlans.filter((p) => p.billingCycle === 'trial');
 
+const offerFaqs = [
+  {
+    q: '机场优惠码是“永久循环折扣”还是“仅首单优惠”？',
+    a: '不同品牌策略差异很大：部分（如极连云 JLY888）标注为长期 8 折，而部分（如云界线 yjx888）仅限新用户首单 8 折，次月续费将恢复原价。使用本页折扣计算器可直观核算跨期均摊成本。',
+  },
+  {
+    q: '为什么年付特惠套餐（如 ¥90–¥96/年）不能叠加 7 折或 8 折优惠码？',
+    a: '入门级年付特惠包本身单价已压低，多数机场（如神行加速）在规则中明确写明特惠年付不参与叠加折扣码，请以下单结算页实际抵扣为准。',
+  },
+];
+
 const schemas = [
   buildBreadcrumbSchema([
     { name: '首页', path: '/' },
-    { name: '机场优惠', path: '/offers/' },
+    { name: '机场优惠码', path: '/offers/' },
   ]),
+  buildItemListSchema(
+    '2026-2027 已建档在售机场优惠码与阶梯折扣清单',
+    allCoupons.map((c) => ({
+      name: `${c.providerName}${c.code ? ` (${c.code})` : ''} — ${c.description}`,
+      path: `/providers/${c.providerSlug}/`,
+    }))
+  ),
+  buildFaqPageSchema(offerFaqs),
 ];
 ---
 
 <BaseLayout
-  title="2026年12月机场优惠码、折扣码与一元试用体验汇总 | LINKWISE连线指南"
-  description="汇总极连云 JLY888、光年梯 GNT80、快狸 kl888、云界线 yjx888、速界 sujie888 等 11 家机场优惠码、多周期阶梯折扣及试用方案，并提供折后首单与续费均摊计算器。"
+  title="机场优惠码与一元试用梯子汇总(2026年12月)：11家折扣码与续费计算 | LINKWISE连线指南"
+  description="汇总极连云 JLY888、光年梯 GNT80、快狸 kl888、云界线 yjx888、速界 sujie888 等 11 家机场梯子优惠码、多周期阶梯折扣及试用体验，附折后均摊计算器。"
   canonicalPath="/offers/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场优惠码', '梯子优惠码', '一元试用机场']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">
@@ -34,6 +55,13 @@ const schemas = [
         优惠码能降低首单或单次试错成本，但需要注意区分“仅首单 8 折（如 yjx888）”与“长期循环折扣”及“年付特惠包除外条款”。以下信息均来自建档服务商公开说明，实际折减请在结算页实测确认。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="机场优惠券核验结论">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 优惠码使用与防套路要点</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        截至核验日共收录 <strong>{allCoupons.length} 条优惠信息</strong> 与 <strong>{trialPlans.length} 项低价试用套餐</strong>。输入优惠码前务必分清<strong>首单限次</strong>与<strong>循环续费折扣</strong>，低价特惠年付档通常不可再叠加折扣码；建议结合下方 <a href="/tools/discount/" class="underline font-bold text-[var(--accent-forest)]">优惠码均摊计算器</a> 核实 3–12 个月总成本。
+      </p>
+    </section>
 
     <section class="space-y-3">
       <h2 class="text-xl font-extrabold m-0">已建档品牌优惠码与多周期折减台账 ({allCoupons.length} 条)</h2>
@@ -101,6 +129,18 @@ const schemas = [
     <section class="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
       <h2 class="text-xl font-extrabold m-0">在线折扣与续费均摊计算器</h2>
       <DiscountCalculator client:visible coupons={allCoupons} plans={activePlans} />
+    </section>
+
+    <section class="lw-card p-5 space-y-3" aria-label="优惠码使用问答">
+      <h2 class="text-lg font-extrabold m-0">机场优惠码使用注意事项 (FAQ)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {offerFaqs.map((faq) => (
+          <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
+            <p class="lw-faq-a text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
   </div>
 </BaseLayout>

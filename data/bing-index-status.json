@@ -1,0 +1,1593 @@
+{
+  "siteUrl": "https://2027jichang.com",
+  "updatedAt": "2026-12-19T13:32:29.503Z",
+  "governanceNotices": [
+    "IndexNow 提交成功不代表已经收录。",
+    "Sitemap 存在不代表已经获得排名。",
+    "不得承诺排名和流量。"
+  ],
+  "bingWebmasterReadiness": {
+    "msvalidateMetaConfigured": false,
+    "bingSiteAuthXmlPresent": false,
+    "indexNowKeyConfigured": false,
+    "robotsTxtReady": true,
+    "sitemapReady": true,
+    "sitemapUrlCount": 173
+  },
+  "summary": {
+    "totalTrackedUrls": 173,
+    "submittedPendingCrawl": 0,
+    "crawledVerified": 0,
+    "indexedVerified": 0,
+    "notSubmitted": 173
+  },
+  "recentSubmissions": [
+    {
+      "timestamp": "2026-12-19T13:29:57.448Z",
+      "dryRun": true,
+      "changedOnly": true,
+      "urlCount": 116,
+      "httpStatus": null,
+      "note": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据"
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://2027jichang.com/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/about/",
+      "sitemapLastmod": "2026-12-17",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/academy/routes/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/100gb-monthly-airport-plans-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/200gb-monthly-airport-plans-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/4k-streaming-video-airport-traffic-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/500gb-plus-high-traffic-airport-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airport-client-compatibility-matrix/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airport-coupons-and-tiered-discounts-summary/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airport-device-concurrency-limits-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airport-line-types-and-pricing-tiers/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airport-promotions-and-price-history-log/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airport-ranking-methodology-and-plans-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airports-around-10-yuan-per-month/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airports-under-5-yuan-per-month-fact-check/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/airports-within-20-yuan-budget/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/all-monthly-airport-plans-price-summary/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/all-one-time-payg-plans-price-summary/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/android-proxy-clients-recommendation/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/anthropic-claude-availability-and-login-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/beginner-friendly-airport-selection-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/bgp-transit-airport-lines-characteristics/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/billing-cycle-risk-monthly-vs-yearly-analysis/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/budget-airports-low-cost-plans-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/budget-tiered-airport-buying-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/chatgpt-access-issues-and-troubleshooting/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/chatgpt-compatible-airport-selection-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/clash-compatible-airports-and-subscription-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/clash-meta-mihomo-core-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/clash-verge-rev-official-download-and-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/clash-vs-shadowrocket-vs-sing-box-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/community-github-zhihu-reddit-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/cost-effective-airport-unit-price-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/cross-border-remote-work-network-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/dedicated-airports-around-30-yuan-budget/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/dedicated-iepl-iplc-airport-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/dedicated-vs-shared-bandwidth-in-marketing/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/direct-vs-transit-vs-dedicated-lines-explained/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/gemini-claude-network-requirements-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/github-slow-access-and-release-download-fix/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/global-mainstream-ai-tools-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/google-account-security-and-recovery-email/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/google-account-sms-verification-troubleshooting/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/google-authenticator-device-migration-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/google-gemini-availability-and-network-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/guangnianti-vs-dalaoyun-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/guangnianti-vs-kuaili-buying-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/hiddify-client-download-and-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/high-speed-airport-bandwidth-buying-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/high-traffic-airport-plans-analysis/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/hk-jp-sg-nodes-selection-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/how-to-evaluate-evening-peak-network-quality/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/how-to-handle-expired-airport-plan/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/iphone-ios-proxy-clients-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/jilianyun-vs-dalaoyun-plans-diff/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/jilianyun-vs-guangnianti-plans-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/jilianyun-vs-kuaili-price-traffic/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/kuaili-vs-sujie-pricing-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/light-user-low-cost-airport-plans/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/line-speed-bandwidth-delay-product-relationship/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/low-latency-gaming-airport-selection-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/macos-proxy-clients-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/minimize-loss-when-airport-shuts-down/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/multi-device-unlimited-concurrent-airports/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/no-expiry-lifetime-traffic-airport-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/overseas-websites-and-apps-directory/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/pay-as-you-go-airport-plans-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/quantumult-x-features-and-setup-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/shadowrocket-download-install-and-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/shadowrocket-ios-airport-selection-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/shunyun-vs-huanqiuti-service-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/sing-box-universal-platform-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/stable-airport-long-term-selection-criteria/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/stash-clash-ios-beginner-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/sujie-vs-shenxing-plans-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/surge-ios-mac-features-and-audience/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/top-8-airports-annual-cost-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/top-8-airports-entry-plans-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/top-8-airports-high-traffic-plans-comparison/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/traffic-multiplier-and-real-unit-cost/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/troubleshoot-all-nodes-timeout/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/troubleshoot-excessive-traffic-consumption/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/troubleshoot-partial-nodes-unreachable/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/troubleshoot-subscription-import-failure/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/troubleshoot-traffic-remaining-no-connection/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/us-and-europe-nodes-latency-characteristics/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/us-apple-id-official-requirements-and-faq/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/v2rayn-official-download-and-setup/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/v2rayng-android-install-and-guide/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/verify-plan-activation-after-purchase/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/what-to-do-after-changing-subscription-url/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/who-needs-iplc-dedicated-airport/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/why-airport-slows-down-at-night/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/why-iepl-dedicated-airports-vary-in-price/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/articles/windows-proxy-clients-selection-and-setup/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/clients/clash/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/clients/downloads/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/clients/shadowrocket/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/compare/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/contact/",
+      "sitemapLastmod": "2026-12-17",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/digital/accounts/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/digital/ai/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/digital/websites/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/disclosure/",
+      "sitemapLastmod": "2026-12-17",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/editorial-policy/",
+      "sitemapLastmod": "2026-12-17",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/guides/budget/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/guides/dedicated/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/guides/high-traffic/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/guides/no-expiry/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/guides/pay-as-you-go/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/guides/reliability/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/help/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/offers/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/privacy/",
+      "sitemapLastmod": "2026-12-17",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/99ba/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/bianjieyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/bianyuanjiedian/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/dageyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/dalaoyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/dengta/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/duolaameng/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/edge-x/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/feimaoyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/feiniaoyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/guangnianti/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/guangsuyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/huanqiuti/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/huanyuyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/huayun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/jilianyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/jinyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/jisucloud/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/jisuyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/jiuyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/kedajiasuqi/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/kexinyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/kuaili/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/kunpeng/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/lingmao/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/liulianyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/lizione/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/longmaoyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/lumina/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/miaomiaoyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/naiyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/nicejiasu/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/pinhaolian/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/qingyunti/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/quanqiuyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/shandianshu/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/shanhai/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/shanshuiyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/shenxing/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/shunyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/sujie/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/xingdaomeng/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/xundavpn/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/yingzi/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/yinyun/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/yunjiexian/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/providers/yuntujichang/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "尚未提交 IndexNow",
+      "crawlState": "not_submitted",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/ranking/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/recommend/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/annual-cost/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/discount/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/finder/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/latency/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/traffic/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/transfer/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    },
+    {
+      "url": "https://2027jichang.com/tools/unit-cost/",
+      "sitemapLastmod": "2026-12-19",
+      "inSitemap": true,
+      "lastSubmittedAt": null,
+      "lastIndexNowResult": "未配置 INDEXNOW_KEY 环境变量（且未部署校验密钥文件），跳过实网推送并标记为待配置凭据",
+      "crawlState": "dry_run_queued",
+      "lastVerifiedInBingAt": null
+    }
+  ]
+}

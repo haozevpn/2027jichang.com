@@ -4,6 +4,8 @@ import type { ArticleTask } from './build-article-tasks.ts';
 import type { ProviderRecord, PlanRecord, CouponRecord, ClientRecord } from '../src/lib/data.ts';
 import { callOpenAICompatible, PROJECT_ROOT } from './lib/ai-client.ts';
 import { TOPIC_SPECIFIC_INSIGHTS } from './lib/topic-insights.ts';
+import { resolveArticleBlueprint } from './lib/article-content/index.ts';
+import { cleanDescription } from './lib/article-content/types.ts';
 
 const DATA_DIR = path.join(PROJECT_ROOT, 'data');
 const SITE_BASE = (process.env.SITE_URL || 'https://2027jichang.com').replace(/\/+$/, '');
@@ -586,18 +588,51 @@ export async function generateArticleFile(
   }
 
   const { providers, plans, coupons, clients } = loadData();
+  const activeProviders = providers.filter(
+    (p) => p.serviceStatus === 'active_partner' || p.serviceStatus === 'active_catalog'
+  );
+  const activeSlugs = new Set(activeProviders.map((p) => p.slug));
+  const activePlans = plans.filter((pl) => activeSlugs.has(pl.providerSlug) && !pl.isHistorical);
+
+  const CATEGORY_MAP: Record<string, string> = {
+    recommendation: '机场选购与决策',
+    comparison: '品牌与套餐横向对比',
+    client_guide: '客户端教程与版本核验',
+    tech_guide: '网络工程与线路技术',
+    troubleshooting: '故障排查与应急处理',
+    digital_resource: 'AI工具与海外资源',
+  };
 
   let directAnswer = '';
   let bodyContent = '';
   let faqs: { q: string; a: string }[] = [];
   let sources: { label: string; url: string; note?: string }[] = [];
-  let category = task.group;
+  let category = CATEGORY_MAP[task.templateType] || task.group;
+  let customDescription = '';
 
   // 若配置了真实的兼容 OpenAI API Key 与模型，优先调用外部模型扩写并结合本地核验事实；否则使用真实数据库组装生成完整专业指南
   const systemPrompt =
     '你是 LINKWISE 连线指南的资深技术与消费研究编辑。严格基于提供的真实机场套餐数据生成中文 MDX 指南。绝不虚构任何测速评分、价格、优惠码或 2027 年未知数据；不使用任何管理后台凭据；开头直答核心结论。';
 
-  if (task.templateType === 'recommendation') {
+  const blueprint = resolveArticleBlueprint({
+    task,
+    providers,
+    activeProviders,
+    plans,
+    activePlans,
+    coupons,
+    clients,
+    siteBase: SITE_BASE,
+  });
+
+  if (blueprint) {
+    directAnswer = blueprint.directAnswer;
+    bodyContent = blueprint.body;
+    faqs = blueprint.faqs;
+    sources = blueprint.sources;
+    customDescription = blueprint.description;
+    if (blueprint.category) category = blueprint.category;
+  } else if (task.templateType === 'recommendation') {
     category = '机场选购与决策';
     const picked = pickPlansForRecommendation(task, plans, providers);
     directAnswer = picked.directAnswer;
@@ -673,10 +708,12 @@ ${picked.caveats.map((c) => `- ${c}`).join('\n')}
     sources = res.sources;
   }
 
-  // 注入针对单篇文章的专属深度研究模块，彻底拉大站内同组文章间差异度
-  const insight = TOPIC_SPECIFIC_INSIGHTS[task.id];
-  if (insight) {
-    bodyContent = `${bodyContent}\n\n## ${insight.customSectionTitle}\n\n${insight.customMarkdown}`;
+  // 仅非定制蓝图回退分支追加专属深度模块，防止已集成正文的文章重复
+  if (!blueprint) {
+    const insight = TOPIC_SPECIFIC_INSIGHTS[task.id];
+    if (insight) {
+      bodyContent = `${bodyContent}\n\n## ${insight.customSectionTitle}\n\n${insight.customMarkdown}`;
+    }
   }
 
   // 若用户环境变量启用了 AI API，则执行 API 增润扩展；否则直接使用上方高信息密度实数内容
@@ -691,7 +728,8 @@ ${picked.caveats.map((c) => `- ${c}`).join('\n')}
     apiNote = aiRes.costEstimateNote;
   }
 
-  const description = `${task.publishTitle}：${directAnswer.slice(0, 125)}...`.replace(/\s+/g, ' ');
+  const description = customDescription || cleanDescription(task.publishTitle, directAnswer);
+  const effectiveUpdatedAt = blueprint ? '2026-12-19' : task.publishedAt;
 
   const frontmatter = `---
 backlogId: ${yamlStr(task.id)}
@@ -704,7 +742,7 @@ keyword: ${yamlStr(task.keyword)}
 secondaryKeywords: ${JSON.stringify(task.secondaryKeywords)}
 templateType: ${yamlStr(task.templateType)}
 publishedAt: ${yamlStr(task.publishedAt)}
-updatedAt: ${yamlStr(task.publishedAt)}
+updatedAt: ${yamlStr(effectiveUpdatedAt)}
 verifiedDate: ${yamlStr(task.verifiedDate)}
 directAnswer: ${yamlStr(directAnswer)}
 relatedProviders: ${JSON.stringify(task.relatedProviders)}

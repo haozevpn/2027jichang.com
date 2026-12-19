@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ArticleTopologyDiagram from '../../../components/article/ArticleTopologyDiagram.astro';
 import { allArticleTasks } from '../../../lib/data';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../../lib/seo';
 
 const techArticles = allArticleTasks.filter((t) => t.templateType === 'tech_guide');
 
@@ -11,6 +11,10 @@ const schemas = [
     { name: '首页', path: '/' },
     { name: '线路技术', path: '/academy/routes/' },
   ]),
+  buildItemListSchema(
+    '机场线路架构与跨境网络工程专题文章目录',
+    techArticles.map((art) => ({ name: art.publishTitle, path: art.targetUrl }))
+  ),
 ];
 ---
 
@@ -18,6 +22,8 @@ const schemas = [
   title="机场线路技术与网络知识库：IEPL、IPLC、BGP中转、倍率与延迟原理 | LINKWISE连线指南"
   description="系统梳理跨境网络代理的三大链路拓扑（直连、BGP中转、IPLC/IEPL专线）、带宽时延积(BDP)、流量倍率扣费与晚高峰丢包识别技术。"
   canonicalPath="/academy/routes/"
+  updatedAt="2026-12-19"
+  aboutTopics={['IEPL专线', 'IPLC专线', 'BGP中转', '流量倍率']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -31,6 +37,13 @@ const schemas = [
         看懂节点名称背后的网络工程原理，才能识别虚标“专线”、高倍率流量稀释和峰值带宽营销话术。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="线路技术核心结论">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 机场线路与倍率分辨指南</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        普通用户 ¥10–¥22/月首选 <strong>BGP 三网多线中转</strong>，晚高峰抗波动要求高选明码 <strong>IEPL/IPLC 物理专线</strong>；计算单价时必须把节点倍率和三网本地入口质量纳入评估，不能只看标称总流量。
+      </p>
+    </section>
 
     <ArticleTopologyDiagram />
 

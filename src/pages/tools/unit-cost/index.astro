@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { UnitCostCalculator } from '../../../components/calculators/AllCalculators';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from '../../../lib/seo';
 
 const schemas = [
   buildBreadcrumbSchema([
@@ -9,6 +9,11 @@ const schemas = [
     { name: '网络工具', path: '/tools/' },
     { name: '每GB流量成本计算器', path: '/tools/unit-cost/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: '每 GB 流量真实单位成本计算器',
+    description: '区分月付、年付月重置、年付总包与一次性不限时流量包，核算节点倍率下的真实每 GB 流量成本。',
+    path: '/tools/unit-cost/',
+  }),
 ];
 ---
 
@@ -16,6 +21,7 @@ const schemas = [
   title="每GB流量成本计算器：隔离月付、年付与不限时单价公式 | LINKWISE连线指南"
   description="严格区分月度重置、年度总量与一次性不限时流量包口径，叠加流量实际利用率与节点扣费倍率，精准算出每 GB 真实流量消费单价。"
   canonicalPath="/tools/unit-cost/"
+  updatedAt="2026-12-19"
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">

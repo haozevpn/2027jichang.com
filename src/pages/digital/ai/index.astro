@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { allArticleTasks, getActiveProviders } from '../../../lib/data';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../../lib/seo';
 
 const aiArticles = allArticleTasks.filter((t) => ['022', '023', '091', '092', '093', '094'].includes(t.id));
 const aiProviders = getActiveProviders().filter((p) => p.supportsAiClaim).slice(0, 12);
@@ -11,6 +11,10 @@ const schemas = [
     { name: '首页', path: '/' },
     { name: 'AI工具', path: '/digital/ai/' },
   ]),
+  buildItemListSchema(
+    'ChatGPT / Gemini / Claude 网络合规与机场兼容指南清单',
+    aiArticles.map((art) => ({ name: art.publishTitle, path: art.targetUrl }))
+  ),
 ];
 ---
 
@@ -18,6 +22,8 @@ const schemas = [
   title="AI工具网络使用条件、ChatGPT/Gemini/Claude支持地区与故障排查 | LINKWISE连线指南"
   description="核查 ChatGPT、Google Gemini、Anthropic Claude 等主流 AI 平台的官方支持国家/地区资格、共享 IP 风控成因及兼容 AI 解锁宣传的网络服务清单。"
   canonicalPath="/digital/ai/"
+  updatedAt="2026-12-19"
+  aboutTopics={['ChatGPT可用节点', 'Claude使用条件', 'Gemini支持地区']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -31,6 +37,13 @@ const schemas = [
         访问国际 AI 服务既取决于所在国家/地区是否处于平台官方支持列表，也与出口 IP 信誉度、浏览器缓存状态和分流规则是否完整覆盖相关 API 域名密切相关。本站严格遵循服务条款，不提供绕过平台安全风控、账号验证或身份欺诈的操作。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="AI访问地区建议">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · AI 办公节点地区选择要点</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        ChatGPT、Claude 与 Gemini 普遍不支持香港出口；建议在分流策略组中单独将 AI 相关域名锁定至 <strong>日本、新加坡或美国</strong> 低复用节点，避免自动测速切回香港引发地区受限或 Cloudflare 拦截。
+      </p>
+    </section>
 
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="lw-card p-5 space-y-2">

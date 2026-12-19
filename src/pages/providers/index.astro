@@ -7,7 +7,7 @@ import {
   getPendingProviders,
   getRiskProviders,
 } from '../../lib/data';
-import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildDatasetSchema, buildItemListSchema } from '../../lib/seo';
 
 const partners = getPartnerProviders();
 const allActive = getActiveProviders();
@@ -18,8 +18,14 @@ const riskList = getRiskProviders();
 const schemas = [
   buildBreadcrumbSchema([
     { name: '首页', path: '/' },
-    { name: '机场大全', path: '/providers/' },
+    { name: '机场大全与梯子导航', path: '/providers/' },
   ]),
+  buildDatasetSchema({
+    name: '2026-2027 全网 57 家机场与梯子品牌档案与风险隔离清单',
+    description: `收录 ${allActive.length} 家已核验在售机场梯子、${pendingList.length} 家待核验条目与 ${riskList.length} 家已跑路/高危品牌警告档案。`,
+    path: '/providers/',
+    keywords: ['机场大全', '梯子导航', '机场品牌测评', '防跑路名单'],
+  }),
   buildItemListSchema(
     'LINKWISE 机场品牌全量建档索引',
     allActive.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
@@ -28,9 +34,11 @@ const schemas = [
 ---
 
 <BaseLayout
-  title="机场大全与全部建档品牌索引(57家核验状态) | LINKWISE连线指南"
-  description={`LINKWISE 连线指南完整收录 ${allProviders.length} 家机场品牌档案：固定前 8 位合作品牌披露、${nonPartnerActive.length} 家固定随机种子排序在售机场、${pendingList.length} 家待补全品牌与 ${riskList.length} 家跑路高危隔离档案。`}
+  title="机场大全与梯子导航(2026-2027)：57家品牌核验档案与跑路避雷名单 | LINKWISE连线指南"
+  description={`完整收录 ${allProviders.length} 家机场与梯子品牌档案：固定前 8 位合作品牌披露、${nonPartnerActive.length} 家固定种子排序在售机场、${pendingList.length} 家待补全品牌与 ${riskList.length} 家跑路高危隔离档案。`}
   canonicalPath="/providers/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场大全', '梯子导航', '机场跑路名单']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -45,6 +53,13 @@ const schemas = [
       </p>
     </header>
 
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="机场大全结论直答">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 机场导航与风险避雷概览</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        全库共收编 {allProviders.length} 家品牌，其中 <strong>{allActive.length} 家已核验在售</strong>（含固定前 8 位合作展示与 {nonPartnerActive.length} 家独立目录），<strong>{pendingList.length} 家资料待补全</strong> 暂缓推广，<strong>{riskList.length} 家跑路/高危（奈云、隐云）</strong> 已永久下架外链。选购请按月付门槛与每 GB 成本自行对比，不迷信单一榜单位置。
+      </p>
+    </section>
+
     <!-- 一、固定合作展示 8 家 -->
     <section class="space-y-4">
       <h2 class="text-xl font-extrabold m-0">一、重点合作展示机场（固定顺序 1–8，商业合作披露）</h2>
@@ -52,7 +67,7 @@ const schemas = [
         {partners.map((p) => (
           <div class="lw-card p-4 flex flex-col justify-between gap-3">
             <div class="flex items-start gap-3">
-              <img src={p.logo} alt={p.name} width={48} height={48} class="w-12 h-12 rounded-lg object-cover border border-[var(--border-hairline)] shrink-0 bg-white" />
+              <img src={p.logo} alt={`${p.name} 机场品牌图标`} width={48} height={48} decoding="async" class="w-12 h-12 rounded-lg object-cover border border-[var(--border-hairline)] shrink-0 bg-white" />
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
@@ -109,7 +124,7 @@ const schemas = [
                 <td class="font-mono-num text-xs text-[var(--text-secondary)]">{String(idx + 9).padStart(2, '0')}</td>
                 <th>
                   <a href={`/providers/${p.slug}/`} class="flex items-center gap-2 text-[var(--text-primary)] no-underline hover:underline">
-                    <img src={p.logo} alt={p.name} width={24} height={24} loading="lazy" class="w-6 h-6 rounded object-cover border border-[var(--border-hairline)] bg-white" />
+                    <img src={p.logo} alt={`${p.name} 图标`} width={24} height={24} loading="lazy" decoding="async" class="w-6 h-6 rounded object-cover border border-[var(--border-hairline)] bg-white" />
                     <span>{p.name}</span>
                   </a>
                 </th>

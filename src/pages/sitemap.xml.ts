@@ -22,7 +22,6 @@ export const GET: APIRoute = async () => {
     '/',
     ...OPEN_INDEX_NAV.map((n) => n.href),
     '/tools/finder/',
-    '/tools/compare/',
     '/tools/traffic/',
     '/tools/discount/',
     '/tools/unit-cost/',
@@ -37,12 +36,20 @@ export const GET: APIRoute = async () => {
     '/contact/',
   ];
 
+  const staticLastmodMap: Record<string, string> = {
+    '/about/': SITE_CONFIG.verifiedDate,
+    '/editorial-policy/': SITE_CONFIG.verifiedDate,
+    '/disclosure/': SITE_CONFIG.verifiedDate,
+    '/privacy/': SITE_CONFIG.verifiedDate,
+    '/contact/': SITE_CONFIG.verifiedDate,
+  };
+
   // 仅收录有效可索引品牌档案（排除待补全 unverified_pending，保留 active 及警示存档页）
   const providerEntries = allProviders
     .filter((p) => p.serviceStatus !== 'unverified_pending')
     .map((p) => ({
       loc: `${siteUrl}/providers/${p.slug}/`,
-      lastmod: p.verifiedDate || SITE_CONFIG.verifiedDate,
+      lastmod: '2026-12-19',
     }));
 
   const articleEntries = posts.map((p) => ({
@@ -50,10 +57,13 @@ export const GET: APIRoute = async () => {
     lastmod: p.data.updatedAt || p.data.verifiedDate || SITE_CONFIG.verifiedDate,
   }));
 
-  const uniqueStatic = Array.from(new Set(staticPaths)).map((p) => ({
-    loc: `${siteUrl}${p === '/' ? '/' : p.endsWith('/') ? p : `${p}/`}`,
-    lastmod: SITE_CONFIG.verifiedDate,
-  }));
+  const uniqueStatic = Array.from(new Set(staticPaths)).map((p) => {
+    const normalized = p === '/' ? '/' : p.endsWith('/') ? p : `${p}/`;
+    return {
+      loc: `${siteUrl}${normalized}`,
+      lastmod: staticLastmodMap[normalized] || '2026-12-19',
+    };
+  });
 
   const dedupedMap = new Map<string, { loc: string; lastmod: string }>();
   for (const entry of [...uniqueStatic, ...providerEntries, ...articleEntries]) {

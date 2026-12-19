@@ -15,6 +15,7 @@ interface Props {
   group: string;
   category: string;
   keyword: string;
+  secondaryKeywords?: string[];
   publishedAt: string;
   updatedAt: string;
   verifiedDate: string;
@@ -34,6 +35,7 @@ const {
   group,
   category,
   keyword,
+  secondaryKeywords = [],
   publishedAt,
   updatedAt,
   verifiedDate,
@@ -58,6 +60,7 @@ const schemas = [
     path: canonicalPath,
     publishedAt,
     updatedAt,
+    keywords: [keyword, ...secondaryKeywords],
   }),
   buildBreadcrumbSchema([
     { name: '首页', path: '/' },
@@ -74,6 +77,9 @@ const schemas = [
   canonicalPath={canonicalPath}
   ogType="article"
   noindex={noindex}
+  publishedAt={publishedAt}
+  updatedAt={updatedAt}
+  aboutTopics={[keyword, ...secondaryKeywords]}
   schemas={schemas}
   showReadingProgress={true}
 >
@@ -114,7 +120,7 @@ const schemas = [
         <!-- GEO / Bing Answer-First 核心结论框 -->
         <section
           aria-label="核心结论直答"
-          class="mb-6 rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-4 sm:p-5"
+          class="lw-answer-first mb-6 rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-4 sm:p-5"
         >
           <div class="text-xs font-mono-num font-bold uppercase tracking-wider text-[var(--accent-amber-ink)] mb-1.5">
             ANSWER-FIRST · 核心选购与解答结论（核验日期 {verifiedDate}）
@@ -158,7 +164,7 @@ const schemas = [
               {faqs.map((item) => (
                 <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
                   <h3 class="text-base font-bold text-[var(--text-primary)] m-0 mb-1.5">{item.q}</h3>
-                  <p class="text-sm text-[var(--text-secondary)] m-0 leading-relaxed">{item.a}</p>
+                  <p class="lw-faq-a text-sm text-[var(--text-secondary)] m-0 leading-relaxed">{item.a}</p>
                 </div>
               ))}
             </div>

@@ -2,70 +2,41 @@
 backlogId: "062"
 title: "Shadowrocket小火箭下载安装及使用指南"
 backlogTitle: "Shadowrocket小火箭下载安装及使用指南"
-description: "Shadowrocket小火箭下载安装及使用指南：Shadowrocket (小火箭) 是基于 专有高性能规则代理核心 构建的主流网络代理客户端，支持 iOS、iPadOS、macOS (Apple Silicon) 平台。截至 2026-12-17 实测核验官方最新版本为 App Store 持续..."
+description: "Shadowrocket小火箭下载安装及使用指南：手把手指导如何通过外区App Store正版购买下载Shadowrocket小火箭，完成机场一键订阅导入、连通性测试及配置分流防跑光流量"
 group: "客户端教程与下载指南"
 category: "客户端教程与版本核验"
 keyword: "Shadowrocket小火箭教程"
 secondaryKeywords: ["小火箭下载安装","小火箭订阅导入","Shadowrocket连通性测试"]
 templateType: "client_guide"
 publishedAt: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-19"
 verifiedDate: "2026-12-17"
-directAnswer: "Shadowrocket (小火箭) 是基于 专有高性能规则代理核心 构建的主流网络代理客户端，支持 iOS、iPadOS、macOS (Apple Silicon) 平台。截至 2026-12-17 实测核验官方最新版本为 App Store 持续迭代版（发布日期：2026-12 线上商店版），请务必仅从官方仓库或正版商店获取，严防第三方网盘修改包。"
+directAnswer: "Shadowrocket（小火箭）是 iOS 设备上口碑最稳的规则代理软件（官方商店售价 $2.99，ID: id932747118）。安全安装与使用仅需三步：① 仅在 App Store 商店右上角登录外区 Apple ID 下载正版后切回主力号；② 复制机场通用订阅 URL 在小火箭内添加并开启“打开时更新”；③ 将“全局路由”保持在 **配置（Config）** 模式，切勿设为“代理（Proxy）”浪费流量。"
 relatedProviders: []
-sources: [{"label":"Clash Verge Rev 官方 GitHub 仓库","url":"https://github.com/clash-verge-rev/clash-verge-rev","note":"已核验版本 v2.6.0"},{"label":"MetaCubeX / mihomo 内核仓库","url":"https://github.com/MetaCubeX/mihomo","note":"已核验版本 v1.19.35"},{"label":"SagerNet / sing-box 官方文档与仓库","url":"https://github.com/SagerNet/sing-box","note":"已核验版本 v1.14.9"}]
-faqs: [{"q":"为什么旧版 Clash for Windows 无法导入部分新机场的订阅？","a":"因为原版 Clash 核心早已停止更新，不支持目前流行的 VLESS Reality、Hysteria2 与 AnyTLS 等协议。迁移至基于 Mihomo 内核的 Clash Verge Rev (v2.6.0) 或 sing-box (v1.14.9) 即可恢复正常解析。"},{"q":"系统代理（System Proxy）与 TUN 虚拟网卡模式有什么区别？","a":"系统代理仅接管遵守系统代理设置的浏览器或部分桌面软件（默认无法接管命令行工具、多数 UWP 应用及游戏 UDP 流量）；TUN 模式则在网卡层创建虚拟接口接管全部出站数据包，适合开发者终端与全局规则分流。"}]
+sources: [{"label":"Apple App Store Shadowrocket 官方页面","url":"https://apps.apple.com/us/app/shadowrocket/id932747118","note":"官方正版下载入口"},{"label":"LINKWISE 小火箭专题指南","url":"https://2027jichang.com/clients/shadowrocket/","note":"兼容机场清单与防盗版指南"}]
+faqs: [{"q":"Shadowrocket 点“连通性测试”全部显示 Timeout 超时是什么原因？","a":"先确认不是因为刚导入完尚未刷新（左滑订阅点更新）；其次检查是否把机场面板登陆网址错当成订阅 URL 导入；另外注意查看是否关闭了旧版或其他冲突的 VPN 描述文件。"},{"q":"用小火箭看 TikTok 或使用 ChatGPT 需要每次手动切节点吗？","a":"如果在机场默认“配置”里自动选择选中了香港节点，确实会触发 OpenAI 地区限制；此时建议点击小火箭的“配置”或直接在节点列表里点选“日本/新加坡/美国”手动锁定即可。"}]
 noindex: false
 ---
 
-## 一、软件定位与官方安全版本核验（2026-12-17 实测）
+## 1. 第一步：正版获取与防仿冒验证
 
-在安装任何网络代理软件前，第一步不是搜寻教程博客，而是核对软件的项目开源主仓库与数字签名。由于原版 Clash 内核早已停止维护，目前搜索引擎中存在大量打着“Clash 官网中文版”旗号的高仿钓鱼网站，会向安装包中捆绑木马或劫持代理流量。
+- **核对正版应用标识**：英文原名 `Shadowrocket`，开发者 `Shadow Launch Technology Limited`，商店编号 `id932747118`。
+- **隔离 iCloud 安全操作**：切回桌面打开 **App Store 商店 → 点右上角头像 → 滑到底部退出登录** → 登录美区账号下载 → 下载完毕立即切回国内账号。切记绝不碰手机“设置”里的 iCloud！
 
-| 客户端名称 | 底层内核 / 引擎 | 支持操作系统 | 最新核验版本 | 发布时间 | 官方获取渠道 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Clash Verge Rev** | Mihomo (原 Clash.Meta) | Windows / macOS / Linux | `v2.6.0` | 2026-12-15 | [官方主页](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0) |
-| **Mihomo (Clash Meta 内核)** | Mihomo Core | Windows / macOS / Linux / Android (CMFA) / Router | `v1.19.35` | 2026-12-12 | [官方主页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) |
-| **Shadowrocket (小火箭)** | 专有高性能规则代理核心 | iOS / iPadOS / macOS (Apple Silicon) | `App Store 持续迭代版` | 2026-12 线上商店版 | [官方主页](https://apps.apple.com/us/app/shadowrocket/id932747118) |
-| **Quantumult X (圈X)** | 专有规则与 HTTP 复写核心 | iOS / iPadOS / macOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/quantumult-x/id1443988620) |
-| **Surge (iOS / Mac)** | 专业网络调试与代理引擎 | iOS / iPadOS / macOS | `Surge 5 / Mac 5 官方版` | 2026 官网发布版 | [官方主页](https://nssurge.com/) |
-| **Stash** | Clash 配置兼容苹果生态客户端 | iOS / iPadOS / macOS / tvOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) |
-| **v2rayN** | Xray-core / sing-box / Mihomo 多核切换 | Windows / Linux / macOS | `7.25.6` | 2026-10-11 | [官方主页](https://github.com/2dust/v2rayN/releases/tag/7.25.6) |
-| **v2rayNG** | AndroidLibXrayLite / sing-box 兼容 | Android | `2.3.15` | 2026-11-01 | [官方主页](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) |
-| **sing-box** | SagerNet 通用代理平台内核与客户端 | Windows / macOS / Linux / Android / iOS / tvOS | `v1.14.9` | 2026-12-11 | [官方主页](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) |
-| **Hiddify** | 基于 libbox / sing-box 跨平台客户端 | Windows / macOS / Linux / Android / iOS | `v5.9.15` | 2026-11-19 | [官方主页](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) |
+## 2. 第二步：导入机场订阅链接并优化更新策略
 
-## 二、Shadowrocket (小火箭) 安装与初始化基础操作
+1. 在电脑或手机 Safari 登录已购机场官网，点击“导入订阅 → 复制通用订阅链接”。
+2. 打开 Shadowrocket 点击右上角 `+` 号 → 类型选择 **Subscribe (订阅)** → 粘贴 URL 并点击右上角“完成”。
+3. 前往小火箭底部 **设置 → 订阅**，建议打开 **“打开时更新 (Update on Open)”** 与 **“自动后台更新”**，确保每次节点维护变更后自动拉取最新列表。
 
-### 1. 安全下载与校验
-- 访问官方发布渠道：[Shadowrocket (小火箭) 官方发布页](https://apps.apple.com/us/app/shadowrocket/id932747118)（核验版本 `App Store 持续迭代版`，授权模型：商业付费 ($2.99 美区 App Store)）。
-- 下载完成后，Windows/macOS 请对照页面提供的 `SHA256` 校验码核实文件完整性；切勿在 iOS 的系统“设置 → iCloud”中登录第三方公开的共享 Apple ID，以免遭受远程激活锁敲诈。
+## 3. 第三步：避坑核心——设置正确的“全局路由”模式
 
-### 2. 导入机场订阅与分流模式设置
-1. 登录已购买且确认支持通用订阅的机场后台面板，点击“一键复制订阅链接”（不要把后台登录链接当成节点订阅链接）。
-2. 在客户端的 **订阅 / Profiles** 面板中粘贴 HTTPS 订阅链接并点击更新；若导入报 `Timeout` 或 `403`，请先关闭旧版系统代理并核对教程：[机场订阅导入失败排查](/articles/troubleshoot-subscription-import-failure/)。
-3. 切换核心工作模式为 **规则分流（Rule）**：确保国内直连、海外服务走代理，严禁长期开启 **全局（Global）** 造成流量翻倍消耗与国内应用卡顿。
-4. 桌面端遇终端/命令行或游戏等不识别系统 HTTP 代理的场景时，按需开启 **TUN 虚拟网卡模式**。
+小火箭首页的 **全局路由（Global Routing）** 决定所有 App 流量去向，切勿选错：
 
-## 三、通用配置排错与最小合规模板参考
+| 全局路由选项 | 实际效果 | 适用场景建议 |
+| :--- | :--- | :--- |
+| **配置 (Config)** | 按内置规则分流：国内直连、海外走节点 | **99% 日常首选**，省流量且微信支付宝秒开 |
+| **代理 (Proxy)** | 强制所有流量（含国内视频）全走机场 | 仅临时排查分流规则故障时使用，切忌长期挂机 |
+| **直连 (Direct)** | 全部请求绕过节点直连 | 临时暂停代理但保留本地抓包/日志时使用 |
 
-如果你需要检查 Mihomo / Clash 系列客户端的通用本地基础配置结构，可参照下述安全默认字段（切勿公开分享带有机场 `token` 或服务器密码的完整 YAML 文件）：
-
-```yaml
-mixed-port: 7890
-allow-lan: false
-mode: rule
-log-level: warning
-dns:
-  enable: true
-  enhanced-mode: fake-ip
-  nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-```
-
-## 四、常见错误与使用安全红线
-
-- **不要将机场订阅 URL 分享到公共讨论区或贴吧求助**：任何持有该订阅 URL 的人都可直接连接并消耗你的套餐流量，一旦泄露应立即前往机场后台点击“重置订阅地址”。
-- **旧内核解析新节点失败**：若机场下发了 `VLESS-Reality`、`Hysteria2` 或 `AnyTLS` 节点而客户端报错不支持，通常是因为软件仍停留在停更旧内核，升级到最新 [官方客户端目录](/clients/downloads/) 中的 Mihomo 或 sing-box 即可解决。
-- **跨平台协同选型**：如果不确定手头机场是否支持该软件，可使用 [LINKWISE 机场大全](/providers/) 或 [智能选购器](/tools/finder/) 按客户端条件反向筛选服务商。
+点击首页“连通性测试”看到节点右侧出现绿色毫秒数（如 `88ms`）即表示连接打通，此时拨动顶部总开关首次弹出“添加 VPN 配置”点“允许”并输入锁屏密码即可开始使用。

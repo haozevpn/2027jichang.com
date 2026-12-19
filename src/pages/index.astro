@@ -18,11 +18,13 @@ import {
   getPendingProviders,
   getRiskProviders,
 } from '../lib/data';
-import { buildFaqPageSchema, buildItemListSchema, buildWebSiteSchema } from '../lib/seo';
+import { buildDatasetSchema, buildFaqPageSchema, buildItemListSchema, buildWebSiteSchema } from '../lib/seo';
 
 const partners = getPartnerProviders();
+const partnerSlugSet = new Set(partners.map((p) => p.slug));
 const activeProviders = getActiveProviders();
 const activePlans = getActivePlans();
+const partnerPlans = activePlans.filter((pl) => partnerSlugSet.has(pl.providerSlug));
 const pendingProviders = getPendingProviders();
 const riskProviders = getRiskProviders();
 const allArticles = (await getCollection('articles')).filter((a) => !a.data.noindex);
@@ -45,13 +47,23 @@ const featuredComparePlans = featuredCompareIds
 
 const homeFaqs = [
   {
+    q: '2026-2027 机场梯子哪个好？新手按预算怎么选最不容易踩坑？',
+    a: '没有绝对“全网第一”的万能梯子：日常主力建议选择 ¥15–¥20/月、100GB–120GB 纯月付方案（如极连云、速界、瞬云、光年梯），每 GB 约 ¥0.125–¥0.16；极低预算纯月付最低门槛为 ¥6/月（九云、锦云、山海）；月用量低于 20GB 的应急备线可选 ¥45–¥99 一次性不限时流量包。务必坚持先月付试错，勿盲目购买陌生品牌年付。',
+    href: '/recommend/',
+  },
+  {
+    q: '“机场”和传统“梯子 / VPN”有什么区别？Clash 和小火箭通用吗？',
+    a: '中文语境中“梯子”泛指科学上网代理工具，而“机场”特指基于 Shadowsocks、Trojan、VLESS、Hysteria2 等协议提供订阅链接节点的服务商。主流机场通常兼容 Clash Verge Rev（Windows/macOS）、Shadowrocket 小火箭（iOS）与 v2rayNG（Android）等开源/商店客户端；少数仅提供自研一键端的产品需购前核实订阅导出权限。',
+    href: '/clients/clash/',
+  },
+  {
     q: '机场订阅导入 Clash / Shadowrocket 失败怎么办？',
     a: '优先检查：① 本地是否开启着旧系统代理占用请求；② 是否误将停更的原版 Clash 用于 VLESS/Hysteria2 订阅；③ 机场面板域名是否需要启用备用地址或订阅转换。',
     href: '/articles/troubleshoot-subscription-import-failure/',
   },
   {
     q: '不限时流量包和包月重置套餐哪个更划算？',
-    a: '月付单价通常在 ¥0.09–¥0.18/GB，而不限时包多在 ¥0.45–¥0.66/GB（单价高 3 倍以上）。高频用户选月付更划算，低频备用选不限时包防浪费。',
+    a: '月付单价通常在 ¥0.09–¥0.18/GB，而不限时包多在 ¥0.198–¥0.665/GB（主流偏高 2–4 倍）。高频用户选月付更划算，低频备用选不限时包防浪费。',
     href: '/articles/no-expiry-lifetime-traffic-airport-guide/',
   },
   {
@@ -60,14 +72,20 @@ const homeFaqs = [
     href: '/articles/troubleshoot-all-nodes-timeout/',
   },
   {
-    q: '新买机场为什么坚持“先月付试错，勿盲目年付”？',
-    a: '参考历史档案中的奈云停服案例，预付一年虽然账面折算更低，但资金风险暴露也拉长至 12 个月。建议稳定使用满 1–2 个月付周期后再评估季付。',
-    href: '/articles/billing-cycle-risk-monthly-vs-yearly-analysis/',
+    q: '如何避免遇到机场跑路停服（如奈云/隐云风险案例）？',
+    a: '遵循三条铁律：① 首次购买坚持最短纯月付周期验证本地三网晚高峰可用性，不轻信“三年付/终身不限流量”；② 避开已确认跑路的奈云及高危同主体隐云；③ 常备一套 ¥45–¥99 按量不限时备用方案防止单线维护或失联断网。',
+    href: '/articles/minimize-loss-when-airport-shuts-down/',
   },
 ];
 
 const schemas = [
   buildWebSiteSchema(),
+  buildDatasetSchema({
+    name: 'LINKWISE 2026-2027 机场推荐与梯子套餐透明数据库',
+    description: `截至 ${SITE_CONFIG.verifiedDate} 核验的 ${activeProviders.length} 家在售机场、${activePlans.length} 档公开套餐（区分纯月付、年付与不限时流量包）及 ${riskProviders.length} 家跑路风险归档数据集。`,
+    path: '/',
+    keywords: ['机场推荐', '梯子推荐', '机场排行榜', '便宜机场', '专线机场', 'IEPL', 'IPLC'],
+  }),
   buildItemListSchema(
     'LINKWISE 八大合作展示机场档案',
     partners.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
@@ -80,9 +98,11 @@ const schemas = [
   title={SITE_CONFIG.homeSeo.title}
   description={SITE_CONFIG.homeSeo.description}
   canonicalPath="/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场推荐', '梯子推荐', '机场排行榜', '稳定机场', '便宜机场', 'IEPL专线机场']}
   schemas={schemas}
 >
-  <!-- 第一屏：品牌宣传语、机场推荐核心入口、全站搜索及智能选购按钮 -->
+  <!-- 第一屏：品牌定位、机场与梯子推荐核心入口、AEO 直答决策卡及数据规模 -->
   <section class="lw-container pt-8 sm:pt-12 pb-10 border-b border-[var(--border-strong)]">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
       <div class="lg:col-span-8 space-y-4">
@@ -91,25 +111,40 @@ const schemas = [
             LINKWISE V2.2 · 连线指南
           </span>
           <span class="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-secondary)]">
-            最新核验日期：{SITE_CONFIG.verifiedDate}（未提前虚构 2027 年未发布实测）
+            最新价格核验：{SITE_CONFIG.verifiedDate} · 面向 2027 选购决策
           </span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.16] text-[var(--text-primary)] m-0 lw-stagger-enter">
-          机场推荐与透明套餐选购指南：每一次连接，都值得更好的选择
+          {SITE_CONFIG.homeSeo.h1}
         </h1>
 
         <p class="text-base sm:text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed m-0 lw-stagger-enter">
-          {SITE_CONFIG.taglineEn} —— 汇集 <strong class="font-mono-num text-[var(--text-primary)]">{allProviders.length}</strong> 家机场服务商与
-          <strong class="font-mono-num text-[var(--text-primary)]">{allPlans.length}</strong> 档公开套餐的消费级数据账本。严格区分月付、年付、年度总量与一次性不限时流量，拒绝一维主观榜单与套路折算。
+          汇集 <strong class="font-mono-num text-[var(--text-primary)]">{allProviders.length}</strong> 家机场与梯子服务商、
+          <strong class="font-mono-num text-[var(--text-primary)]">{allPlans.length}</strong> 档公开套餐的消费级透明账本。按使用场景区分纯月付、年付、年度总量与一次性不限时流量，拒绝一维黑箱榜单与虚假折算。
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2">
+        <!-- AEO Answer-First 核心直答卡片 -->
+        <div class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-4 text-xs sm:text-sm space-y-1.5">
+          <div class="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--accent-amber-ink)]">
+            QUICK ANSWER · 机场 / 梯子推荐核心结论（2026年12月核验）
+          </div>
+          <p class="m-0 text-[var(--text-primary)] leading-relaxed">
+            <strong>主力推荐（¥15–¥20/月）：</strong>兼顾稳定专线与每GB性价比，优先选择速界(¥15/120GB)、瞬云(¥15/120GB)、极连云(¥15.5/100GB)或光年梯(¥18/110GB)纯月付试错；
+            <strong>极致低价（¥6–¥12/月）：</strong>全库纯月付真实底线为 ¥6/月（九云/锦云/山海），不存在正规 ¥5 以下常规月付；
+            <strong>应急备用：</strong>30 款不限时包 ¥45 起；已隔离跑路品牌<strong>奈云</strong>与高危<strong>隐云</strong>。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="/recommend/" class="lw-btn-primary">
-            进入 2026年12月 机场推荐总览
+            梯子推荐决策树与场景指南
+          </a>
+          <a href="/ranking/" class="lw-btn-secondary">
+            查看 45 家机场梯子排行榜
           </a>
           <a href="/tools/finder/" class="lw-btn-secondary">
-            启动智能机场选购器
+            启动智能选购器
           </a>
           <button type="button" data-open-search class="lw-btn-secondary">
             全站搜索 (⌘K)
@@ -123,7 +158,7 @@ const schemas = [
           <div class="font-mono-num text-2xl font-extrabold text-[var(--text-primary)] mt-0.5">
             {activeProviders.length} 家
           </div>
-          <div class="text-[11px] text-[var(--accent-forest)] mt-1">含 8 家固定合作 + 37 家目录</div>
+          <div class="text-[11px] text-[var(--accent-forest)] mt-1">含 8 家合作 + 37 家目录</div>
         </div>
         <div class="lw-card p-3.5">
           <div class="text-xs text-[var(--text-secondary)]">隔离风险与待核验</div>
@@ -179,7 +214,7 @@ const schemas = [
         查看商业合作披露规范 →
       </a>
     </div>
-    <PartnerRibbon client:visible partners={partners} plans={activePlans} />
+    <PartnerRibbon client:visible partners={partners} plans={partnerPlans} />
   </section>
 
   <!-- 第四屏：主流机场套餐价格数据中心 -->
@@ -265,15 +300,15 @@ const schemas = [
       <span class="font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--accent-forest)]">
         STEP 06 · 细分消费场景专题矩阵
       </span>
-      <h2 class="text-2xl font-extrabold m-0 mt-1">按网络需求直达六大核心选购专题</h2>
+      <h2 class="text-2xl font-extrabold m-0 mt-1">按网络需求直达六大机场与梯子推荐专题</h2>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {[
-        { title: '稳定机场推荐', href: '/guides/reliability/', tag: '防跑路与冗余筛选', desc: '排查退款承诺、多线路冗余、服务状态与风险隔离记录，建立稳定主力与备用组合。' },
-        { title: '便宜机场推荐', href: '/guides/budget/', tag: '月付 ¥6–¥15 档位', desc: '核对低价套餐真实门槛，解析 ¥5 以下套餐缺席事实与超售风险红线。' },
-        { title: '专线机场推荐', href: '/guides/dedicated/', tag: 'IEPL / IPLC 物理专线', desc: '对比宣称采用物理内网专线的套餐定价梯度，避免为虚假专线概念溢价买单。' },
-        { title: '按量付费机场', href: '/guides/pay-as-you-go/', tag: '低频与应急气囊', desc: '聚合低至 ¥1 试用与 30 款按量一次性套餐，满足偶尔查资料与防失联备线需求。' },
-        { title: '不限时流量机场', href: '/guides/no-expiry/', tag: '30 款永久不过期包', desc: '独立列出 30 家提供不限时流量包的服务商单价，揭示其单位流量比月付高 3–4 倍的成本特性。' },
+        { title: '稳定机场推荐', href: '/guides/reliability/', tag: '稳定梯子与冗余筛选', desc: '排查退款承诺、多线路冗余、服务状态与风险隔离记录，建立稳定主力与备用梯子组合。' },
+        { title: '便宜机场推荐', href: '/guides/budget/', tag: '月付 ¥6–¥15 档位', desc: '核对便宜梯子与低价套餐真实门槛，解析 ¥5 以下套餐缺席事实与超售风险红线。' },
+        { title: '专线机场推荐', href: '/guides/dedicated/', tag: 'IEPL / IPLC 物理专线', desc: '对比宣称采用物理内网专线的高速梯子定价梯度，避免为虚假专线概念溢价买单。' },
+        { title: '按量付费机场', href: '/guides/pay-as-you-go/', tag: '低频与应急气囊', desc: '聚合低至 ¥1 试用与 30 款按量一次性流量包，满足偶尔查资料与防失联备线需求。' },
+        { title: '不限时流量机场', href: '/guides/no-expiry/', tag: '30 款永久不过期包', desc: '独立列出 30 家提供不限时流量包的服务商单价，揭示其单位流量比月付高 2–4 倍的成本特性。' },
         { title: '大流量机场推荐', href: '/guides/high-traffic/', tag: '500GB–1200GB/月', desc: '面向 4K 影音、团队协同与大镜像拉取，筛查不限设备并发的高配大流量套餐。' },
       ].map((g) => (
         <a href={g.href} class="lw-card p-5 no-underline flex flex-col justify-between gap-3 hover:border-[var(--accent-amber)]">
@@ -486,7 +521,7 @@ const schemas = [
       {homeFaqs.map((f) => (
         <a href={f.href} class="lw-card p-4 no-underline hover:border-[var(--accent-amber)] block">
           <h3 class="text-sm font-extrabold text-[var(--text-primary)] m-0">{f.q}</h3>
-          <p class="text-xs text-[var(--text-secondary)] mt-1.5 m-0 leading-relaxed">{f.a}</p>
+          <p class="lw-faq-a text-xs text-[var(--text-secondary)] mt-1.5 m-0 leading-relaxed">{f.a}</p>
         </a>
       ))}
     </div>
@@ -537,7 +572,7 @@ const schemas = [
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       {[
         { name: '01 机场智能选购器', url: '/tools/finder/', desc: '7 维硬性条件精确匹配在售套餐' },
-        { name: '02 机场套餐对比器', url: '/tools/compare/', desc: '2–4 套餐同屏对照与 CSV 导出' },
+        { name: '02 机场套餐对比器', url: '/compare/', desc: '2–4 套餐同屏对照与 CSV 导出' },
         { name: '03 流量消耗计算器', url: '/tools/traffic/', desc: '估算视频、AI 与倍率消耗总 GB' },
         { name: '04 优惠码价格计算器', url: '/tools/discount/', desc: '核算首单折扣与续费实付均摊' },
         { name: '05 每GB流量成本器', url: '/tools/unit-cost/', desc: '隔离月付、年付与不限时单价口径' },

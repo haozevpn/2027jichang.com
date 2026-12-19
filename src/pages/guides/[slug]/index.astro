@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SmartFinder from '../../../components/providers/SmartFinder';
 import { getActiveProviders, getActivePlans, type PlanRecord, type ProviderRecord } from '../../../lib/data';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqPageSchema, buildItemListSchema } from '../../../lib/seo';
 
 interface GuideConfig {
   slug: string;
@@ -18,6 +18,7 @@ interface GuideConfig {
   };
   filterFn: (plan: PlanRecord, provider: ProviderRecord) => boolean;
   principles: string[];
+  faqs: { q: string; a: string }[];
 }
 
 export function getStaticPaths() {
@@ -26,9 +27,9 @@ export function getStaticPaths() {
       slug: 'reliability',
       navId: '03',
       label: '稳定机场',
-      title: '稳定机场推荐指南：抗断网架构、退款承诺与月付避坑原则',
-      description: '如何判断并选购稳定机场？整理提供明确SLA/退款保障、多线IPLC/IEPL冗余架构及不限并发设备的建档套餐，提示避开已跑路高危服务。',
-      directAnswer: '真正的“稳定机场”没有单一跑分神话，而是通过：① 优先选择 IPLC/IEPL 物理内网专线或三网 BGP 多线冗余架构；② 新手阶段坚持纯月付试错、绝不轻信超长年付；③ 避开奈云/隐云等风险主体并配套主备双线方案实现高可用。',
+      title: '稳定机场推荐 2026-2027：抗断网稳定梯子、退款承诺与月付避坑指南',
+      description: '稳定梯子与老牌机场怎么选？整理提供明确SLA/退款保障、多线IPLC/IEPL冗余架构及不限并发设备的建档套餐，提示避开已跑路高危服务。',
+      directAnswer: '真正的“稳定机场 / 稳定梯子”没有单一跑分神话，而是通过：① 优先选择 IPLC/IEPL 物理内网专线或三网 BGP 多线冗余架构；② 新手阶段坚持纯月付试错、绝不轻信超长年付；③ 避开奈云/隐云等风险主体并配套主备双线方案实现高可用。',
       finderPreset: { cycle: 'monthly', maxBudget: 0, minTraffic: 100 },
       filterFn: (pl, pr) =>
         !pl.isHistorical &&
@@ -39,13 +40,23 @@ export function getStaticPaths() {
         '保留 1 家月付专线主力 + 1 家按量不限时备份服务商，避免单线维护或域名阻断期间彻底失联。',
         '站内已确认跑路的“奈云”及同主体高危“隐云”已从正常筛选池彻底隔离，选购任何新服务前可先查风险存档。',
       ],
+      faqs: [
+        {
+          q: '2026-2027 选稳定梯子最重要的三条判断标准是什么？',
+          a: '一看付费弹性（坚持先买纯月付试错而非大额年付）；二看入口冗余与线路架构（优先多线 BGP 中转或 IEPL/IPLC 专线）；三看历史风控记录与是否有按量备线兜底。',
+        },
+        {
+          q: '老牌机场一定不会跑路吗？',
+          a: '不存在 100% 永不跑路的承诺。即使是口碑品牌也不建议单笔预付超过 3–6 个月费用，合理利用“月付主力 + 一次性不限时备线”能把潜在沉没损失降到最低。',
+        },
+      ],
     },
     {
       slug: 'budget',
       navId: '04',
       label: '便宜机场',
-      title: '便宜机场推荐与低预算套餐盘点（月付 ¥6–¥15 档位实测对照）',
-      description: '汇总全库月付 ¥15 以内及年付折合 ¥7–¥10 的高性价比便宜机场套餐，如实披露暂无正规 ¥5 以下常规月付产品，严防超低价陷阱。',
+      title: '便宜机场推荐与高性价比梯子盘点：月付 ¥6–¥15 套餐实测账本',
+      description: '汇总全库月付 ¥15 以内及年付折合 ¥7–¥10 的便宜梯子与高性价比机场套餐，如实披露暂无正规 ¥5 以下常规月付产品，严防超低价陷阱。',
       directAnswer: '经对全库 45 家在售机场核对，当前常规月付最低门槛为 ¥6.00/月（九云机场 150GB、锦云 50GB、山海机场 45GB），不存在任何已核验的 ¥5 以下常规月付套餐；¥8–¥15 档位可覆盖极速cloud、青云梯、可达加速器、Lumina 与速界等 10 余家主流选项。',
       finderPreset: { cycle: 'monthly', maxBudget: 15, minTraffic: 0 },
       filterFn: (pl) =>
@@ -58,13 +69,23 @@ export function getStaticPaths() {
         '注意区分“纯月付低价”（如九云 ¥6/月）与“年付折合月均”（如光年梯 ¥90/年折合 ¥7.5/月），后者需要一次性预付全年费用。',
         '预算紧缩但使用频次极低的同学，亦可改看 30 款一次性不限时套餐以节省月度浪费。',
       ],
+      faqs: [
+        {
+          q: '市面上所谓的“1元/3元无限流量便宜梯子”能买吗？',
+          a: '强烈不建议。跨境中转与专线带宽存在硬性采购成本，远低于 ¥6/月的超低价包月多伴随极端超售、晚高峰不可用或短期换壳跑路风险。',
+        },
+        {
+          q: '学生党预算 ¥10–¥15/月 买哪几款便宜机场最稳？',
+          a: '纯月付推荐九云(¥6/150GB)、青云梯(¥8/60GB)、Lumina(¥10/200GB) 以及 ¥15 档的速界(120GB)、瞬云(120GB)；先单月实测本地宽带效果再续费。',
+        },
+      ],
     },
     {
       slug: 'dedicated',
       navId: '05',
       label: '专线机场',
-      title: '专线机场推荐：IEPL 与 IPLC 物理内网专线服务套餐汇总',
-      description: '全面比较宣称采用 IPLC 或 IEPL 物理内网专线的机场套餐价格、流量配额、协议栈与独享带宽档位差异。',
+      title: '专线机场推荐：IEPL 与 IPLC 物理内网高速梯子套餐横向对比',
+      description: '全面比较宣称采用 IPLC 或 IEPL 物理内网专线的机场与梯子套餐价格、流量配额、协议栈与独享带宽档位差异。',
       directAnswer: 'IPLC 与 IEPL 跨境专线不经过常规公网国际出口拥塞队列，晚高峰抖动与丢包率通常优于普通公网直连。目前库内宣称提供 IEPL/IPLC 专线的在售月付套餐覆盖极连云(¥15.50起)、光年梯(¥18起)、大佬云(¥19.99起)、闪电鼠、榴莲云及花云(¥39起)等。',
       finderPreset: { cycle: 'monthly', maxBudget: 0, minTraffic: 0 },
       filterFn: (pl) => !pl.isHistorical && pl.lineTypes.some((l) => /IEPL|IPLC/.test(l)),
@@ -73,13 +94,23 @@ export function getStaticPaths() {
         '若需真正独占公网 IP 与独立带宽，需关注类似光年梯 ¥680/月“独享私人专线”等明确写明独立物理资源的档位。',
         '源数据中线路属性属于服务商官方宣传声称（尚未进行长期跨网电路级实测），强烈建议月付试错后确认本地宽带延迟表现。',
       ],
+      faqs: [
+        {
+          q: 'IEPL 专线和 IPLC 专线在日常使用上有什么区别？',
+          a: '两者跨境段都不走拥堵公网国际出口，晚高峰稳定性均显著优于普通直连；IEPL 基于以太网架构部署更灵活，IPLC 基于传统点对点电路，实际体验更取决于机场入口与超售控制。',
+        },
+        {
+          q: '为什么同标 IEPL 专线的机场，月付差价能达到 3–4 倍？',
+          a: '差价主要来自单位专线带宽服务的并发用户密度（超售比）、国内多城市 BGP 入口冗余数量，以及境外落地 IP 是否属于低污染原生资源。',
+        },
+      ],
     },
     {
       slug: 'pay-as-you-go',
       navId: '06',
       label: '按量机场',
-      title: '按量付费机场推荐：一次性按量流量包与一元试用体验盘点',
-      description: '对比站内支持按量购买不限时流量包以及低价/免费试用的机场方案，适合备用防失联及极低频检索用户。',
+      title: '按量付费机场推荐：一次性按量梯子流量包与一元试用防失联方案',
+      description: '对比站内支持按量购买不限时流量包以及低价/免费试用的按量梯子方案，适合备用防失联及极低频检索用户。',
       directAnswer: '按量付费机场核心分为两类：① 极低门槛试错体验（如鲲鹏加速 ¥1.00 / 1GB 体验、大哥云限量试用）；② 30 款一次性购买、长期有效的按量流量包（最低山海机场 ¥45/100GB，九云 ¥50/200GB）。按量付费单位 GB 成本通常高于包月，但不存在到期清零浪费。',
       finderPreset: { cycle: 'one_time', maxBudget: 0, minTraffic: 0 },
       filterFn: (pl) => !pl.isHistorical && (pl.billingCycle === 'one_time' || pl.billingCycle === 'trial'),
@@ -88,13 +119,23 @@ export function getStaticPaths() {
         '非常适合作为“防失联备用气囊”，绑定在主力客户端的备用策略组中，主力出现波动时秒切使用。',
         '所谓“永久有效”的寿命前提是该机场持续正常运营，请勿一次性囤积远超半年用量的超大额不限时包。',
       ],
+      faqs: [
+        {
+          q: '按量付费梯子比包月机场便宜还是贵？',
+          a: '按每 GB 单价算，按量包（约 ¥0.198–¥0.665/GB）普遍比包月（¥0.09–¥0.18/GB）更贵；但如果你每月仅用 5–10GB，按量包跨半年使用总花费反而更低。',
+        },
+        {
+          q: '一元试用或低价体验套餐有时间限制吗？',
+          a: '试用体验套餐通常有 1–3 天或几 GB 的总量上限，用于快速测试订阅导入和本地网络连通度，正式作为备线建议买 100GB–200GB 一次性不限时包。',
+        },
+      ],
     },
     {
       slug: 'no-expiry',
       navId: '07',
       label: '不限时机场',
-      title: '不限时流量机场推荐：全部 30 款永久有效流量包单价对照',
-      description: '完整收录 30 款在售一次性不限时机场套餐的总价、总 GB 容量、设备并发上限与每 GB 单位成本排行。',
+      title: '不限时流量机场推荐：30款永久有效梯子流量包每GB单价排行',
+      description: '完整收录 30 款在售一次性不限时机场与梯子套餐的总价、总 GB 容量、设备并发上限与每 GB 单位成本排行。',
       directAnswer: '不限时流量套餐的核心价值在于“用完为止、跨月不清零”。全库 30 款不限时包总价跨越 ¥45（山海 100GB）至 ¥399（极连云 600GB），单价集中在 ¥0.198/GB（极速云机场 ¥99/500GB）至 ¥0.665/GB（极连云）之间。',
       finderPreset: { cycle: 'one_time', maxBudget: 0, minTraffic: 0 },
       filterFn: (pl) => !pl.isHistorical && pl.trafficCycle === 'lifetime_once',
@@ -103,13 +144,23 @@ export function getStaticPaths() {
         '如果您的每月消耗不到 15GB（仅查文献、收发 Gmail、偶尔访问 GitHub），买一份 ¥45–¥99 的不限时包可用半年以上。',
         '选购时请留意设备并发限制，部分品牌（如云图限 5 台、灯塔限 6 台）即使不限时也限制在线终端数量。',
       ],
+      faqs: [
+        {
+          q: '不限时流量包真的“永久有效”吗？',
+          a: '“永久有效”指流量不按月或按年强制清零，但其实际可用生命周期仍依赖服务商持续运营。建议只购买满足未来 3–6 个月需求的中小额套餐（¥45–¥99）。',
+        },
+        {
+          q: '不限时机场能多人分享一起用吗？',
+          a: '需核对设备并发限制：部分品牌限 5–6 台同时在线；即使标榜不限设备数的服务商，也会对跨省多 IP 异常共享触发安全审计封号。',
+        },
+      ],
     },
     {
       slug: 'high-traffic',
       navId: '08',
       label: '大流量机场',
-      title: '大流量机场推荐：500GB 至 1200GB 高配月付及年付超大流量分析',
-      description: '为 4K/8K 视频串流、跨境团队与高强度文件同步用户整理 500GB、600GB、1000GB 及 1200GB 大流量机场套餐单价矩阵。',
+      title: '大流量机场推荐：500GB至1200GB高速4K与AI梯子套餐深度对比',
+      description: '为 4K/8K 视频串流、跨境团队与高强度文件同步用户整理 500GB、600GB、1000GB 及 1200GB 大流量机场与梯子套餐单价矩阵。',
       directAnswer: '当月度流量需求达到 500GB 以上时，规模效应会使每 GB 成本大幅摊薄至 ¥0.028–¥0.145/GB。全库共有超过 25 档 ≥500GB 套餐，涵盖极速云机场(500GB ¥15 / 1TB ¥28)、Lumina(800GB ¥35)、瞬云(600GB ¥55)、速界(600GB ¥55)及极连云(1TB ¥120.50)等。',
       finderPreset: { cycle: 'monthly', maxBudget: 0, minTraffic: 500 },
       filterFn: (pl) => !pl.isHistorical && (pl.trafficGB ?? 0) >= 400,
@@ -117,6 +168,16 @@ export function getStaticPaths() {
         '高码率 4K YouTube 视频约消耗 7–10 GB/小时，若每日观看 2 小时则月消耗超过 400GB，需预留节点倍率余量。',
         '大流量极低价套餐（如 ¥15–¥35 享 500GB–1000GB）与高价 IEPL 专线（¥120+ 享 1000GB）在高峰期并发拥塞控制策略通常不同。',
         '大流量用户务必核查客户端分流规则是否正确绕过国内网盘、系统镜像及 BT 下载流量，防止白白跑光代理配额。',
+      ],
+      faqs: [
+        {
+          q: '每天看 2 小时 YouTube 4K 视频每月需要多大流量套餐？',
+          a: '按 4K 码率约 7.2GB/小时估算，每天 2 小时约需 430GB/月；若常用 1.5x 倍率节点则需预留 650GB 以上配额，建议直接选 500GB–1000GB 档位并确保开启 Rule 规则分流。',
+        },
+        {
+          q: '为什么不能用全局（Global）模式看视频或下载大文件？',
+          a: '全局模式会把国内网盘、系统更新、微信视频等流量全部经海外节点绕转，不仅极快耗光套餐配额，还会大幅拖慢国内软件访问速度。',
+        },
       ],
     },
   ];
@@ -139,12 +200,23 @@ const matchedPlans = activePlans
   })
   .sort((a, b) => (a.priceCNY ?? 9999) - (b.priceCNY ?? 9999));
 
+const uniqueMatchedProviders = Array.from(
+  new Map(
+    matchedPlans.map((pl) => [
+      pl.providerSlug,
+      { name: `${pl.providerName} · ${pl.name}`, path: `/providers/${pl.providerSlug}/` },
+    ])
+  ).values()
+).slice(0, 20);
+
 const schemas = [
   buildBreadcrumbSchema([
     { name: '首页', path: '/' },
-    { name: '机场推荐', path: '/recommend/' },
+    { name: '梯子与机场推荐', path: '/recommend/' },
     { name: config.label, path: `/guides/${config.slug}/` },
   ]),
+  buildItemListSchema(`${config.label}（在售机场推荐列表）`, uniqueMatchedProviders),
+  buildFaqPageSchema(config.faqs),
 ];
 ---
 
@@ -152,6 +224,8 @@ const schemas = [
   title={`${config.title} | LINKWISE连线指南`}
   description={config.description}
   canonicalPath={`/guides/${config.slug}/`}
+  updatedAt="2026-12-19"
+  aboutTopics={[config.label, '机场推荐', '梯子推荐']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">
@@ -160,7 +234,7 @@ const schemas = [
         <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">
           {config.navId} {config.label}
         </span>
-        <span class="text-[var(--text-secondary)]">2026-12-17 核验数据专题</span>
+        <span class="text-[var(--text-secondary)]">2026-12 核验数据专题 · 面向 2027 选购</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold m-0">{config.title}</h1>
       <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
@@ -169,7 +243,7 @@ const schemas = [
     </header>
 
     <!-- Answer-First 结论框 -->
-    <section class="rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-2">
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-2">
       <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">
         DIRECT ANSWER · 本专题核心消费结论
       </div>
@@ -256,6 +330,18 @@ const schemas = [
         initialMaxBudget={config.finderPreset.maxBudget}
         initialMinTraffic={config.finderPreset.minTraffic}
       />
+    </section>
+
+    <section class="lw-card p-5 sm:p-6 space-y-4" aria-label="专题常见问题">
+      <h2 class="text-xl font-extrabold m-0">{config.label}选购常见问答 (FAQ)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {config.faqs.map((faq) => (
+          <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
+            <p class="lw-faq-a text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
   </div>
 </BaseLayout>

@@ -84,19 +84,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npm run build
-      - name: 生产部署成功后推送变更 URL 至 IndexNow
+      - env:
+          BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: npm run build
+      - name: 生产部署成功后仅推送本次变更 URL 至 IndexNow 并更新状态台账
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
         run: |
           if [ -n "$INDEXNOW_KEY" ] && [ -n "$SITE_URL" ]; then
-            npx tsx scripts/indexnow.ts
+            npx tsx scripts/indexnow.ts --changed-only
           else
-            echo "未配置 SITE_URL 或 INDEXNOW_KEY，跳过实网推送。"
+            npx tsx scripts/bing-status.ts
+            echo "未配置 SITE_URL 或 INDEXNOW_KEY，已同步本地索引台账并跳过实网推送。"
           fi

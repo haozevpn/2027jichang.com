@@ -208,7 +208,7 @@ export default function SmartFinder({
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-[var(--accent-forest)]" aria-hidden="true" />
-            <h3 className="text-base font-extrabold m-0">硬性条件过滤工作台</h3>
+            <h2 className="text-base font-extrabold m-0">硬性条件过滤工作台</h2>
           </div>
           <button
             type="button"
@@ -446,7 +446,7 @@ export default function SmartFinder({
       {!selectorOnly && (visible.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center space-y-2">
           <AlertCircle className="w-7 h-7 mx-auto text-[var(--accent-amber-ink)]" aria-hidden="true" />
-          <h4 className="text-base font-bold m-0">当前硬性筛选条件下暂无已核验在售套餐</h4>
+          <h3 className="text-base font-bold m-0">当前硬性筛选条件下暂无已核验在售套餐</h3>
           <p className="text-xs text-[var(--text-secondary)] max-w-lg mx-auto m-0">
             如您选择了“¥5 以内”且为“纯月付”，目前数据库 45 家在售机场最低常规月付价格为 ¥6.00/月（九云机场、锦云、山海机场），本站严格遵循不虚构不存在的低价套餐原则。请尝试放宽预算至 ¥10 或切换筛选条件。
           </p>

@@ -11,7 +11,7 @@ export interface SearchIndexItem {
 }
 
 interface Props {
-  items: SearchIndexItem[];
+  items?: SearchIndexItem[];
 }
 
 declare global {
@@ -20,14 +20,32 @@ declare global {
   }
 }
 
-export default function CommandSearchModal({ items }: Props) {
+export default function CommandSearchModal({ items = [] }: Props) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [catalogItems, setCatalogItems] = useState<SearchIndexItem[]>(items);
+  const catalogLoadedRef = useRef(items.length > 0);
   const [pagefindResults, setPagefindResults] = useState<SearchIndexItem[] | null>(null);
 
+  const ensureCatalogLoaded = () => {
+    if (catalogLoadedRef.current) return;
+    catalogLoadedRef.current = true;
+    fetch('/search-items.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setCatalogItems(data);
+        }
+      })
+      .catch(() => {
+        catalogLoadedRef.current = false;
+      });
+  };
+
   const openModal = () => {
+    ensureCatalogLoaded();
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (!dlg.open) {
@@ -48,6 +66,7 @@ export default function CommandSearchModal({ items }: Props) {
   useEffect(() => {
     window.__lwSearchDialogOpen = openModal;
 
+    const idleTimer = window.setTimeout(ensureCatalogLoaded, 400);
     const controller = new AbortController();
     const { signal } = controller;
 
@@ -111,6 +130,7 @@ export default function CommandSearchModal({ items }: Props) {
     }
 
     return () => {
+      window.clearTimeout(idleTimer);
       controller.abort();
     };
   }, []);
@@ -155,16 +175,16 @@ export default function CommandSearchModal({ items }: Props) {
   const localResults = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      return items.slice(0, 12);
+      return catalogItems.slice(0, 12);
     }
     const tokens = q.split(/\s+/).filter(Boolean);
-    return items
+    return catalogItems
       .filter((item) => {
         const hay = `${item.title} ${item.subtitle} ${(item.tags || []).join(' ')}`.toLowerCase();
         return tokens.every((t) => hay.includes(t));
       })
       .slice(0, 16);
-  }, [items, query]);
+  }, [catalogItems, query]);
 
   const typeBadge = (type: SearchIndexItem['type']) => {
     switch (type) {

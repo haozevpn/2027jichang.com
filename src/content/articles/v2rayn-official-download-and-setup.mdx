@@ -2,70 +2,38 @@
 backlogId: "066"
 title: "v2rayN官方下载及基础使用教程"
 backlogTitle: "v2rayN官方下载及基础使用教程"
-description: "v2rayN官方下载及基础使用教程：v2rayN 是基于 Xray-core / sing-box / Mihomo 多核切换 构建的主流网络代理客户端，支持 Windows、Linux、macOS 平台。截至 2026-12-17 实测核验官方最新版本为 7.25.6（发布日期：20..."
+description: "v2rayN官方下载及基础使用教程：提供2dust/v2rayN(7.25.6)官方GitHub安全下载路径、Xray/sing-box/Mihomo多核心热切换配置、系统代理与路由分流实用指南"
 group: "客户端教程与下载指南"
 category: "客户端教程与版本核验"
 keyword: "v2rayN官方下载教程"
 secondaryKeywords: ["v2rayN下载","v2rayN订阅更新","Windows v2rayN系统代理"]
 templateType: "client_guide"
 publishedAt: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-19"
 verifiedDate: "2026-12-17"
-directAnswer: "v2rayN 是基于 Xray-core / sing-box / Mihomo 多核切换 构建的主流网络代理客户端，支持 Windows、Linux、macOS 平台。截至 2026-12-17 实测核验官方最新版本为 7.25.6（发布日期：2026-10-11），请务必仅从官方仓库或正版商店获取，严防第三方网盘修改包。"
+directAnswer: "v2rayN（截至 2026-12-17 核验官方最新版 7.25.6）是 GitHub 高 Star 开源全能桌面客户端，支持 Windows、Linux 与 macOS。它最大的工程亮点在于支持 Xray-core、sing-box 与 Mihomo 多内核自由切换，既能批量管理机场订阅，又能无缝混搭单个自建节点（VLESS-Reality/Hysteria2/Shadowsocks），是开发者与极客最信赖的桌面工具之一。"
 relatedProviders: []
-sources: [{"label":"Clash Verge Rev 官方 GitHub 仓库","url":"https://github.com/clash-verge-rev/clash-verge-rev","note":"已核验版本 v2.6.0"},{"label":"MetaCubeX / mihomo 内核仓库","url":"https://github.com/MetaCubeX/mihomo","note":"已核验版本 v1.19.35"},{"label":"SagerNet / sing-box 官方文档与仓库","url":"https://github.com/SagerNet/sing-box","note":"已核验版本 v1.14.9"}]
-faqs: [{"q":"为什么旧版 Clash for Windows 无法导入部分新机场的订阅？","a":"因为原版 Clash 核心早已停止更新，不支持目前流行的 VLESS Reality、Hysteria2 与 AnyTLS 等协议。迁移至基于 Mihomo 内核的 Clash Verge Rev (v2.6.0) 或 sing-box (v1.14.9) 即可恢复正常解析。"},{"q":"系统代理（System Proxy）与 TUN 虚拟网卡模式有什么区别？","a":"系统代理仅接管遵守系统代理设置的浏览器或部分桌面软件（默认无法接管命令行工具、多数 UWP 应用及游戏 UDP 流量）；TUN 模式则在网卡层创建虚拟接口接管全部出站数据包，适合开发者终端与全局规则分流。"}]
+sources: [{"label":"2dust / v2rayN 官方 Releases","url":"https://github.com/2dust/v2rayN/releases/tag/7.25.6","note":"核验版本 7.25.6"},{"label":"LINKWISE 官方客户端安全下载页","url":"https://2027jichang.com/clients/downloads/","note":"桌面软件版本对比"}]
+faqs: [{"q":"启动 v2rayN 后打开网页报“未找到核心文件 Xray/sing-box”怎么办？","a":"说明你下载了不带 Core 的精简版压缩包且电脑尚未配置好代理去在线更新核心；直接回到 GitHub Releases 重新下载文件名里带有 `With-Core` 的完整压缩包解压覆盖即可。"},{"q":"v2rayN 里的“真连接延迟 (RealPing)”和“Tcping”应该看哪个？","a":"按 Ctrl+R 执行的“测试服务器真连接延迟”会实际经过代理通道握手去请求海外测试 URL，比仅仅测试端口连通的 Tcping 更能真实反映节点当前是否可用。"}]
 noindex: false
 ---
 
-## 一、软件定位与官方安全版本核验（2026-12-17 实测）
+## 1. 下载 v2rayN 官方版本时的包类型选择
 
-在安装任何网络代理软件前，第一步不是搜寻教程博客，而是核对软件的项目开源主仓库与数字签名。由于原版 Clash 内核早已停止维护，目前搜索引擎中存在大量打着“Clash 官网中文版”旗号的高仿钓鱼网站，会向安装包中捆绑木马或劫持代理流量。
+前往 [2dust/v2rayN Releases (7.25.6)](https://github.com/2dust/v2rayN/releases/tag/7.25.6) 时，新手常在多个压缩包之间迷茫：
 
-| 客户端名称 | 底层内核 / 引擎 | 支持操作系统 | 最新核验版本 | 发布时间 | 官方获取渠道 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Clash Verge Rev** | Mihomo (原 Clash.Meta) | Windows / macOS / Linux | `v2.6.0` | 2026-12-15 | [官方主页](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0) |
-| **Mihomo (Clash Meta 内核)** | Mihomo Core | Windows / macOS / Linux / Android (CMFA) / Router | `v1.19.35` | 2026-12-12 | [官方主页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) |
-| **Shadowrocket (小火箭)** | 专有高性能规则代理核心 | iOS / iPadOS / macOS (Apple Silicon) | `App Store 持续迭代版` | 2026-12 线上商店版 | [官方主页](https://apps.apple.com/us/app/shadowrocket/id932747118) |
-| **Quantumult X (圈X)** | 专有规则与 HTTP 复写核心 | iOS / iPadOS / macOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/quantumult-x/id1443988620) |
-| **Surge (iOS / Mac)** | 专业网络调试与代理引擎 | iOS / iPadOS / macOS | `Surge 5 / Mac 5 官方版` | 2026 官网发布版 | [官方主页](https://nssurge.com/) |
-| **Stash** | Clash 配置兼容苹果生态客户端 | iOS / iPadOS / macOS / tvOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) |
-| **v2rayN** | Xray-core / sing-box / Mihomo 多核切换 | Windows / Linux / macOS | `7.25.6` | 2026-10-11 | [官方主页](https://github.com/2dust/v2rayN/releases/tag/7.25.6) |
-| **v2rayNG** | AndroidLibXrayLite / sing-box 兼容 | Android | `2.3.15` | 2026-11-01 | [官方主页](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) |
-| **sing-box** | SagerNet 通用代理平台内核与客户端 | Windows / macOS / Linux / Android / iOS / tvOS | `v1.14.9` | 2026-12-11 | [官方主页](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) |
-| **Hiddify** | 基于 libbox / sing-box 跨平台客户端 | Windows / macOS / Linux / Android / iOS | `v5.9.15` | 2026-11-19 | [官方主页](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) |
+| GitHub 发布文件名后缀 | 包含内容说明 | 推荐选择建议 |
+| :--- | :--- | :--- |
+| `v2rayN-windows-64-With-Core.zip` | **带完整运行内核（Xray/sing-box等）** | **新手与离线首选**，解压即可直接运行，免除联网下载内核失败 |
+| `v2rayN-windows-64.zip` | 仅主程序框架（不含 Core 二进制） | 适合老用户覆盖升级，首次使用会因缺少 Core 无法启动节点 |
+| `v2rayN-windows-64-SelfContained.zip` | 自带 .NET 8 运行环境依赖 | 如果你的精简版 Windows 提示缺少 .NET Desktop Runtime 选此项 |
 
-## 二、v2rayN 安装与初始化基础操作
+## 2. 导入机场订阅与设置“绕过大陆”路由
 
-### 1. 安全下载与校验
-- 访问官方发布渠道：[v2rayN 官方发布页](https://github.com/2dust/v2rayN/releases/tag/7.25.6)（核验版本 `7.25.6`，授权模型：开源 GPL-3.0）。
-- 下载完成后，Windows/macOS 请对照页面提供的 `SHA256` 校验码核实文件完整性；切勿在 iOS 的系统“设置 → iCloud”中登录第三方公开的共享 Apple ID，以免遭受远程激活锁敲诈。
+1. 打开主界面点击顶部 **订阅分组 → 订阅分组设置 → 添加**，粘贴机场通用订阅链接（若机场只给 Clash YAML，记得在 v2rayN 设置中切换到 sing-box/Mihomo 内核或向机场索要通用 V2Ray/Base64 订阅）。
+2. 点击 **订阅分组 → 更新全部订阅（不通过代理）** 拉取节点列表。
+3. **关键路由分流检查**：底部状态栏确认“路由”选为 **绕过大陆 (Bypass mainland)**（切忌选全局模式），系统代理选为 **自动配置系统代理**。
 
-### 2. 导入机场订阅与分流模式设置
-1. 登录已购买且确认支持通用订阅的机场后台面板，点击“一键复制订阅链接”（不要把后台登录链接当成节点订阅链接）。
-2. 在客户端的 **订阅 / Profiles** 面板中粘贴 HTTPS 订阅链接并点击更新；若导入报 `Timeout` 或 `403`，请先关闭旧版系统代理并核对教程：[机场订阅导入失败排查](/articles/troubleshoot-subscription-import-failure/)。
-3. 切换核心工作模式为 **规则分流（Rule）**：确保国内直连、海外服务走代理，严禁长期开启 **全局（Global）** 造成流量翻倍消耗与国内应用卡顿。
-4. 桌面端遇终端/命令行或游戏等不识别系统 HTTP 代理的场景时，按需开启 **TUN 虚拟网卡模式**。
+## 3. 多内核调度的独特玩法
 
-## 三、通用配置排错与最小合规模板参考
-
-如果你需要检查 Mihomo / Clash 系列客户端的通用本地基础配置结构，可参照下述安全默认字段（切勿公开分享带有机场 `token` 或服务器密码的完整 YAML 文件）：
-
-```yaml
-mixed-port: 7890
-allow-lan: false
-mode: rule
-log-level: warning
-dns:
-  enable: true
-  enhanced-mode: fake-ip
-  nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-```
-
-## 四、常见错误与使用安全红线
-
-- **不要将机场订阅 URL 分享到公共讨论区或贴吧求助**：任何持有该订阅 URL 的人都可直接连接并消耗你的套餐流量，一旦泄露应立即前往机场后台点击“重置订阅地址”。
-- **旧内核解析新节点失败**：若机场下发了 `VLESS-Reality`、`Hysteria2` 或 `AnyTLS` 节点而客户端报错不支持，通常是因为软件仍停留在停更旧内核，升级到最新 [官方客户端目录](/clients/downloads/) 中的 Mihomo 或 sing-box 即可解决。
-- **跨平台协同选型**：如果不确定手头机场是否支持该软件，可使用 [LINKWISE 机场大全](/providers/) 或 [智能选购器](/tools/finder/) 按客户端条件反向筛选服务商。
+v2rayN 允许你为单条订阅或单个节点指定用 **Xray-core** 还是 **sing-box** 甚至 **Mihomo** 启动——当某家机场最新上线了特殊协议而单一核心报错时，在 v2rayN 参数设置里一键切换 Core 往往能立即救活。

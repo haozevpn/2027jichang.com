@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { TrafficCalculator } from '../../../components/calculators/AllCalculators';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from '../../../lib/seo';
 
 const schemas = [
   buildBreadcrumbSchema([
@@ -9,6 +9,11 @@ const schemas = [
     { name: '网络工具', path: '/tools/' },
     { name: '流量消耗计算器', path: '/tools/traffic/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: '机场与梯子月度流量消耗估算器',
+    description: '结合每日网页浏览、1080P/4K 视频时长、AI 办公与大文件下载及节点倍率，估算合理月付流量配额。',
+    path: '/tools/traffic/',
+  }),
 ];
 ---
 
@@ -16,6 +21,7 @@ const schemas = [
   title="机场流量消耗计算器：4K视频、网页与倍率真实月度配额预估 | LINKWISE连线指南"
   description="根据每日网页浏览、每周 1080P/4K 流媒体时长、AI 与镜像下载量及节点倍率系数，计算每月应该购买 60GB、100GB、200GB 还是 500GB 机场套餐。"
   canonicalPath="/tools/traffic/"
+  updatedAt="2026-12-19"
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">

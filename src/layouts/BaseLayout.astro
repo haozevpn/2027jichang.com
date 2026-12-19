@@ -1,11 +1,9 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { SITE_CONFIG } from '../config/site';
-import { buildCanonicalUrl, buildOrganizationSchema } from '../lib/seo';
-import { getActiveProviders, allClients, allArticleTasks } from '../lib/data';
-import { OPEN_INDEX_NAV } from '../config/site';
+import { buildCanonicalUrl, buildOrganizationSchema, buildWebPageSchema } from '../lib/seo';
 import OpenIndexNav from '../components/open-navigation/OpenIndexNav.astro';
-import CommandSearchModal, { type SearchIndexItem } from '../components/command-search/CommandSearchModal';
+import CommandSearchModal from '../components/command-search/CommandSearchModal';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
@@ -18,6 +16,9 @@ interface Props {
   noindex?: boolean;
   schemas?: Record<string, unknown>[];
   showReadingProgress?: boolean;
+  publishedAt?: string;
+  updatedAt?: string;
+  aboutTopics?: string[];
 }
 
 const {
@@ -29,61 +30,25 @@ const {
   noindex = false,
   schemas = [],
   showReadingProgress = false,
+  publishedAt,
+  updatedAt,
+  aboutTopics = [],
 } = Astro.props;
 
 const canonicalUrl = buildCanonicalUrl(canonicalPath);
 const orgSchema = buildOrganizationSchema();
-const allSchemas = [orgSchema, ...schemas];
-
-// 构造轻量级全站快速检索目录（供离线/dev/快速导航弹窗使用，正式构建叠加 Pagefind 全文搜索）
-const searchItems: SearchIndexItem[] = [
-  ...OPEN_INDEX_NAV.map((n) => ({
-    type: 'nav' as const,
-    title: `${n.id} ${n.label}`,
-    subtitle: `站内核心频道 · ${n.href}`,
-    url: n.href,
-    tags: [n.label],
-  })),
-  ...getActiveProviders().map((p) => ({
-    type: 'provider' as const,
-    title: p.name,
-    subtitle: `${p.lineTypes.join('/')} · ${p.minPureMonthlyCNY ? `月付¥${p.minPureMonthlyCNY}起` : '见套餐表'} · ${p.couponCode ? `优惠码 ${p.couponCode}` : '无优惠码'}`,
-    url: `/providers/${p.slug}/`,
-    tags: [p.slug, ...p.lineTypes, ...p.protocols],
-  })),
-  ...allClients.map((c) => ({
-    type: 'client' as const,
-    title: `${c.name} (${c.latestVersion})`,
-    subtitle: `${c.platforms.join(' / ')} · ${c.core}`,
-    url: c.guideUrl,
-    tags: c.platforms,
-  })),
-  ...[
-    { name: '机场智能选购器', desc: '按预算、流量、周期与设备数过滤', url: '/tools/finder/' },
-    { name: '机场套餐对比器', desc: '同时对比 2–4 个真实套餐与单价', url: '/tools/compare/' },
-    { name: '流量消耗计算器', desc: '估算视频、AI与远程办公月消耗GB', url: '/tools/traffic/' },
-    { name: '优惠码价格计算器', desc: '计算首单8折与阶梯折扣实付金额', url: '/tools/discount/' },
-    { name: '每GB流量成本计算器', desc: '区分月付/年付/不限时核实每GB成本', url: '/tools/unit-cost/' },
-    { name: '年度订阅费用计算器', desc: '对照月付×12、年付与阶梯年总费用', url: '/tools/annual-cost/' },
-    { name: '文件传输时间计算器', desc: '按有效带宽估算GB级传输耗时', url: '/tools/transfer/' },
-    { name: '网络延迟记录工具', desc: '记录本地HTTP基准RTT与局限说明', url: '/tools/latency/' },
-  ].map((t) => ({
-    type: 'tool' as const,
-    title: t.name,
-    subtitle: t.desc,
-    url: t.url,
-  })),
-  ...allArticleTasks
-    .filter((t) => t.disposition === 'standalone_article')
-    .slice(0, 40)
-    .map((a) => ({
-      type: 'article' as const,
-      title: a.publishTitle,
-      subtitle: `${a.group} · 关键词: ${a.keyword}`,
-      url: a.targetUrl,
-      tags: [a.keyword, ...a.secondaryKeywords],
-    })),
-];
+const hasExplicitWebPage = schemas.some((s) => s['@type'] === 'WebPage' || s['@type'] === 'Article');
+const webPageSchema =
+  !noindex && !hasExplicitWebPage
+    ? buildWebPageSchema({
+        title,
+        description,
+        path: canonicalPath,
+        dateModified: updatedAt || SITE_CONFIG.verifiedDate,
+        about: aboutTopics,
+      })
+    : null;
+const allSchemas = [orgSchema, ...(webPageSchema ? [webPageSchema] : []), ...schemas];
 ---
 
 <!doctype html>
@@ -103,6 +68,7 @@ const searchItems: SearchIndexItem[] = [
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE_CONFIG.defaultAuthor} />
     {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
     {noindex ? (
       <meta name="robots" content="noindex, follow" />
@@ -131,6 +97,12 @@ const searchItems: SearchIndexItem[] = [
       title="LLMs Context Summary"
       href={`${SITE_CONFIG.siteUrl}/llms.txt`}
     />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs Full Knowledge Index"
+      href={`${SITE_CONFIG.siteUrl}/llms-full.txt`}
+    />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={ogType} />
@@ -139,10 +111,20 @@ const searchItems: SearchIndexItem[] = [
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={`${SITE_CONFIG.brandEn} ${SITE_CONFIG.brandCn}`} />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:image" content={`${SITE_CONFIG.siteUrl}/images/og-cover.svg`} />
+    <meta property="og:image" content={`${SITE_CONFIG.siteUrl}/images/og-cover.png`} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    {publishedAt && <meta property="article:published_time" content={`${publishedAt}T09:00:00+08:00`} />}
+    {(updatedAt || publishedAt) && (
+      <meta property="article:modified_time" content={`${updatedAt || publishedAt}T09:00:00+08:00`} />
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE_CONFIG.siteUrl}/images/og-cover.png`} />
+    <meta name="twitter:image:alt" content={title} />
 
     {allSchemas.map((schema) => (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -179,7 +161,7 @@ const searchItems: SearchIndexItem[] = [
 
     <Footer />
 
-    <CommandSearchModal client:load items={searchItems} />
+    <CommandSearchModal client:load />
 
     {showReadingProgress && (
       <script>

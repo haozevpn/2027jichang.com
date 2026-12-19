@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlanPriceMatrix from '../../components/providers/PlanPriceMatrix';
 import { getActiveProviders, getActivePlans, getPartnerProviders } from '../../lib/data';
-import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildDatasetSchema, buildFaqPageSchema, buildItemListSchema } from '../../lib/seo';
 
 const activeProviders = getActiveProviders();
 const activePlans = getActivePlans();
@@ -19,35 +19,66 @@ const rankedByUnitPrice = [...activeProviders]
   .sort((a, b) => (a.minPricePerGB ?? 999) - (b.minPricePerGB ?? 999))
   .slice(0, 15);
 
+const rankingFaqs = [
+  {
+    q: '2026-2027 机场排行榜前几名真的代表“全网最好”吗？',
+    a: '不代表。市面上许多“机场天梯榜”将广告排序包装为实测得分。LINKWISE 采用双轨制：8 家固定合作展位在首页与档案页明确标注；本页榜单 A 与榜单 B 严格按公开纯月付门槛(最低 ¥6.00/月)与每 GB 单位成本(最低 ¥0.028/GB)由脚本客观排出，推广费零干预。',
+  },
+  {
+    q: '为什么不能把年付折合月均价或不限时包除以 12 放进月付排行榜？',
+    a: '年付套餐需要一次性预付 12 个月费用，存在资金锁定期与跑路沉没风险；不限时包没有按月刷新机制。将两类价格混淆排序会误导预算有限或只想单月试错的新手用户。',
+  },
+];
+
 const schemas = [
   buildBreadcrumbSchema([
     { name: '首页', path: '/' },
     { name: '机场排行榜', path: '/ranking/' },
   ]),
+  buildDatasetSchema({
+    name: '2026-2027 机场梯子双轨客观排行榜数据集 (45家在售机场)',
+    description: '按纯月付最低门槛、每GB单位流量成本客观排序的 45 家机场实时价格排行榜数据集，独立于商业合作席位。',
+    path: '/ranking/',
+    keywords: ['机场排行榜', '机场天梯榜', '梯子排行榜', '便宜机场排行', '每GB单价排行'],
+  }),
   buildItemListSchema(
     '客观纯月付低价机场排行榜 Top 15',
     rankedByPureMonthly.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
   ),
+  buildFaqPageSchema(rankingFaqs),
 ];
 ---
 
 <BaseLayout
-  title="2026年12月机场排行榜与机场天梯榜（双轨透明排序） | LINKWISE连线指南"
-  description="拒绝黑箱主观评分！LINKWISE 机场排行榜将商业合作展示位与按月付最低价、每GB流量单价的客观排序完全拆分，覆盖全部 45 家在售机场透明参数。"
+  title="机场排行榜 2026-2027 | 45家机场梯子天梯榜与客观单价排行(12月更新) | LINKWISE连线指南"
+  description="拒绝黑箱主观打分！2026年12月更新45家在售机场与梯子排行榜：商业合作展位与纯月付门槛榜(¥6起)、每GB流量单价榜(¥0.028起)彻底分离，附194档动态排序表。"
   canonicalPath="/ranking/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场排行榜', '机场天梯榜', '梯子排行榜', '机场性价比排行']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
     <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
       <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
-        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">02 机场排行榜</span>
-        <span class="text-[var(--text-secondary)]">独立数值排序 · 杜绝伪造测速评分</span>
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">02 机场排行榜 · 梯子天梯榜</span>
+        <span class="text-[var(--text-secondary)]">45 家在售核验 · 独立数值排序 · 杜绝伪造测速评分</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">机场排行榜与透明排序方法（2026年12月核验）</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">2026-2027 机场排行榜与梯子天梯榜：双轨透明排序</h1>
       <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
-        传统“机场天梯榜”常将广告排序包装成实测得分。LINKWISE 坚持<strong class="text-[var(--text-primary)]">展示与排行彻底分离</strong>：固定合作 1–8 席位只作为商业合作展示；下方排行榜全部基于公开套餐数据库实时算出的<strong class="text-[var(--text-primary)]">纯月付门槛</strong>与<strong class="text-[var(--text-primary)]">每 GB 单位流量单价</strong>排序。
+        传统“机场天梯榜”常将推广返利包装成编辑部 T0 实测得分。LINKWISE 坚持<strong class="text-[var(--text-primary)]">商业展示与客观排行彻底分离</strong>：下方榜单 A 与榜单 B 全部基于公开套餐数据库实时算出的<strong class="text-[var(--text-primary)]">纯月付门槛</strong>与<strong class="text-[var(--text-primary)]">每 GB 单位流量单价</strong>排序。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-1.5" aria-label="排行榜结论直答">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">
+        ANSWER-FIRST · 榜单核心发现（2026年12月核验）
+      </div>
+      <p class="text-sm m-0 text-[var(--text-primary)] leading-relaxed">
+        纯月付最低门槛榜前 3 名为<strong>{rankedByPureMonthly.slice(0, 3).map((p) => `${p.name}(¥${p.minPureMonthlyCNY}/月)`).join('、')}</strong>；
+        每 GB 流量单价最低前 3 名为<strong>{rankedByUnitPrice.slice(0, 3).map((p) => `${p.name}(¥${p.minPricePerGB?.toFixed(4)}/GB)`).join('、')}</strong>。
+        若追求 IEPL/IPLC 专线稳定性与售后服务平衡，可进一步结合下方全库表格对照设备限制与协议栈。
+      </p>
+    </section>
 
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- 榜一：客观纯月付入门价排行 -->
@@ -133,6 +164,18 @@ const schemas = [
         <span class="text-xs text-[var(--text-secondary)]">固定合作席位参考：{partners.map((p) => p.name).join(' · ')}</span>
       </div>
       <PlanPriceMatrix client:visible plans={activePlans} providers={activeProviders} />
+    </section>
+
+    <section class="lw-card p-5 sm:p-6 space-y-4" aria-label="排行榜常见问答">
+      <h2 class="text-xl font-extrabold m-0">机场与梯子排行榜常见问答 (FAQ)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {rankingFaqs.map((faq) => (
+          <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
+            <p class="lw-faq-a text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
   </div>
 </BaseLayout>

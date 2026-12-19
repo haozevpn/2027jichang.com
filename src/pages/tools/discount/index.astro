@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { DiscountCalculator } from '../../../components/calculators/AllCalculators';
 import { allCoupons, getActivePlans } from '../../../lib/data';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from '../../../lib/seo';
 
 const activePlans = getActivePlans();
 
@@ -12,6 +12,11 @@ const schemas = [
     { name: '网络工具', path: '/tools/' },
     { name: '优惠码价格计算器', path: '/tools/discount/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: '机场优惠码折扣与续费均摊计算器',
+    description: '载入全库真实机场优惠码，区分首单折减与循环折扣，计算连续续费的实际平均月支出。',
+    path: '/tools/discount/',
+  }),
 ];
 ---
 
@@ -19,6 +24,7 @@ const schemas = [
   title="机场优惠码价格计算器：首单折减与多周期续费均摊计算 | LINKWISE连线指南"
   description="载入极连云 JLY888、光年梯 GNT80、快狸 kl888、云界线 yjx888 等真实优惠码模板，核算首期实付金额与跨周期连续续费的实际平均月成本。"
   canonicalPath="/tools/discount/"
+  updatedAt="2026-12-19"
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">

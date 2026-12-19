@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../../lib/seo';
 
 const resources = [
   { cat: '开发者与开源基建', items: [
@@ -25,6 +25,10 @@ const schemas = [
     { name: '首页', path: '/' },
     { name: '海外网站', path: '/digital/websites/' },
   ]),
+  buildItemListSchema('海外常用开发与数字资源关联教程', [
+    { name: 'GitHub访问缓慢与下载故障排查', path: '/articles/github-slow-access-and-release-download-fix/' },
+    { name: '海外常用网站与APP资源导航深度说明', path: '/articles/overseas-websites-and-apps-directory/' },
+  ]),
 ];
 ---
 
@@ -32,6 +36,8 @@ const schemas = [
   title="海外常用网站、开发文档与APP资源官方导航 | LINKWISE连线指南"
   description="整理开发者工具、GitHub、国际学术检索与主流流媒体的官方权威入口，并提供 GitHub 下载故障排查与防搜索引擎钓鱼指引。"
   canonicalPath="/digital/websites/"
+  updatedAt="2026-12-19"
+  aboutTopics={['GitHub官方入口', '海外网站导航', '流媒体带宽要求']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -45,6 +51,13 @@ const schemas = [
         汇总核对官方主域，避免因搜索引擎广告误入假冒下载站点；同时关联 GitHub 下载提速、高清流媒体流量预估等专题教程。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="安全访问直答">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 海外资源安全访问与分流建议</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        访问 GitHub 与开发者站需将 <code class="font-mono-num">githubusercontent.com</code> 等子域并入分流规则；观看 4K 视频流媒体每小时消耗约 <strong>7.2GB</strong> 流量，建议先使用 <a href="/tools/traffic/" class="underline font-bold text-[var(--accent-forest)]">流量估算器</a> 对照选档。
+      </p>
+    </section>
 
     <div class="space-y-6">
       {resources.map((group) => (

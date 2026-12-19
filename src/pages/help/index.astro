@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { allFaqs, allArticleTasks } from '../../lib/data';
-import { buildBreadcrumbSchema, buildFaqPageSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqPageSchema, buildItemListSchema } from '../../lib/seo';
 
 const helpQuickFaqs = [
   {
@@ -38,6 +38,10 @@ const schemas = [
     { name: '首页', path: '/' },
     { name: '常见问题', path: '/help/' },
   ]),
+  buildItemListSchema(
+    '机场与梯子常见故障排查分步诊断手册',
+    helpArticles.map((art) => ({ name: art.publishTitle, path: art.targetUrl }))
+  ),
   buildFaqPageSchema(helpQuickFaqs),
 ];
 ---
@@ -46,6 +50,8 @@ const schemas = [
   title="机场使用常见问题与故障排查大全(189个长尾问题索引) | LINKWISE连线指南"
   description="收录 189 个机场选购、订阅导入失败、节点全红超时、晚高峰卡顿、流量偷跑与停服应急避坑高频问题，并提供 10 篇分步诊断故障排查指南。"
   canonicalPath="/help/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场故障排查', '节点超时解决', '订阅导入失败']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -60,13 +66,20 @@ const schemas = [
       </p>
     </header>
 
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="快速排查顺序">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 机场梯子连不上最快排查三步</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        90% 的故障按以下三步定位：① 检查本机<strong>系统时钟与时区</strong>误差是否超出 60 秒；② 确认客户端非停更老版 Clash（应升级 Clash Verge Rev / 小火箭最新版）且更新面板最新订阅；③ 仅留单一代理工作并启用 <strong>Rule 规则分流</strong>。
+      </p>
+    </section>
+
     <section class="space-y-3" aria-label="核心高频快速解答">
       <h2 class="text-xl font-extrabold m-0">高频应急快速直答 (FAQ)</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {helpQuickFaqs.map((faq) => (
           <div class="lw-card p-4 space-y-1.5">
             <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
-            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+            <p class="lw-faq-a text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
           </div>
         ))}
       </div>
@@ -87,25 +100,35 @@ const schemas = [
 
     <section class="space-y-5 pt-4 border-t border-[var(--border-hairline)]">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold m-0">用户长尾问题库全集索引 ({allFaqs.length} 条)</h2>
-        <input
-          type="search"
-          id="lw-faq-filter"
-          placeholder="输入关键词即时过滤问题（如：倍率、跑路、小火箭）"
-          aria-label="过滤长尾问题库"
-          class="w-full sm:w-80 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs"
-        />
+        <div>
+          <h2 class="text-xl font-extrabold m-0">高频问题精选索引（共收录 {allFaqs.length} 问）</h2>
+          <p class="text-xs text-[var(--text-secondary)] m-0 mt-1">
+            每类默认展示 6 条核心提问；输入关键词或在下方一键展开全部 {allFaqs.length} 条索引。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            id="lw-faq-filter"
+            placeholder="输入关键词即时检索 189 问（如：倍率、跑路、小火箭）"
+            aria-label="过滤长尾问题库"
+            class="w-full sm:w-72 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs"
+          />
+          <button type="button" id="lw-expand-faqs" class="lw-btn-secondary !py-2 !px-3 !text-xs cursor-pointer">
+            展开全库 ({allFaqs.length})
+          </button>
+        </div>
       </div>
 
       <div class="space-y-6" id="lw-faq-groups">
         {categoryGroups.map(([catName, items]) => (
-          <div class="lw-card p-4 sm:p-5 space-y-3" data-faq-group>
+          <div class="lw-card p-4 sm:p-5 space-y-3" data-faq-group={catName}>
             <h3 class="text-base font-extrabold m-0 flex items-center justify-between">
               <span>{catName}</span>
-              <span class="font-mono-num text-xs text-[var(--text-secondary)]">{items.length} 问</span>
+              <span class="font-mono-num text-xs text-[var(--text-secondary)]">精选 6 / 共 {items.length} 问</span>
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {items.map((item) => (
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2" data-faq-list={catName}>
+              {items.slice(0, 6).map((item) => (
                 <a
                   href={item.mappedUrl}
                   data-faq-item={item.question.toLowerCase()}
@@ -125,17 +148,70 @@ const schemas = [
   </div>
 
   <script>
+    let allBankCache: { id: number; category: string; question: string; mappedUrl: string }[] | null = null;
+    async function ensureBankLoaded() {
+      if (allBankCache) return allBankCache;
+      const resp = await fetch('/faq-bank.json');
+      if (resp.ok) {
+        allBankCache = await resp.json();
+        renderAllBank(allBankCache!);
+      }
+      return allBankCache;
+    }
+    function renderAllBank(items: { id: number; category: string; question: string; mappedUrl: string }[]) {
+      const byCat = new Map<string, typeof items>();
+      for (const item of items) {
+        const arr = byCat.get(item.category) || [];
+        arr.push(item);
+        byCat.set(item.category, arr);
+      }
+      byCat.forEach((catItems, catName) => {
+        const container = document.querySelector<HTMLElement>(`[data-faq-list="${CSS.escape(catName)}"]`);
+        if (!container) return;
+        container.replaceChildren(
+          ...catItems.map((item) => {
+            const a = document.createElement('a');
+            a.href = item.mappedUrl;
+            a.dataset.faqItem = item.question.toLowerCase();
+            a.className =
+              'rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs text-[var(--text-primary)] no-underline hover:border-[var(--accent-amber)]';
+            const num = document.createElement('span');
+            num.className = 'font-mono-num text-[10px] text-[var(--text-secondary)] mr-1';
+            num.textContent = String(item.id).padStart(3, '0');
+            a.append(num, document.createTextNode(item.question));
+            return a;
+          })
+        );
+      });
+    }
     function bindFaqFilter() {
       const input = document.getElementById('lw-faq-filter') as HTMLInputElement | null;
-      if (!input || input.dataset.bound === '1') return;
-      input.dataset.bound = '1';
-      input.addEventListener('input', () => {
-        const q = input.value.trim().toLowerCase();
+      const expandBtn = document.getElementById('lw-expand-faqs') as HTMLButtonElement | null;
+      const applyFilter = (q: string) => {
         document.querySelectorAll<HTMLElement>('[data-faq-item]').forEach((el) => {
           const text = el.getAttribute('data-faq-item') || '';
           el.style.display = !q || text.includes(q) ? '' : 'none';
         });
-      });
+      };
+      if (expandBtn && expandBtn.dataset.bound !== '1') {
+        expandBtn.dataset.bound = '1';
+        expandBtn.addEventListener('click', async () => {
+          await ensureBankLoaded();
+          applyFilter((input?.value || '').trim().toLowerCase());
+          expandBtn.style.display = 'none';
+        });
+      }
+      if (input && input.dataset.bound !== '1') {
+        input.dataset.bound = '1';
+        input.addEventListener('input', async () => {
+          const q = input.value.trim().toLowerCase();
+          if (q.length > 0 && !allBankCache) {
+            await ensureBankLoaded();
+            if (expandBtn) expandBtn.style.display = 'none';
+          }
+          applyFilter(q);
+        });
+      }
     }
     document.addEventListener('astro:page-load', bindFaqFilter);
     bindFaqFilter();

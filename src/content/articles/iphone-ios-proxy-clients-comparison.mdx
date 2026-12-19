@@ -2,77 +2,35 @@
 backlogId: "061"
 title: "iPhone网络客户端推荐与功能对比"
 backlogTitle: "iPhone网络客户端推荐与功能对比"
-description: "iPhone网络客户端推荐与功能对比：选择网络客户端应优先淘汰已停更的原版 Clash 内核，桌面端建议选用 Clash Verge Rev (v2.6.0) 或 v2rayN (7.25.6)，Android 推荐 v2rayNG (2.3.15) 或 Hiddify (v5.9.15..."
+description: "iPhone网络客户端推荐与功能对比：全面对比iPhone与iPad苹果生态四款主流代理客户端Shadowrocket小火箭、Stash、Quantumult X圈X与Surge的定位差异与性价比"
 group: "客户端教程与下载指南"
 category: "客户端教程与版本核验"
 keyword: "iPhone网络客户端对比"
 secondaryKeywords: ["iOS代理软件排行","小火箭 vs 圈X vs Stash vs Surge","苹果手机科学上网工具"]
 templateType: "client_guide"
 publishedAt: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-19"
 verifiedDate: "2026-12-17"
-directAnswer: "选择网络客户端应优先淘汰已停更的原版 Clash 内核，桌面端建议选用 Clash Verge Rev (v2.6.0) 或 v2rayN (7.25.6)，Android 推荐 v2rayNG (2.3.15) 或 Hiddify (v5.9.15)，iOS 生态则按预算在 Shadowrocket、Stash、Quantumult X 与 Surge 之间按需取舍。"
+directAnswer: "iPhone / iPad 苹果生态选择梯子客户端遵循“按需买单”原则：90% 用户花 $2.99 购买 Shadowrocket（小火箭）就已一步到位；桌面端重度依赖 Clash YAML 配置的可选 Stash（支持 iCloud 同步）；喜欢高级脚本重写与去广告玩法的技术爱好选 Quantumult X ($7.99)；预算充足且需要专业抓包调试的网络工程师才考虑 Surge。免费开源可选 sing-box 或 Hiddify。"
 relatedProviders: []
-sources: [{"label":"Clash Verge Rev 官方 GitHub 仓库","url":"https://github.com/clash-verge-rev/clash-verge-rev","note":"已核验版本 v2.6.0"},{"label":"MetaCubeX / mihomo 内核仓库","url":"https://github.com/MetaCubeX/mihomo","note":"已核验版本 v1.19.35"},{"label":"SagerNet / sing-box 官方文档与仓库","url":"https://github.com/SagerNet/sing-box","note":"已核验版本 v1.14.9"}]
-faqs: [{"q":"为什么旧版 Clash for Windows 无法导入部分新机场的订阅？","a":"因为原版 Clash 核心早已停止更新，不支持目前流行的 VLESS Reality、Hysteria2 与 AnyTLS 等协议。迁移至基于 Mihomo 内核的 Clash Verge Rev (v2.6.0) 或 sing-box (v1.14.9) 即可恢复正常解析。"},{"q":"系统代理（System Proxy）与 TUN 虚拟网卡模式有什么区别？","a":"系统代理仅接管遵守系统代理设置的浏览器或部分桌面软件（默认无法接管命令行工具、多数 UWP 应用及游戏 UDP 流量）；TUN 模式则在网卡层创建虚拟接口接管全部出站数据包，适合开发者终端与全局规则分流。"}]
+sources: [{"label":"Shadowrocket App Store 官方商店页","url":"https://apps.apple.com/us/app/shadowrocket/id932747118","note":"官方正版 id932747118"},{"label":"LINKWISE iOS 小火箭专题","url":"https://2027jichang.com/clients/shadowrocket/","note":"兼容服务与安全防锁机指南"}]
+faqs: [{"q":"我已经买过 Shadowrocket 了，还有必要再花钱买 Stash 或 Surge 吗？","a":"完全没必要重复消费。Shadowrocket 已经具备稳定的节点测试、分流规则、DNS 覆写与主流新协议（VLESS/Hysteria2）支持，足够覆盖日常上网与办公全部场景。"},{"q":"为什么部分免费机场只给了自研 iOS 网页描述文件或企业签 App，不给小火箭订阅？","a":"企业签名软件容易随时掉签闪退，且封闭软件难以核实分流与加密透明度；追求长期稳定与安全的用户应优先挑选开放通用订阅、兼容 Shadowrocket 的机场服务商。"}]
 noindex: false
 ---
 
-## 一、软件定位与官方安全版本核验（2026-12-17 实测）
+## 1. iOS 四大付费与两款免费应用横向定档表
 
-在安装任何网络代理软件前，第一步不是搜寻教程博客，而是核对软件的项目开源主仓库与数字签名。由于原版 Clash 内核早已停止维护，目前搜索引擎中存在大量打着“Clash 官网中文版”旗号的高仿钓鱼网站，会向安装包中捆绑木马或劫持代理流量。
+| 应用名 | 商店价格参考 | 配置格式原生兼容 | 核心优缺点定位 |
+| :--- | :--- | :--- | :--- |
+| **Shadowrocket (小火箭)** | **$2.99 买断** | 通用订阅 / Base64 / 多种节点全吃 | **性价比最高**，极其省电，几乎所有机场 100% 原生支持 |
+| **Stash** | 商店付费 | 原生 Clash / Mihomo YAML | 与电脑 Clash Verge Rev 配置文件无缝互通，苹果小组件美观 |
+| **Quantumult X (圈X)** | **$7.99 买断** | 专属 INI 规则/复写语法 | HTTP Rewrite 脚本重写生态极强，但导入通用机场需带转换参数 |
+| **Surge iOS** | 高额年费/买断 | 专属 Surge Conf | 专业级抓包、HTTPS 解密与 Ponte 穿透神器，普通追剧大材小用 |
+| **sing-box / Hiddify** | **免费开源** | JSON / 通用订阅 | 无需额外购买，但 Hiddify/sing-box 在部分老机场订阅适配上不如小火箭全面 |
 
-| 客户端名称 | 底层内核 / 引擎 | 支持操作系统 | 最新核验版本 | 发布时间 | 官方获取渠道 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Clash Verge Rev** | Mihomo (原 Clash.Meta) | Windows / macOS / Linux | `v2.6.0` | 2026-12-15 | [官方主页](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0) |
-| **Mihomo (Clash Meta 内核)** | Mihomo Core | Windows / macOS / Linux / Android (CMFA) / Router | `v1.19.35` | 2026-12-12 | [官方主页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) |
-| **Shadowrocket (小火箭)** | 专有高性能规则代理核心 | iOS / iPadOS / macOS (Apple Silicon) | `App Store 持续迭代版` | 2026-12 线上商店版 | [官方主页](https://apps.apple.com/us/app/shadowrocket/id932747118) |
-| **Quantumult X (圈X)** | 专有规则与 HTTP 复写核心 | iOS / iPadOS / macOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/quantumult-x/id1443988620) |
-| **Surge (iOS / Mac)** | 专业网络调试与代理引擎 | iOS / iPadOS / macOS | `Surge 5 / Mac 5 官方版` | 2026 官网发布版 | [官方主页](https://nssurge.com/) |
-| **Stash** | Clash 配置兼容苹果生态客户端 | iOS / iPadOS / macOS / tvOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) |
-| **v2rayN** | Xray-core / sing-box / Mihomo 多核切换 | Windows / Linux / macOS | `7.25.6` | 2026-10-11 | [官方主页](https://github.com/2dust/v2rayN/releases/tag/7.25.6) |
-| **v2rayNG** | AndroidLibXrayLite / sing-box 兼容 | Android | `2.3.15` | 2026-11-01 | [官方主页](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) |
-| **sing-box** | SagerNet 通用代理平台内核与客户端 | Windows / macOS / Linux / Android / iOS / tvOS | `v1.14.9` | 2026-12-11 | [官方主页](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) |
-| **Hiddify** | 基于 libbox / sing-box 跨平台客户端 | Windows / macOS / Linux / Android / iOS | `v5.9.15` | 2026-11-19 | [官方主页](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) |
+## 2. 购买下载前务必牢记的苹果生态安全红线
 
-## 二、目标平台 安装与初始化基础操作
+- **中国大陆区 App Store 已下架所有此类应用**：国区搜到的“小火箭加速器”“Shadowrocket Pro 中文版”全是高仿诈骗或内购订阅套壳软件！请对照 [美区 Apple ID 注册条件](/articles/us-apple-id-official-requirements-and-faq/) 准备自己的外区账号。
+- **只在 App Store 右上角登录外区号**：绝对不要在系统的“设置 → 顶部 iCloud”里登录别人分享或网上买来的账号，防止被恶意开启丢失模式锁机。
 
-### 1. 安全下载与校验
-- 桌面开源项目统一在 GitHub Releases 按处理器架构（Windows `x64`/`arm64`、macOS Apple Silicon `aarch64` 或 Intel `x64`）选择对应安装文件；iOS 商业应用必须使用非中国大陆区 Apple ID 在 App Store 下载。
-- 下载完成后，Windows/macOS 请对照页面提供的 `SHA256` 校验码核实文件完整性；切勿在 iOS 的系统“设置 → iCloud”中登录第三方公开的共享 Apple ID，以免遭受远程激活锁敲诈。
-
-### 2. 导入机场订阅与分流模式设置
-1. 登录已购买且确认支持通用订阅的机场后台面板，点击“一键复制订阅链接”（不要把后台登录链接当成节点订阅链接）。
-2. 在客户端的 **订阅 / Profiles** 面板中粘贴 HTTPS 订阅链接并点击更新；若导入报 `Timeout` 或 `403`，请先关闭旧版系统代理并核对教程：[机场订阅导入失败排查](/articles/troubleshoot-subscription-import-failure/)。
-3. 切换核心工作模式为 **规则分流（Rule）**：确保国内直连、海外服务走代理，严禁长期开启 **全局（Global）** 造成流量翻倍消耗与国内应用卡顿。
-4. 桌面端遇终端/命令行或游戏等不识别系统 HTTP 代理的场景时，按需开启 **TUN 虚拟网卡模式**。
-
-## 三、通用配置排错与最小合规模板参考
-
-如果你需要检查 Mihomo / Clash 系列客户端的通用本地基础配置结构，可参照下述安全默认字段（切勿公开分享带有机场 `token` 或服务器密码的完整 YAML 文件）：
-
-```yaml
-mixed-port: 7890
-allow-lan: false
-mode: rule
-log-level: warning
-dns:
-  enable: true
-  enhanced-mode: fake-ip
-  nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-```
-
-## 四、常见错误与使用安全红线
-
-- **不要将机场订阅 URL 分享到公共讨论区或贴吧求助**：任何持有该订阅 URL 的人都可直接连接并消耗你的套餐流量，一旦泄露应立即前往机场后台点击“重置订阅地址”。
-- **旧内核解析新节点失败**：若机场下发了 `VLESS-Reality`、`Hysteria2` 或 `AnyTLS` 节点而客户端报错不支持，通常是因为软件仍停留在停更旧内核，升级到最新 [官方客户端目录](/clients/downloads/) 中的 Mihomo 或 sing-box 即可解决。
-- **跨平台协同选型**：如果不确定手头机场是否支持该软件，可使用 [LINKWISE 机场大全](/providers/) 或 [智能选购器](/tools/finder/) 按客户端条件反向筛选服务商。
-
-## iPhone / iPad 客户端四强横评：什么时候该选哪一款
-
-- **Shadowrocket ($2.99)**：功能均衡、极其省电、订阅兼容面最广（几乎 100% 支持机场的通用链接与单节点），绝大多数 iOS 用户的首选。
-- **Stash**：完全沿用 Clash/Mihomo 配置文件语法，支持 Rule-Providers 远程规则集与原生苹果小组件，适合桌面端已经在用 Clash Verge Rev 希望一套配置双端共用的用户。
-- **Quantumult X ($7.99)**：具备强大的 HTTP 请求/响应重写 (Rewrite) 与定时任务脚本生态，但非标准 Clash YAML 格式，需机场提供专属 QX 订阅或使用规则转换。
-- **Surge iOS**：顶配专业网络工具箱（支持 WireGuard/Snell/抓包调试），价格远高于小火箭，普通追剧查资料用户无须为其高阶调试能力付费。
+更多支持 iOS 小火箭通用订阅的品牌列表，请查看 [小火箭机场推荐专题](/clients/shadowrocket/)。

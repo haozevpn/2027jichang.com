@@ -113,7 +113,7 @@ export default function PlanComparator({ providers, plans }: Props) {
       <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-extrabold m-0">自选对比套餐插槽（支持 2 至 4 个并发对照）</h3>
+            <h2 className="text-base font-extrabold m-0">自选对比套餐插槽（支持 2 至 4 个并发对照）</h2>
             <p className="text-xs text-[var(--text-secondary)] m-0 mt-0.5">
               切换任意插槽套餐即可实时比较月付、年付与不限时包的实际成本差异。
             </p>

@@ -2,65 +2,52 @@
 backlogId: "099"
 title: "GitHub访问缓慢与下载故障排查"
 backlogTitle: "GitHub访问缓慢与下载故障排查"
-description: "GitHub访问缓慢与下载故障排查：关于“GitHub访问缓慢与下载故障排查”，访问和使用国际 AI 工具及海外数字账号必须建立在符合平台官方地区支持条款与账户安全规范的前提下。核心排查维度包括：核对服务商官方支持国家/地区名单、消除共享出口 IP 引发的频繁安全风控与滑块验证、配置 ..."
+description: "GitHub访问缓慢与下载故障排查：彻底解决GitHub打不开、仓库图片裂图、Releases安装包下载极慢以及终端git clone不走系统代理的立体分流与命令行配置方案"
 group: "AI工具与海外数字资源"
 category: "AI工具与海外资源"
 keyword: "GitHub访问缓慢排查"
 secondaryKeywords: ["GitHub打不开怎么办","Git克隆超时","Clash分流规则GitHub配置"]
 templateType: "digital_resource"
 publishedAt: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-19"
 verifiedDate: "2026-12-17"
-directAnswer: "关于“GitHub访问缓慢与下载故障排查”，访问和使用国际 AI 工具及海外数字账号必须建立在符合平台官方地区支持条款与账户安全规范的前提下。核心排查维度包括：核对服务商官方支持国家/地区名单、消除共享出口 IP 引发的频繁安全风控与滑块验证、配置 Passkey/辅助邮箱防锁号机制，以及正确配置 GitHub 等开发域名的分流规则。本站绝不提供绕过身份验证或违反平台风控规则的操作方案。"
+directAnswer: "GitHub 访问故障常表现为“网页打开了但图片裂了、Releases 下载 10KB/s 或命令行 `git clone` 直接超时”，原因在于 GitHub 的网页、Raw 文件和安装包分发分别走了不同 CDN 域名，且桌面端 `git` 默认不读取浏览器系统代理。解决方案是：① 确保分流规则同时涵盖 `github.com`、`githubusercontent.com` 和 `githubassets.com`；② 为终端开启 **TUN 虚拟网卡** 或显式配置 `git config` 代理端口。"
 relatedProviders: []
-sources: [{"label":"OpenAI 支持国家与地区官方列表","url":"https://openai.com/policies/supported-countries/","note":"官方合规准入政策"},{"label":"Google Gemini 可用地区官方帮助中心","url":"https://support.google.com/gemini/answer/13575153","note":"官方语言与地区资格说明"},{"label":"Anthropic Claude 支持地区文档","url":"https://www.anthropic.com/supported-countries","note":"官方支持政策"},{"label":"Google Authenticator 官方迁移指引","url":"https://support.google.com/accounts/answer/1066447","note":"安全换机导出步骤"}]
-faqs: [{"q":"为什么我连上了机场节点，访问 ChatGPT 或 Claude 还是提示地区不支持或被拦截？","a":"一方面可能是选用了未在平台支持列表内的节点地区（如香港）；另一方面若节点出口 IP 被大量并发用户共享且触发过滥用记录，平台安全网关会自动拒绝服务。请在合规地区内更换出口或开启干净浏览器会话重试。"},{"q":"更换新手机时把旧手机抹掉了，Google 两步验证进不去怎么办？","a":"若此前未开启云同步也未导出二维码，仅能通过事先绑定的辅助邮箱、Passkey 或离线保存的 8 位备用恢复码 (Backup codes) 登录恢复；因此换机前务必先确认至少保留两种有效备份手段。"}]
+sources: [{"label":"LINKWISE 官方开源客户端下载目录","url":"https://2027jichang.com/clients/downloads/","note":"所有开源项目均直链 GitHub Releases"},{"label":"LINKWISE 海外开发官网导航","url":"https://2027jichang.com/digital/websites/","note":"防钓鱼官方域名对照"}]
+faqs: [{"q":"可以去百度搜“GitHub 国内加速镜像下载站”直接下 Clash Verge Rev 安装包吗？","a":"绝对不建议！搜索引擎上的非官方第三方镜像下载站常存在版本严重滞后、甚至在安装包中被二次打包植入木马和劫持脚本的风险；请始终通过合规分流直连 `github.com` 官方 Releases 下载并核对 SHA256。"},{"q":"配置了 http.proxy 后，用 SSH 地址 (git@github.com:...) 克隆还是超时怎么办？","a":"`http.proxy` 仅对 `https://` 仓库地址生效；如果你用的是 SSH 协议，可以开启 TUN 模式，或者改用 `https://` 地址克隆，亦或在 `~/.ssh/config` 中通过 `ProxyCommand` 指定本地 SOCKS5 端口。"}]
 noindex: false
 ---
 
-## 一、官方平台资格与地区合规核查基线
+## 1. 拆解 GitHub 家族的三大分流域名
 
-在寻找网络问题的原因之前，请先对照对应海外平台公开发布的服务条款与地区支持清单，确认目标产品是否对你所使用的账号地区和当前出口 IP 区域开放服务：
+很多入门规则只代理了主域名 `github.com`，导致出现各种诡异的残缺故障：
 
-| 平台/工具名称 | 官方权威入口 | 地区与网络主要限制特点 | 账号安全重点要求 |
-| :--- | :--- | :--- | :--- |
-| **ChatGPT (OpenAI)** | `https://chatgpt.com` | 香港不在官方支持服务区列表内；高频共享机房 IP 易触发 1020 或人机验证拦截 | 避免多地 IP 高频跳变，开启双因素认证 (MFA) |
-| **Google Gemini** | `https://gemini.google.com` | 需同时符合支持国家/地区列表及 Google 账号年龄、地区归属设定 | 保持账号关联地区与安全验证环境稳定 |
-| **Anthropic Claude** | `https://claude.ai` | 对共享数据中心 IP 段与异常并发极其敏感，易触发严格审核或限流 | 绑定独立可靠验证方式，切忌多人共享同一账号 |
-| **GitHub** | `https://github.com` | 网页、`raw.githubusercontent.com` 与 Releases 对象存储分属不同 CDN，常部分访问缓慢 | 需为浏览器与本地 Git CLI 分别配置正确的代理端口 |
-| **Google / Apple ID** | `accounts.google.com` / `appleid.apple.com` | 跨区注册需提供真实可验证的联系信息与有效两步验证设备，严禁使用虚假接码平台 | 务必配置备用辅助邮箱与安全恢复码 |
+| GitHub 功能模块 | 实际请求的底层 CDN 域名 | 漏掉代理时的典型报错 |
+| :--- | :--- | :--- |
+| **网页、仓库代码树与 Issues** | `github.com` / `api.github.com` | 整个网站打不开、502 / Timeout |
+| **README 截图、开源脚本原文** | `raw.githubusercontent.com` / `user-images.githubusercontent.com` | 页面能开但文章里的配图全部裂图、一键脚本拉取失败 |
+| **Releases 软件安装包与大文件** | `objects.githubusercontent.com` / `release-assets.githubusercontent.com` | 网页点下载按钮后浏览器的下载速度跌至 5KB/s 并中途失败 |
 
-## 二、常见连接与风控问题合规排查思路
+**修复方法**：在 Clash Verge Rev 或 Mihomo 的规则覆盖（Rules）中确认包含 `DOMAIN-SUFFIX,github.com`、`DOMAIN-SUFFIX,githubusercontent.com` 和 `DOMAIN-SUFFIX,githubassets.com` 且全部指向你的高速香港/日本代理组。
 
-### 1. AI 服务打开报错或频繁出现安全验证
-- **检查出口节点所在地区是否在官方支持范围**：例如很多机场默认自动选择“香港”低延迟节点，但香港并不支持 ChatGPT 与部分 Gemini 完整功能，此时应在客户端策略组中切换至官方支持的稳定地区（如新加坡、日本、台湾或欧美支持区，具体以各平台官网当前政策为准）。
-- **降低多出口频繁跳跃频率**：一天内先后从美西、德国、日本来回登录同一账号，极易触发安全中心异地异常登录风控；锁定固定一两个低共享污染的节点区域会明显减少验证码弹出次数。
-- **清理浏览器状态冲突**：切换节点区域后如果仍报错“Not available in your country”，请清除对应站点 Cookie 后再开隐私窗口重新访问，或排查浏览器的 WebRTC/定位权限泄漏。
+## 2. 解决终端 `git clone`、`npm` 与 `curl` 不走代理的问题
 
-### 2. Google Authenticator 换手机与账号安全加固
-- **千万不要直接卸载旧手机的 Google Authenticator**：打开旧手机客户端 → 点击右上角菜单 → 选择 **“转移账号 (Transfer accounts)”** → **“导出账号 (Export accounts)”** 生成本地迁移二维码，使用新手机扫码导入后确认全部 6 位动态码生效再清理旧设备。
-- **同步启用多重安全冗余**：在 Google 账号安全设置中添加长期可控的**辅助恢复邮箱**、下载并离线纸质保存 10 组**一次性备用验证码 (Backup codes)**，有条件者建议绑定通行密钥 (Passkey) 防止短信网关偶发拦截导致永久锁号。
-- **注册收不到短信验证码排查**：不要购买网上高风险虚拟接码号（极易导致号毁或被他人二次找回）；首先检查手机是否开启了境外短信拦截拦截规则、运营商国际短信功能是否关闭，或更换清晰无拦截的桌面浏览环境重试。
+网页浏览器走的是“系统代理（System Proxy）”，而 Windows CMD/PowerShell 与 macOS Terminal 里的 `git` 命令默认不会自动接管 HTTP 系统代理！
 
-### 3. GitHub 访问缓慢与 Git CLI 下载故障排查
-如果网页端能打开 GitHub 但命令行 `git clone` 超时，通常是因为 Git 客户端默认不读取系统 HTTP 代理。如果你本地 Clash Verge Rev 或 v2rayN 监听在混合端口 `7890`，可按需在终端临时配置或检查：
+### 方案 A（推荐）：直接在 Clash Verge Rev 开启 **TUN 虚拟网卡模式**
+开启 TUN 模式后，虚拟网卡在操作系统网络层接管全部出站数据包，无论是 `git`、`docker pull`、`pip` 还是 Cursor IDE 全自动无缝按规则分流，无需任何命令行环境变量配置。
+
+### 方案 B：按需手动绑定 Git 本地混合端口（示例端口 7890）
 
 ```bash
-# 示例：检查当前 Git 是否绑定了错误的旧代理端口
+# 检查当前是否残留了已经失效的旧代理端口
 git config --global --get http.proxy
-# 若未开启 TUN 虚拟网卡模式且本地混杂端口为 7890，可按需显式指定（不需要时用 --unset 取消）
+
+# 显式让 Git 走 Clash Verge Rev 默认混合端口 (仅在未开 TUN 时需要)
 git config --global http.proxy http://127.0.0.1:7890
 git config --global https.proxy http://127.0.0.1:7890
+
+# 如果未来关闭了代理软件，务必执行取消以免连国内 Git 仓库也报错
+git config --global --unset http.proxy
+git config --global --unset https.proxy
 ```
-
-## 三、扩展阅读与合规参考资源
-
-- 若你需要为 AI 工作流筛选宣称优化过对应出口质量的在售机场，可参见 [AI 工具专题](/digital/ai/) 与 [智能选购器](/tools/finder/)。
-- 查看海外常用开发、学术及流媒体官方域名防钓鱼目录，请前往 [海外网站官方资源导航](/digital/websites/)。
-
-## 解决 GitHub 打不开、图片裂图与 Releases 下载慢的立体排查方案
-
-GitHub 的网页主域 (`github.com`)、头像与代码原文 (`raw.githubusercontent.com`)、以及大体积软件安装包下载 (`objects.githubusercontent.com` / `release-assets.githubusercontent.com`) 走的是完全不同的 CDN 节点。
-1. **确认代理规则集包含全家族域名**：在 Clash Verge Rev / Mihomo 中确保规则集中包含 `DOMAIN-SUFFIX,github.com`、`DOMAIN-SUFFIX,githubusercontent.com` 与 `DOMAIN-SUFFIX,githubassets.com` 且均指向你的高速代理组，而不是只代理了主域名！
-2. **终端 Git CLI 与 SSH 克隆超时解决**：桌面端开启浏览器代理不会自动让 Terminal 里的 `git` 命令走代理；建议直接开启客户端的 **TUN 虚拟网卡模式**，或为 Git 显式指定本地端口：`git config --global http.proxy http://127.0.0.1:7890`。
-3. **验证客户端安装包哈希值**：在下载慢时切忌病急乱投医去搜索国内“镜像高速下载站”，这些第三方镜像可能存在版本滞后甚至篡改风险；请坚持使用官方 GitHub Releases 配合分流加速。

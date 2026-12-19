@@ -651,7 +651,7 @@ export function LatencyRecorderTool() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 space-y-3">
-          <h3 className="text-sm font-extrabold m-0">方式 A：本机 HTTP 同源基线测量</h3>
+          <h2 className="text-sm font-extrabold m-0">方式 A：本机 HTTP 同源基线测量</h2>
           <p className="text-xs text-[var(--text-secondary)] m-0">
             测量当前设备到站点缓存/主机的单次 HTTP 请求耗时，用于校准本地端渲染与网络基础响应。
           </p>
@@ -667,7 +667,7 @@ export function LatencyRecorderTool() {
         </div>
 
         <form onSubmit={addManualSample} className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 space-y-3">
-          <h3 className="text-sm font-extrabold m-0">方式 B：录入客户端真实延迟样本</h3>
+          <h2 className="text-sm font-extrabold m-0">方式 B：录入客户端真实延迟样本</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input
               type="text"

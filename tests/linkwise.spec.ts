@@ -181,4 +181,100 @@ test.describe('LINKWISE V2.2 全站端到端验收测试', () => {
     const jsonLdTexts = await page.locator('script[type="application/ld+json"]').allInnerTexts();
     expect(jsonLdTexts.some((t) => t.includes('"@type":"FAQPage"'))).toBe(true);
   });
+
+  test('Bing SERP标题优化、AEO/GEO Schema与防降权技术盾验证', async ({ page, request }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle(/机场推荐/);
+    await expect(page).toHaveTitle(/梯子/);
+    await expect(page).toHaveTitle(/LINKWISE连线指南/);
+    await expect(page.locator('.lw-answer-first').first()).toBeVisible();
+    await expect(page.locator('.lw-faq-a').first()).toBeVisible();
+    const llmsFullHref = await page.locator('link[rel="alternate"][href$="/llms-full.txt"]').getAttribute('href');
+    expect(llmsFullHref).toBe('https://2027jichang.com/llms-full.txt');
+
+    const homeSchemas = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(homeSchemas).toContain('"@type":"SearchAction"');
+    expect(homeSchemas).toContain('"@type":"WebPage"');
+    expect(homeSchemas).toContain('"@type":"SpeakableSpecification"');
+    expect(homeSchemas).toContain('"@type":"Dataset"');
+    expect(homeSchemas).toContain('"@type":"FAQPage"');
+
+    await page.goto('/recommend/');
+    await expect(page).toHaveTitle(/梯子哪个好/);
+    await expect(page).toHaveTitle(/梯子推荐/);
+    await expect(page.locator('.lw-answer-first').first()).toBeVisible();
+    const recSchemas = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(recSchemas).toContain('"@type":"FAQPage"');
+
+    await page.goto('/ranking/');
+    await expect(page).toHaveTitle(/机场排行榜/);
+    await expect(page.locator('.lw-answer-first').first()).toBeVisible();
+    const rankSchemas = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(rankSchemas).toContain('"@type":"Dataset"');
+    expect(rankSchemas).toContain('"@type":"FAQPage"');
+
+    await page.goto('/compare/');
+    const compareSchemas = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(compareSchemas).toContain('"@type":"WebApplication"');
+
+    await page.goto('/clients/clash/');
+    const clashSchemas = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(clashSchemas).toContain('"@type":"HowTo"');
+    expect(clashSchemas).toContain('"@type":"FAQPage"');
+
+    await page.goto('/tools/compare/');
+    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://2027jichang.com/compare/');
+    expect(await page.locator('meta[name="robots"]').getAttribute('content')).toContain('noindex');
+
+    await page.goto('/');
+    expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toBe(
+      'https://2027jichang.com/images/og-cover.png'
+    );
+    expect(await page.locator('meta[property="og:image:width"]').getAttribute('content')).toBe('1200');
+    expect(await page.locator('meta[name="twitter:image"]').getAttribute('content')).toBe(
+      'https://2027jichang.com/images/og-cover.png'
+    );
+
+    const searchRes = await request.get('/search-items.json');
+    expect(searchRes.status()).toBe(200);
+    const searchData = await searchRes.json();
+    expect(Array.isArray(searchData) && searchData.length > 50).toBe(true);
+
+    const sitemapRes = await request.get('/sitemap.xml');
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapText = await sitemapRes.text();
+    expect(sitemapText).toContain('https://2027jichang.com/compare/');
+    expect(sitemapText).not.toContain('https://2027jichang.com/tools/compare/');
+    expect(sitemapText).toContain('<lastmod>2026-12-19</lastmod>');
+    expect(sitemapText).toContain('<lastmod>2026-12-17</lastmod>');
+
+    const llmsRes = await request.get('/llms.txt');
+    expect(llmsRes.status()).toBe(200);
+    const llmsText = await llmsRes.text();
+    expect(llmsText).toContain('梯子推荐');
+    expect(llmsText).toContain('https://2027jichang.com/compare/');
+
+    const llmsFullRes = await request.get('/llms-full.txt');
+    expect(llmsFullRes.status()).toBe(200);
+    const llmsFullText = await llmsFullRes.text();
+    expect(llmsFullText).toContain('梯子推荐');
+    expect(llmsFullText).toContain('https://2027jichang.com/compare/');
+    expect(llmsFullText).not.toContain('https://2027jichang.com/tools/compare/');
+
+    await page.goto('/offers/');
+    const offersSchemas = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(offersSchemas).toContain('"@type":"ItemList"');
+    expect(offersSchemas).toContain('"@type":"FAQPage"');
+
+    await page.goto('/providers/guangsuyun/');
+    await expect(page.locator('.lw-answer-first').first()).toBeVisible();
+    await expect(page.locator('.lw-faq-a').first()).toBeVisible();
+    const nonPartnerSchemas = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(nonPartnerSchemas).toContain('"@type":"BreadcrumbList"');
+    expect(nonPartnerSchemas).toContain('"@type":"WebPage"');
+    expect(nonPartnerSchemas).not.toContain('"@type":"FAQPage"');
+
+    await page.goto('/articles/?q=梯子');
+    await expect(page.locator('#lw-article-filter')).toHaveValue('梯子');
+  });
 });

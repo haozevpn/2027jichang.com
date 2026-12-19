@@ -15,14 +15,24 @@ export const SITE_CONFIG = {
   verifiedMonthLabel: '2026年12月',
   defaultAuthor: 'LINKWISE 编辑与数据核验组',
   contactEmail: 'editorial@2027jichang.com',
-  bingVerification: import.meta.env?.BING_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION || '',
+  bingVerification:
+    import.meta.env?.BING_SITE_VERIFICATION ||
+    import.meta.env?.PUBLIC_BING_SITE_VERIFICATION ||
+    process.env.BING_SITE_VERIFICATION ||
+    process.env.PUBLIC_BING_SITE_VERIFICATION ||
+    '',
   googleVerification: import.meta.env?.GOOGLE_SITE_VERIFICATION || process.env.GOOGLE_SITE_VERIFICATION || '',
-  indexNowKey: import.meta.env?.INDEXNOW_KEY || process.env.INDEXNOW_KEY || '',
+  indexNowKey:
+    import.meta.env?.INDEXNOW_KEY ||
+    import.meta.env?.PUBLIC_INDEXNOW_KEY ||
+    process.env.INDEXNOW_KEY ||
+    process.env.PUBLIC_INDEXNOW_KEY ||
+    '',
   homeSeo: {
-    title: '机场推荐与机场排行榜(2026年12月核验) - Clash、小火箭、专线机场选购指南 | LINKWISE连线指南',
+    title: '机场推荐 2026-2027 | 机场梯子排行榜：45家稳定便宜专线对比(12月) | LINKWISE连线指南',
     description:
-      'LINKWISE连线指南提供机场推荐、机场排行榜、主流机场套餐价格对比、稳定机场、便宜机场、专线机场及按量付费机场选购指南，同时提供Clash、小火箭客户端教程、网络技术知识和机场优惠信息。',
-    h1: '以透明套餐账本与消费决策框架，重新理解机场推荐与选购',
+      '2026年12月核验更新：汇集45家在售机场与194档透明套餐账本，提供梯子推荐决策指南、稳定梯子与便宜月付机场(¥6起)、IEPL/IPLC专线、不限时按量包及Clash/小火箭官方教程，严选避雷防跑路。',
+    h1: '2026-2027 机场推荐与梯子排行榜：45家在售机场透明套餐对比',
   },
   partnerOrder: [
     'jilianyun',

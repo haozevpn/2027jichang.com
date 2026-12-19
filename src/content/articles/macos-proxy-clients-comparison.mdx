@@ -2,75 +2,37 @@
 backlogId: "059"
 title: "macOS系统主流网络客户端对比"
 backlogTitle: "macOS系统主流网络客户端对比"
-description: "macOS系统主流网络客户端对比：选择网络客户端应优先淘汰已停更的原版 Clash 内核，桌面端建议选用 Clash Verge Rev (v2.6.0) 或 v2rayN (7.25.6)，Android 推荐 v2rayNG (2.3.15) 或 Hiddify (v5.9.15..."
+description: "macOS系统主流网络客户端对比：对比macOS系统（Intel与Apple Silicon M芯片）免费开源Clash Verge Rev、商店付费Stash/Shadowrocket与专业调试工具Surge优缺点"
 group: "客户端教程与下载指南"
 category: "客户端教程与版本核验"
 keyword: "macOS网络客户端对比"
 secondaryKeywords: ["Mac用什么梯子软件","Surge vs Stash vs Clash Verge","Apple Silicon代理"]
 templateType: "client_guide"
 publishedAt: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-19"
 verifiedDate: "2026-12-17"
-directAnswer: "选择网络客户端应优先淘汰已停更的原版 Clash 内核，桌面端建议选用 Clash Verge Rev (v2.6.0) 或 v2rayN (7.25.6)，Android 推荐 v2rayNG (2.3.15) 或 Hiddify (v5.9.15)，iOS 生态则按预算在 Shadowrocket、Stash、Quantumult X 与 Surge 之间按需取舍。"
+directAnswer: "macOS 苹果电脑用户选择梯子客户端有两条清晰路线：① 预算零花费首选开源免费的 Clash Verge Rev (v2.6.0)，原生适配 Apple Silicon M 系列芯片且内置增强 TUN 模式；② 追求原生 SwiftUI 质感与 iCloud 跨苹果设备配置同步的，可在 Mac App Store 选用 Stash、在 M 芯片 Mac 直接运行已购的 iPad 版 Shadowrocket，或选购开发者专用的 Surge for Mac。"
 relatedProviders: []
-sources: [{"label":"Clash Verge Rev 官方 GitHub 仓库","url":"https://github.com/clash-verge-rev/clash-verge-rev","note":"已核验版本 v2.6.0"},{"label":"MetaCubeX / mihomo 内核仓库","url":"https://github.com/MetaCubeX/mihomo","note":"已核验版本 v1.19.35"},{"label":"SagerNet / sing-box 官方文档与仓库","url":"https://github.com/SagerNet/sing-box","note":"已核验版本 v1.14.9"}]
-faqs: [{"q":"为什么旧版 Clash for Windows 无法导入部分新机场的订阅？","a":"因为原版 Clash 核心早已停止更新，不支持目前流行的 VLESS Reality、Hysteria2 与 AnyTLS 等协议。迁移至基于 Mihomo 内核的 Clash Verge Rev (v2.6.0) 或 sing-box (v1.14.9) 即可恢复正常解析。"},{"q":"系统代理（System Proxy）与 TUN 虚拟网卡模式有什么区别？","a":"系统代理仅接管遵守系统代理设置的浏览器或部分桌面软件（默认无法接管命令行工具、多数 UWP 应用及游戏 UDP 流量）；TUN 模式则在网卡层创建虚拟接口接管全部出站数据包，适合开发者终端与全局规则分流。"}]
+sources: [{"label":"Clash Verge Rev macOS 版官方发布页","url":"https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0","note":"提供 aarch64 与 x64 双 DMG"},{"label":"Surge 官方文档","url":"https://nssurge.com/","note":"Mac 高阶调试工具参考"}]
+faqs: [{"q":"M 系列芯片的 MacBook 在 App Store 搜不到 Shadowrocket 怎么办？","a":"首先需切换到曾购买小火箭的非中国大陆区 Apple ID；其次在 Mac App Store 搜索结果页面顶部，将过滤标签从“Mac App”切换为“iPhone 与 iPad App”即可看到并免费下载已购的小火箭。"},{"q":"Mac 休眠合盖再打开后，代理偶尔断网怎么解决？","a":"这是 macOS 网络接口唤醒重构或增强模式路由表未及时刷新导致。关闭再重新开启一次客户端开关（或启用 Clash Verge Rev 的自动重连检测）即可瞬间恢复。"}]
 noindex: false
 ---
 
-## 一、软件定位与官方安全版本核验（2026-12-17 实测）
+## 1. macOS 平台四大客户端方案定位对比
 
-在安装任何网络代理软件前，第一步不是搜寻教程博客，而是核对软件的项目开源主仓库与数字签名。由于原版 Clash 内核早已停止维护，目前搜索引擎中存在大量打着“Clash 官网中文版”旗号的高仿钓鱼网站，会向安装包中捆绑木马或劫持代理流量。
+| 客户端 | 授权费用 | M1–M4 芯片原生支持 | 核心优势与短板 |
+| :--- | :--- | :--- | :--- |
+| **Clash Verge Rev** | **免费开源** | 原生 `aarch64` | 免费全能、TUN 接管终端 `brew/git/docker` 极顺畅；仅需允许本地自签应用运行 |
+| **Stash for Mac** | 付费商店应用 | 原生通用 | 完整支持 Clash YAML 语法，可与 iPhone/iPad 通过 iCloud 无缝同步配置文件 |
+| **Shadowrocket (iPad 版)** | **$2.99 (与iOS共用)** | M 芯片 Mac 直接安装 | 已在手机端买过小火箭的用户零额外花费即可在 M 系列 Mac 上直接使用 |
+| **Surge for Mac** | 高阶商业授权 | 原生通用 | 提供 HTTPS 解密抓包、Ponte 异地组网与独立进程精细控制，适合专业开发调试 |
 
-| 客户端名称 | 底层内核 / 引擎 | 支持操作系统 | 最新核验版本 | 发布时间 | 官方获取渠道 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Clash Verge Rev** | Mihomo (原 Clash.Meta) | Windows / macOS / Linux | `v2.6.0` | 2026-12-15 | [官方主页](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0) |
-| **Mihomo (Clash Meta 内核)** | Mihomo Core | Windows / macOS / Linux / Android (CMFA) / Router | `v1.19.35` | 2026-12-12 | [官方主页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) |
-| **Shadowrocket (小火箭)** | 专有高性能规则代理核心 | iOS / iPadOS / macOS (Apple Silicon) | `App Store 持续迭代版` | 2026-12 线上商店版 | [官方主页](https://apps.apple.com/us/app/shadowrocket/id932747118) |
-| **Quantumult X (圈X)** | 专有规则与 HTTP 复写核心 | iOS / iPadOS / macOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/quantumult-x/id1443988620) |
-| **Surge (iOS / Mac)** | 专业网络调试与代理引擎 | iOS / iPadOS / macOS | `Surge 5 / Mac 5 官方版` | 2026 官网发布版 | [官方主页](https://nssurge.com/) |
-| **Stash** | Clash 配置兼容苹果生态客户端 | iOS / iPadOS / macOS / tvOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) |
-| **v2rayN** | Xray-core / sing-box / Mihomo 多核切换 | Windows / Linux / macOS | `7.25.6` | 2026-10-11 | [官方主页](https://github.com/2dust/v2rayN/releases/tag/7.25.6) |
-| **v2rayNG** | AndroidLibXrayLite / sing-box 兼容 | Android | `2.3.15` | 2026-11-01 | [官方主页](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) |
-| **sing-box** | SagerNet 通用代理平台内核与客户端 | Windows / macOS / Linux / Android / iOS / tvOS | `v1.14.9` | 2026-12-11 | [官方主页](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) |
-| **Hiddify** | 基于 libbox / sing-box 跨平台客户端 | Windows / macOS / Linux / Android / iOS | `v5.9.15` | 2026-11-19 | [官方主页](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) |
+## 2. Mac 用户终端开发与增强模式 (TUN) 设置重点
 
-## 二、目标平台 安装与初始化基础操作
+很多 Mac 开发者反馈“Safari 能开 GitHub，终端里的 `brew install` 和 `git clone` 却超时”：
+1. 在 Clash Verge Rev 中点击开启 **TUN 模式**（首次开启输入 Mac 开机密码授权 `Helper` 系统辅助服务），随后终端流量会按规则全自动分流。
+2. 如果你偏爱纯手动端口控制，可在 `~/.zshrc` 中添加快捷别名切换代理环境变量，而无需整天开着 TUN 接管所有本地 Docker 容器网络。
 
-### 1. 安全下载与校验
-- 桌面开源项目统一在 GitHub Releases 按处理器架构（Windows `x64`/`arm64`、macOS Apple Silicon `aarch64` 或 Intel `x64`）选择对应安装文件；iOS 商业应用必须使用非中国大陆区 Apple ID 在 App Store 下载。
-- 下载完成后，Windows/macOS 请对照页面提供的 `SHA256` 校验码核实文件完整性；切勿在 iOS 的系统“设置 → iCloud”中登录第三方公开的共享 Apple ID，以免遭受远程激活锁敲诈。
+## 3. macOS 系统“无法打开，因为无法验证开发者”处理
 
-### 2. 导入机场订阅与分流模式设置
-1. 登录已购买且确认支持通用订阅的机场后台面板，点击“一键复制订阅链接”（不要把后台登录链接当成节点订阅链接）。
-2. 在客户端的 **订阅 / Profiles** 面板中粘贴 HTTPS 订阅链接并点击更新；若导入报 `Timeout` 或 `403`，请先关闭旧版系统代理并核对教程：[机场订阅导入失败排查](/articles/troubleshoot-subscription-import-failure/)。
-3. 切换核心工作模式为 **规则分流（Rule）**：确保国内直连、海外服务走代理，严禁长期开启 **全局（Global）** 造成流量翻倍消耗与国内应用卡顿。
-4. 桌面端遇终端/命令行或游戏等不识别系统 HTTP 代理的场景时，按需开启 **TUN 虚拟网卡模式**。
-
-## 三、通用配置排错与最小合规模板参考
-
-如果你需要检查 Mihomo / Clash 系列客户端的通用本地基础配置结构，可参照下述安全默认字段（切勿公开分享带有机场 `token` 或服务器密码的完整 YAML 文件）：
-
-```yaml
-mixed-port: 7890
-allow-lan: false
-mode: rule
-log-level: warning
-dns:
-  enable: true
-  enhanced-mode: fake-ip
-  nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-```
-
-## 四、常见错误与使用安全红线
-
-- **不要将机场订阅 URL 分享到公共讨论区或贴吧求助**：任何持有该订阅 URL 的人都可直接连接并消耗你的套餐流量，一旦泄露应立即前往机场后台点击“重置订阅地址”。
-- **旧内核解析新节点失败**：若机场下发了 `VLESS-Reality`、`Hysteria2` 或 `AnyTLS` 节点而客户端报错不支持，通常是因为软件仍停留在停更旧内核，升级到最新 [官方客户端目录](/clients/downloads/) 中的 Mihomo 或 sing-box 即可解决。
-- **跨平台协同选型**：如果不确定手头机场是否支持该软件，可使用 [LINKWISE 机场大全](/providers/) 或 [智能选购器](/tools/finder/) 按客户端条件反向筛选服务商。
-
-## macOS 系统客户端对比（Intel 与 Apple Silicon M 芯片适配）
-
-- **免费开源派**：**Clash Verge Rev (`v2.6.0`)** 提供原生 Apple Silicon (`aarch64`) DMG 安装包，结合 macOS 增强模式 (TUN) 能完美接管终端 `curl`/`git`/`brew` 与 Docker 镜像拉取，性价比最高。
-- **苹果商店原生付费派**：**Stash**（完整兼容 Clash YAML 规则且支持 iCloud 多端配置同步）、**Surge for Mac**（面向开发者提供 HTTPS 解密抓包、Ponte 异地组网与独立进程精细控制，授权费较高）、以及在 M 系列 Mac 上可直接运行 iPadOS 版 **Shadowrocket（小火箭）** 实现零额外购置成本跨设备使用。
+GitHub 上的开源软件（如 Clash Verge Rev、Hiddify）通常不支付苹果年度公证开发者费用。如果双击图标提示“已损坏或无法验证开发者”，**绝不要去网上下载来历不明的所谓“已签名中文整合版”**——打开“系统设置 → 隐私与安全性”点击底部的**“仍要打开”**即可安全启动官方原版。

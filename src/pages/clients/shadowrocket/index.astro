@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { allClients, getActiveProviders } from '../../../lib/data';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqPageSchema, buildHowToSchema, buildItemListSchema } from '../../../lib/seo';
 
 const shadowrocket = allClients.find((c) => c.slug === 'shadowrocket')!;
 const stash = allClients.find((c) => c.slug === 'stash')!;
@@ -11,18 +11,47 @@ const compatibleProviders = getActiveProviders().filter((p) =>
   p.clientsSupported.join(' ').includes('Shadowrocket')
 );
 
+const srFaqs = [
+  {
+    q: 'iPhone 在中国大陆区 App Store 搜不到正版 Shadowrocket 小火箭怎么办？',
+    a: '中国大陆区商店已下架该应用，需使用非中国大陆区（如美区/港区）Apple ID 在 App Store 右上角登录购买正版（约 $2.99）。切勿在系统“设置 → 顶部 iCloud”中登录陌生共享账号，以防远程锁机。',
+  },
+  {
+    q: '小火箭适合搭配哪些机场使用？需要特殊订阅格式吗？',
+    a: 'Shadowrocket 兼容绝大多数机场提供的通用 Base64/SIP008/Clash 订阅链接与 Shadowsocks、Trojan、VLESS、Hysteria2 节点，选购前仅需避开强绑定封闭自研 App 的服务即可。',
+  },
+];
+
 const schemas = [
   buildBreadcrumbSchema([
     { name: '首页', path: '/' },
     { name: '小火箭教程', path: '/clients/shadowrocket/' },
   ]),
+  buildHowToSchema({
+    name: 'Shadowrocket（小火箭）正版获取与机场订阅配置步骤',
+    description: '安全通过非国区 Apple ID 下载正版 Shadowrocket 并导入通用机场订阅启用规则分流。',
+    path: '/clients/shadowrocket/',
+    steps: [
+      { name: '准备非国区 Apple ID', text: '注册或使用自有美区/外区 Apple ID，切勿登录到手机系统的 iCloud 设置中。' },
+      { name: '商店下载正版应用', text: '在 App Store 搜索 Shadowrocket (id932747118) 核对开发者后购买安装。' },
+      { name: '复制机场通用订阅链接', text: '在支持 Shadowrocket 的机场后台复制标准订阅地址，点击小火箭右上角加号添加订阅。' },
+      { name: '切换全局路由为配置分流', text: '将“全局路由”设为“配置（Config）”，仅让海外域名走代理以节省流量并保持国内App顺畅。' },
+    ],
+  }),
+  buildItemListSchema(
+    '兼容 Shadowrocket 小火箭的在售机场推荐列表',
+    compatibleProviders.slice(0, 18).map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
+  ),
+  buildFaqPageSchema(srFaqs),
 ];
 ---
 
 <BaseLayout
-  title="Shadowrocket小火箭下载安装、订阅导入教程与机场推荐 | LINKWISE连线指南"
-  description="iPhone/iPad 使用 Shadowrocket（小火箭）权威操作指南：外区 App Store 正版获取条件、防盗版提示、小火箭节点配置分流及适配通用订阅的机场清单。"
+  title="小火箭机场推荐与Shadowrocket下载安装分流教程(12月核验) | LINKWISE连线指南"
+  description="iPhone/iPad 苹果梯子软件 Shadowrocket（小火箭）正版获取、外区 Apple ID 安全红线、小火箭订阅导入分流及兼容通用订阅的机场推荐清单。"
   canonicalPath="/clients/shadowrocket/"
+  updatedAt="2026-12-19"
+  aboutTopics={['小火箭机场推荐', 'Shadowrocket教程', '苹果手机梯子']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -36,6 +65,13 @@ const schemas = [
         Shadowrocket 是苹果移动生态使用最广泛的轻量规则代理客户端。需特别提醒：中国大陆区 App Store 已下架相关应用，任何国内区搜索到的同名软件均为仿冒或诈骗应用，请务必通过非中国大陆区 Apple ID 购买正版。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="小火箭使用直答">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 小火箭下载与安装红线</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        iPhone/iPad 购买正版 Shadowrocket（App Store ID: <code class="font-mono-num">id932747118</code>）必须使用<strong>外区 Apple ID 仅在 App Store 内登录下载</strong>，绝对不要在系统设置 iCloud 处登录共享账号。下载后粘贴支持通用订阅的机场链接并将全局路由设为<strong>配置（Config）</strong>即可分流。
+      </p>
+    </section>
 
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="lw-card p-5 space-y-3">
@@ -87,6 +123,18 @@ const schemas = [
               {p.minPureMonthlyCNY ? `¥${p.minPureMonthlyCNY}/月起` : '见档案'}
             </div>
           </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="lw-card p-5 space-y-3" aria-label="小火箭常见问题">
+      <h2 class="text-lg font-extrabold m-0">Shadowrocket 小火箭使用常见问答 (FAQ)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {srFaqs.map((faq) => (
+          <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
+            <p class="lw-faq-a text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
         ))}
       </div>
     </section>

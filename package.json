@@ -16,6 +16,7 @@
     "content:bootstrap": "tsx scripts/bootstrap-content.ts",
     "content:weekly": "tsx scripts/weekly-update.ts",
     "seo:audit": "tsx scripts/seo-audit.ts",
+    "bing:status": "tsx scripts/bing-status.ts",
     "cloudflare:init": "tsx scripts/cloudflare-init.ts"
   },
   "dependencies": {

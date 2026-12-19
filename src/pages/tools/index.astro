@@ -13,7 +13,7 @@ const tools = [
   {
     num: '02',
     name: '机场套餐对比器',
-    url: '/tools/compare/',
+    url: '/compare/',
     formula: '2–4 套餐多维度并排矩阵 + 参数化分享 URL + CSV 导出',
     desc: '在同一消费账本下对照月均成本、周期容量、设备数与线路架构，杜绝周期错位比较。',
   },
@@ -77,6 +77,8 @@ const schemas = [
   title="八大网络在线消费与成本计算工具工作台 | LINKWISE连线指南"
   description="提供机场智能选购器、套餐横向对比器、流量消耗计算器、优惠码均摊计算器、每GB单价核算、年度费用对比、文件传输时长与网络延迟统计工具。"
   canonicalPath="/tools/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场智能选购器', '每GB成本计算器', '套餐对比器']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">
@@ -90,6 +92,13 @@ const schemas = [
         所有计算逻辑全部在您的浏览器本地实时演算完成，绝不向服务端上传任何个人账号或订阅参数。每一项工具均公开计算公式、适用边界及对应数据源限制。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="工具箱使用建议">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 下单前必用三款计算工具</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        先用 <strong>#01 智能选购器</strong> 锁定预算与周期，再用 <strong>#02 套餐对比器</strong> 并排对比 2–4 个候选档位，最后用 <strong>#05 每GB成本计算器</strong> 代入节点倍率算出真实单价。
+      </p>
+    </section>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {tools.map((t) => (

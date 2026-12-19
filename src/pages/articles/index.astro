@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { allArticleTasks } from '../../lib/data';
-import { buildBreadcrumbSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
 
 const posts = (await getCollection('articles')).sort((a, b) =>
   a.data.backlogId.localeCompare(b.data.backlogId)
@@ -15,6 +15,13 @@ const schemas = [
     { name: '首页', path: '/' },
     { name: '全部研究文章', path: '/articles/' },
   ]),
+  buildItemListSchema(
+    'LINKWISE 机场推荐与梯子研究长文目录',
+    posts.map((p) => ({
+      name: p.data.title,
+      path: `/articles/${p.id.replace(/\.mdx?$/, '')}/`,
+    }))
+  ),
 ];
 ---
 
@@ -22,6 +29,8 @@ const schemas = [
   title="全部 100 篇选题生产档案与深度指南索引 | LINKWISE连线指南"
   description="完整收录 LINKWISE V2.2 初始 100 篇研究队列的发布文章（92 篇独立长文 + 8 篇合并至权威品牌详情页），全面覆盖选购攻略、品牌比价、客户端教程与故障排查。"
   canonicalPath="/articles/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场推荐指南', '梯子推荐文章', 'Clash配置与故障排查']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -35,6 +44,13 @@ const schemas = [
         遵循第 14 节消除内部关键词竞争要求，原 031–038 号单品牌测评已合并注入对应品牌的权威产品档案页（`/providers/[slug]/`），其余 92 篇独立深度文章均提供完整正文、真实数据库表格与核验来源。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="研究文章库导航结论">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 研究文章库快速阅读索引</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        本索引按专题分成 <strong>选购决策、品牌横向对比、客户端操作教程、网络线路工程原理、故障排查与海外数字生态</strong> 六大板块，可通过下方搜索框快速检索「梯子、月付、专线、Clash、小火箭、ChatGPT」等任意具体需求。
+      </p>
+    </section>
 
     <section class="space-y-4">
       <h2 class="text-xl font-extrabold m-0">一、合并至权威品牌页的 8 项品牌深度评测（031–038）</h2>
@@ -50,11 +66,21 @@ const schemas = [
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-xl font-extrabold m-0">二、已发布独立长文全集 ({posts.length} 篇)</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-xl font-extrabold m-0">二、已发布独立长文全集 ({posts.length} 篇)</h2>
+        <input
+          type="search"
+          id="lw-article-filter"
+          placeholder="输入关键词筛选文章（如：梯子、专线、Clash、优惠码）"
+          aria-label="筛选全站深度研究文章"
+          class="w-full sm:w-80 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs"
+        />
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5" id="lw-articles-grid">
         {posts.map((post) => (
           <a
             href={`/articles/${post.id.replace(/\.mdx?$/, '')}/`}
+            data-article-search={`${post.data.title} ${post.data.keyword} ${post.data.secondaryKeywords.join(' ')} ${post.data.group} ${post.data.description}`.toLowerCase()}
             class="lw-card p-4 no-underline flex flex-col justify-between gap-2 hover:border-[var(--accent-amber)]"
           >
             <div>
@@ -70,4 +96,29 @@ const schemas = [
       </div>
     </section>
   </div>
+
+  <script>
+    function initArticleSearch() {
+      const input = document.getElementById('lw-article-filter') as HTMLInputElement | null;
+      if (!input) return;
+      const applyFilter = (val: string) => {
+        const q = val.trim().toLowerCase();
+        document.querySelectorAll<HTMLElement>('[data-article-search]').forEach((el) => {
+          const text = el.getAttribute('data-article-search') || '';
+          el.style.display = !q || text.includes(q) ? '' : 'none';
+        });
+      };
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam) {
+        input.value = qParam;
+        applyFilter(qParam);
+      }
+      if (input.dataset.bound !== '1') {
+        input.dataset.bound = '1';
+        input.addEventListener('input', () => applyFilter(input.value));
+      }
+    }
+    document.addEventListener('astro:page-load', initArticleSearch);
+    initArticleSearch();
+  </script>
 </BaseLayout>

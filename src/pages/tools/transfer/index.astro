@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { TransferTimeCalculator } from '../../../components/calculators/AllCalculators';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from '../../../lib/seo';
 
 const schemas = [
   buildBreadcrumbSchema([
@@ -9,6 +9,11 @@ const schemas = [
     { name: '网络工具', path: '/tools/' },
     { name: '文件传输时间计算器', path: '/tools/transfer/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: '代理隧道文件传输时间计算器',
+    description: '计入加密协议开销与网络传输效率系数，预估大体积代码仓或镜像下载耗时。',
+    path: '/tools/transfer/',
+  }),
 ];
 ---
 
@@ -16,6 +21,7 @@ const schemas = [
   title="文件传输时间计算器：含隧道开销折算大文件下载预计耗时 | LINKWISE连线指南"
   description="输入文件体积(GB/MB)、有效可用带宽(Mbps)及代理隧道效率折减系数，精确计算跨国代码仓拉取、Docker镜像或大文件传输耗时。"
   canonicalPath="/tools/transfer/"
+  updatedAt="2026-12-19"
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">

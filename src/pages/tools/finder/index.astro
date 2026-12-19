@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SmartFinder from '../../../components/providers/SmartFinder';
 import { getActiveProviders, getActivePlans } from '../../../lib/data';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from '../../../lib/seo';
 
 const activeProviders = getActiveProviders();
 const activePlans = getActivePlans();
@@ -13,13 +13,20 @@ const schemas = [
     { name: '网络工具', path: '/tools/' },
     { name: '机场智能选购器', path: '/tools/finder/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: 'LINKWISE 机场与梯子智能选购器',
+    description: '按每月预算、月流量需求、计费周期、专线架构、并发设备与客户端兼容性七维硬性条件过滤在售机场套餐。',
+    path: '/tools/finder/',
+    featureList: ['预算过滤', '流量筛选', '月付/年付/不限时分离', '设备与客户端兼容筛选'],
+  }),
 ];
 ---
 
 <BaseLayout
-  title="机场智能选购器：按月预算、流量、线路与设备数精准过滤 | LINKWISE连线指南"
-  description="按每月预算上限、预计月流量、付费周期、IPLC/IEPL专线或BGP中转架构、并发设备与客户端类型实时过滤 45 家在售机场套餐。"
+  title="机场与梯子智能选购器：按预算、流量、线路与设备数精准过滤 | LINKWISE连线指南"
+  description="按每月预算上限、预计月流量、付费周期、IPLC/IEPL专线或BGP中转架构、并发设备与客户端类型实时过滤 45 家在售机场与梯子套餐。"
   canonicalPath="/tools/finder/"
+  updatedAt="2026-12-19"
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">

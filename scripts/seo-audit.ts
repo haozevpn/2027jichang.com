@@ -8,9 +8,26 @@ export interface SeoAuditSummary {
   missingTitle: string[];
   missingDesc: string[];
   duplicateTitles: { title: string; count: number }[];
+  duplicateDescriptions: { description: string; count: number }[];
+  truncatedDescriptions: string[];
+  noindexInSitemap: string[];
+  internalDuplicateArticles: { a: string; b: string; dice: number }[];
   invalidH1Count: string[];
   missingCanonical: string[];
   wrongDomainCanonical: string[];
+  missingOpenGraph: string[];
+  missingSemanticMain: string[];
+  headingHierarchySkips: string[];
+  missingAnswerFirstPages: string[];
+  missingItemListPages: string[];
+  faqParityMismatches: { route: string; question: string }[];
+  duplicateFaqQuestions: { question: string; count: number }[];
+  imageAttrIssues: string[];
+  oversizedRasterImages: string[];
+  sitemapInvalidLastmod: string[];
+  differentiatedLastmodCount: number;
+  rankingPromiseViolations: string[];
+  keywordStuffingPages: string[];
   invalidJsonLd: string[];
   faqSchemaPages: number;
   missingNav20: string[];
@@ -131,14 +148,305 @@ export function runSeoAudit(writeReport = true): SeoAuditSummary {
   const hasRssXml = fs.existsSync(rssPath) && fs.readFileSync(rssPath, 'utf8').includes(expectedOrigin);
   const hasPagefindIndex = fs.existsSync(path.join(distDir, 'pagefind', 'pagefind.js'));
 
+  const distRoot = path.join(PROJECT_ROOT, 'dist');
+  const distHtmlPaths: string[] = [];
+  const collectDistHtml = (dir: string) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) collectDistHtml(full);
+      else if (entry.name.endsWith('.html')) distHtmlPaths.push(full);
+    }
+  };
+  collectDistHtml(distRoot);
+
+  const descMap = new Map<string, number>();
+  const truncatedDescriptions: string[] = [];
+  const noindexUrls = new Set<string>();
+
+  for (const htmlFile of distHtmlPaths) {
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    if (/http-equiv=["']refresh["']/i.test(html)) continue;
+    const rel = path.relative(distRoot, htmlFile).replace(/\\/g, '/');
+    const route = rel === 'index.html' ? '/' : rel.endsWith('/index.html') ? `/${rel.slice(0, -'index.html'.length)}` : `/${rel}`;
+    const robotsMatch = html.match(/<meta\s+[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/i) ||
+      html.match(/<meta\s+[^>]*content=["']([^"']*)["'][^>]*name=["']robots["']/i);
+    const isNoindex = Boolean(robotsMatch && /noindex/i.test(robotsMatch[1]));
+    if (isNoindex) {
+      noindexUrls.add(`${SITE_CONFIG.siteUrl}${route}`);
+      continue;
+    }
+    if (route === '/404.html') continue;
+    const descMatch = html.match(/<meta\s+[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i) ||
+      html.match(/<meta\s+[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i);
+    const desc = (descMatch?.[1] || '').trim();
+    if (desc) {
+      descMap.set(desc, (descMap.get(desc) || 0) + 1);
+      if (desc.endsWith('...') || desc.endsWith('…') || desc.endsWith('&hellip;')) {
+        truncatedDescriptions.push(route);
+      }
+    }
+  }
+
+  const duplicateDescriptions = [...descMap.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([description, count]) => ({ description, count }));
+
+  const sitemapFile = path.join(distRoot, 'sitemap.xml');
+  const noindexInSitemap: string[] = [];
+  if (fs.existsSync(sitemapFile)) {
+    const sitemapText = fs.readFileSync(sitemapFile, 'utf8');
+    for (const m of sitemapText.matchAll(/<loc>(.*?)<\/loc>/g)) {
+      if (noindexUrls.has(m[1])) noindexInSitemap.push(m[1]);
+    }
+  }
+
+  const articlesDir = path.join(PROJECT_ROOT, 'src', 'content', 'articles');
+  const internalDuplicateArticles: { a: string; b: string; dice: number }[] = [];
+  if (fs.existsSync(articlesDir)) {
+    const mdxFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.mdx')).sort();
+    const toBigrams = (raw: string) => {
+      const cleaned = raw
+        .replace(/^---[\s\S]*?---/, '')
+        .replace(/[#>*`|_\-\[\]()0-9a-zA-Z.:/]/g, ' ')
+        .replace(/\s+/g, '');
+      const set = new Set<string>();
+      for (let i = 0; i < cleaned.length - 1; i++) set.add(cleaned.slice(i, i + 2));
+      return set;
+    };
+    const articleBigrams = mdxFiles.map((f) => ({
+      file: f,
+      bg: toBigrams(fs.readFileSync(path.join(articlesDir, f), 'utf8')),
+    }));
+    for (let i = 0; i < articleBigrams.length; i++) {
+      for (let j = i + 1; j < articleBigrams.length; j++) {
+        let inter = 0;
+        for (const b of articleBigrams[i].bg) {
+          if (articleBigrams[j].bg.has(b)) inter++;
+        }
+        const denom = articleBigrams[i].bg.size + articleBigrams[j].bg.size;
+        const dice = denom > 0 ? (2 * inter) / denom : 0;
+        if (dice >= 0.65) {
+          internalDuplicateArticles.push({
+            a: articleBigrams[i].file,
+            b: articleBigrams[j].file,
+            dice: Number(dice.toFixed(3)),
+          });
+        }
+      }
+    }
+  }
+
+  const decodeEntities = (s: string) =>
+    s
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'");
+
+  const missingOpenGraph: string[] = [];
+  const missingSemanticMain: string[] = [];
+  const headingHierarchySkips: string[] = [];
+  const missingAnswerFirstPages: string[] = [];
+  const missingItemListPages: string[] = [];
+  const faqParityMismatches: { route: string; question: string }[] = [];
+  const faqQuestionCounts = new Map<string, number>();
+  const imageAttrIssues: string[] = [];
+  const rankingPromiseViolations: string[] = [];
+  const keywordStuffingPages: string[] = [];
+
+  const UTILITY_NO_ANSWER_FIRST = new Set([
+    '/about/',
+    '/editorial-policy/',
+    '/disclosure/',
+    '/privacy/',
+    '/contact/',
+  ]);
+  const REQUIRED_ITEMLIST_ROUTES = new Set([
+    '/',
+    '/recommend/',
+    '/ranking/',
+    '/providers/',
+    '/offers/',
+    '/clients/downloads/',
+    '/clients/clash/',
+    '/clients/shadowrocket/',
+    '/compare/',
+    '/tools/',
+    '/articles/',
+    '/academy/routes/',
+    '/digital/ai/',
+    '/digital/websites/',
+    '/digital/accounts/',
+    '/help/',
+    '/guides/reliability/',
+    '/guides/budget/',
+    '/guides/dedicated/',
+    '/guides/pay-as-you-go/',
+    '/guides/no-expiry/',
+    '/guides/high-traffic/',
+  ]);
+
+  for (const htmlFile of distHtmlPaths) {
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    if (/http-equiv=["']refresh["']/i.test(html)) continue;
+    const rel = path.relative(distRoot, htmlFile).replace(/\\/g, '/');
+    const route = rel === 'index.html' ? '/' : rel.endsWith('/index.html') ? `/${rel.slice(0, -'index.html'.length)}` : `/${rel}`;
+    if (route === '/404.html') continue;
+    const robotsMatch =
+      html.match(/<meta\s+[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/i) ||
+      html.match(/<meta\s+[^>]*content=["']([^"']*)["'][^>]*name=["']robots["']/i);
+    const isNoindex = Boolean(robotsMatch && /noindex/i.test(robotsMatch[1]));
+    if (isNoindex) continue;
+
+    // Open Graph & Twitter raster image check
+    const hasOgRequired =
+      /property=["']og:type["']/i.test(html) &&
+      /property=["']og:title["']/i.test(html) &&
+      /property=["']og:description["']/i.test(html) &&
+      /property=["']og:url["']/i.test(html) &&
+      /property=["']og:image["'][^>]*content=["'][^"']*og-cover\.png["']/i.test(html) &&
+      /name=["']twitter:image["'][^>]*content=["'][^"']*og-cover\.png["']/i.test(html);
+    if (!hasOgRequired) missingOpenGraph.push(route);
+
+    // Semantic <main> & logical H1-H6 heading order
+    if (!/<main[\s>]/i.test(html)) missingSemanticMain.push(route);
+    const mainHtml = html.split(/<main[^>]*>/i)[1]?.split(/<\/main>/i)[0] || html;
+    const headingLevels = [...mainHtml.matchAll(/<h([1-6])[^>]*>/gi)].map((m) => Number(m[1]));
+    for (let i = 1; i < headingLevels.length; i++) {
+      if (headingLevels[i] - headingLevels[i - 1] > 1) {
+        headingHierarchySkips.push(`${route} (H${headingLevels[i - 1]}->H${headingLevels[i]})`);
+        break;
+      }
+    }
+
+    // Answer-First check on all core editorial/content pages
+    const isCalculatorTool = route.startsWith('/tools/') && route !== '/tools/';
+    if (!isCalculatorTool && !UTILITY_NO_ANSWER_FIRST.has(route) && !/class=["'][^"']*lw-answer-first/i.test(mainHtml)) {
+      missingAnswerFirstPages.push(route);
+    }
+
+    // JSON-LD ItemList & FAQPage visible parity + uniqueness checks
+    const visibleNorm = decodeEntities(
+      mainHtml
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+    )
+      .replace(/\s+/g, '')
+      .toLowerCase();
+
+    const jsonTypes = new Set<string>();
+    for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(m[1]);
+        if (parsed && parsed['@type']) jsonTypes.add(String(parsed['@type']));
+        if (parsed && parsed['@type'] === 'FAQPage' && Array.isArray(parsed.mainEntity)) {
+          for (const item of parsed.mainEntity) {
+            const q = String(item?.name || '').trim();
+            const a = String(item?.acceptedAnswer?.text || '').trim();
+            if (!q) continue;
+            faqQuestionCounts.set(q, (faqQuestionCounts.get(q) || 0) + 1);
+            const qNorm = q.replace(/\s+/g, '').toLowerCase();
+            const aNorm = a.replace(/\s+/g, '').toLowerCase();
+            if (!visibleNorm.includes(qNorm) || (aNorm.length > 0 && !visibleNorm.includes(aNorm.slice(0, Math.min(24, aNorm.length))))) {
+              faqParityMismatches.push({ route, question: q });
+            }
+          }
+        }
+      } catch {
+        // invalidJsonLd already recorded
+      }
+    }
+
+    if (REQUIRED_ITEMLIST_ROUTES.has(route) && !jsonTypes.has('ItemList')) {
+      missingItemListPages.push(route);
+    }
+
+    // <img> alt, width, height attributes
+    for (const im of mainHtml.matchAll(/<img\s+([^>]+)>/gi)) {
+      const attrs = im[1];
+      if (!/alt=["'][^"']+["']/i.test(attrs) || !/width=/i.test(attrs) || !/height=/i.test(attrs)) {
+        imageAttrIssues.push(`${route}: ${attrs.slice(0, 80)}`);
+      }
+    }
+
+    // Anti-promise & keyword density check
+    if (/(?:保证|承诺|包上)[^。！？\n]{0,20}(?:排名|首页|前三|流量)|(?:100%|百分百)[^。！？\n]{0,20}(?:收录|排名前三)/.test(mainHtml)) {
+      rankingPromiseViolations.push(route);
+    }
+    const visibleChars = visibleNorm.length;
+    if (visibleChars >= 400) {
+      const jichangCount = (visibleNorm.match(/机场/g) || []).length;
+      const tiziCount = (visibleNorm.match(/梯子/g) || []).length;
+      if ((jichangCount * 2) / visibleChars > 0.085 || (tiziCount * 2) / visibleChars > 0.07) {
+        keywordStuffingPages.push(`${route} (机场=${jichangCount}, 梯子=${tiziCount}, len=${visibleChars})`);
+      }
+    }
+  }
+
+  const duplicateFaqQuestions = [...faqQuestionCounts.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([question, count]) => ({ question, count }));
+
+  const oversizedRasterImages: string[] = [];
+  const logosDir = path.join(PROJECT_ROOT, 'public', 'images', 'logos');
+  if (fs.existsSync(logosDir)) {
+    for (const fn of fs.readdirSync(logosDir)) {
+      if (/\.(png|jpe?g|webp)$/i.test(fn)) {
+        const size = fs.statSync(path.join(logosDir, fn)).size;
+        if (size > 20 * 1024) oversizedRasterImages.push(`logos/${fn} (${size}B)`);
+      }
+    }
+  }
+  const ogPng = path.join(PROJECT_ROOT, 'public', 'images', 'og-cover.png');
+  if (!fs.existsSync(ogPng)) {
+    oversizedRasterImages.push('public/images/og-cover.png (MISSING)');
+  } else if (fs.statSync(ogPng).size > 150 * 1024) {
+    oversizedRasterImages.push(`og-cover.png (${fs.statSync(ogPng).size}B)`);
+  }
+
+  const sitemapInvalidLastmod: string[] = [];
+  const lastmodSet = new Set<string>();
+  if (fs.existsSync(sitemapFile)) {
+    const sitemapText = fs.readFileSync(sitemapFile, 'utf8');
+    for (const block of sitemapText.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = block[1].match(/<loc>(.*?)<\/loc>/)?.[1] || '';
+      const lm = block[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1] || '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(lm)) {
+        sitemapInvalidLastmod.push(loc || '(unknown)');
+      } else {
+        lastmodSet.add(lm);
+      }
+    }
+  }
+
   const summary: SeoAuditSummary = {
     htmlPageCount: htmlFiles.length,
     missingTitle,
     missingDesc,
     duplicateTitles,
+    duplicateDescriptions,
+    truncatedDescriptions,
+    noindexInSitemap,
+    internalDuplicateArticles,
     invalidH1Count,
     missingCanonical,
     wrongDomainCanonical,
+    missingOpenGraph,
+    missingSemanticMain,
+    headingHierarchySkips,
+    missingAnswerFirstPages,
+    missingItemListPages,
+    faqParityMismatches,
+    duplicateFaqQuestions,
+    imageAttrIssues,
+    oversizedRasterImages,
+    sitemapInvalidLastmod,
+    differentiatedLastmodCount: lastmodSet.size,
+    rankingPromiseViolations,
+    keywordStuffingPages,
     invalidJsonLd,
     faqSchemaPages,
     missingNav20,
@@ -153,33 +461,32 @@ export function runSeoAudit(writeReport = true): SeoAuditSummary {
   };
 
   if (writeReport) {
-    const reportMd = `# LINKWISE SEO 与 GEO 技术审计报告
+    const reportMd = `# LINKWISE SEO、GEO 与 Bing 专项技术审计报告
 
 - **审计时间**：${new Date().toISOString().slice(0, 10)}
 - **规范正式域名**：${expectedOrigin}
 - **扫描静态 HTML 页数**：${summary.htmlPageCount}
-- **Sitemap 收录有效 URL 数**：${summary.sitemapUrlCount}（非规范域名 URL：${summary.sitemapInvalidHostCount}）
-- **FAQPage 结构化数据覆盖页数**：${summary.faqSchemaPages} 页
-- **AI 搜索索引接口**：\`/robots.txt\` (${robotsReady ? '就绪' : '异常'}) · \`/llms.txt\` (${hasLlmsTxt ? '就绪' : '缺失'}) · \`/llms-full.txt\` (${hasLlmsFullTxt ? '就绪' : '缺失'}) · \`/rss.xml\` (${hasRssXml ? '就绪' : '缺失'})
+- **Sitemap 收录有效 URL 数**：${summary.sitemapUrlCount}（非规范域名 URL：${summary.sitemapInvalidHostCount}，差异化 lastmod 日期数：${summary.differentiatedLastmodCount}）
+- **FAQPage 结构化数据覆盖页数**：${summary.faqSchemaPages} 页（跨页重复 FAQ 问题：${summary.duplicateFaqQuestions.length} 处）
+- **AI 搜索与索引接口**：\`/robots.txt\` (${robotsReady ? '就绪' : '异常'}) · \`/llms.txt\` (${hasLlmsTxt ? '就绪' : '缺失'}) · \`/llms-full.txt\` (${hasLlmsFullTxt ? '就绪' : '缺失'}) · \`/rss.xml\` (${hasRssXml ? '就绪' : '缺失'})
 - **Pagefind 搜索索引状态**：${summary.hasPagefindIndex ? '已生成 (/pagefind/pagefind.js)' : '未检测到'}
 
-## 技术 SEO 校验明细
+## Bing Webmaster Guidelines 技术 SEO 校验明细
 
 | 检查项 | 检查结果 | 说明 |
 | :--- | :--- | :--- |
-| 唯一 Title | ${missingTitle.length === 0 && duplicateTitles.length === 0 ? '通过 (0 缺失 / 0 重复)' : `发现问题 (缺失 ${missingTitle.length} / 重复 ${duplicateTitles.length})`} | 每页仅一个独立 Title |
-| 唯一 Description | ${missingDesc.length === 0 ? '通过 (0 缺失)' : `缺失 ${missingDesc.length} 页`} | 涵盖全部核心业务与文章页 |
-| 唯一 H1 | ${invalidH1Count.length === 0 ? '通过 (全站单 H1)' : `异常 ${invalidH1Count.length} 页`} | 保证清晰语义大纲 |
-| Canonical 规范标签 | ${missingCanonical.length === 0 && wrongDomainCanonical.length === 0 ? `通过 (100% 指向 ${expectedOrigin})` : `异常 (缺失 ${missingCanonical.length} / 错域名 ${wrongDomainCanonical.length})`} | 严格遵循 trailingSlash: always |
-| 旧域名残留检测 | ${staleDomainRefs.length === 0 ? '通过 (0 处残留)' : `发现 ${staleDomainRefs.length} 处`} | 全面切换为 ${expectedOrigin} |
-| JSON-LD 结构化数据 | ${invalidJsonLd.length === 0 ? `通过 (全部合法 JSON，含 ${faqSchemaPages} 页 FAQPage)` : `解析失败 ${invalidJsonLd.length} 页`} | 包含 Organization、WebSite、BreadcrumbList、Article、ItemList、FAQPage；无虚假评分 |
-| Robots AI 搜索放行 | ${robotsReady ? '通过 (覆盖 Bing/Google/OAI/Perplexity/Claude)' : '未完整配置'} | 含 Sitemap 声明与 Pagefind 屏蔽 |
-| 20 入口全展开 HTML 导航 | ${missingNav20.length === 0 ? '通过 (全站静态直出)' : `异常 ${missingNav20.length} 页`} | 零二级菜单、零折叠抽屉 |
+| 每页唯一 Title | ${missingTitle.length === 0 && duplicateTitles.length === 0 ? '通过 (0 缺失 / 0 重复)' : `发现问题 (缺失 ${missingTitle.length} / 重复 ${duplicateTitles.length})`} | 每页仅一个独立 Title |
+| 每页唯一 Description | ${missingDesc.length === 0 && duplicateDescriptions.length === 0 && truncatedDescriptions.length === 0 ? '通过 (0 缺失 / 0 重复 / 0 截断)' : `异常 (缺失 ${missingDesc.length} / 重复 ${duplicateDescriptions.length} / 截断 ${truncatedDescriptions.length})`} | 禁止截断与跨页复制 |
+| 每页唯一 H1 与逻辑层级 | ${invalidH1Count.length === 0 && headingHierarchySkips.length === 0 && missingSemanticMain.length === 0 ? '通过 (全站单 H1 + <main> + 无跳级)' : `异常 (H1 ${invalidH1Count.length} / 跳级 ${headingHierarchySkips.length})`} | 符合 H1–H6 语义化 HTML 大纲 |
+| Canonical 与 Sitemap 卫生 | ${missingCanonical.length === 0 && wrongDomainCanonical.length === 0 && noindexInSitemap.length === 0 && sitemapInvalidLastmod.length === 0 ? `通过 (100% 指向 ${expectedOrigin}，0 noindex 混入，差异化 lastmod)` : `异常`} | 严格遵循 trailingSlash: always 与真实 lastmod |
+| Open Graph 完整度 | ${missingOpenGraph.length === 0 ? '通过 (全站压缩 PNG og-cover.png + Twitter Card)' : `缺失 ${missingOpenGraph.length} 页`} | 1200×630 PNG (<150KB) |
+| 图片压缩与 Alt/尺寸属性 | ${imageAttrIssues.length === 0 && oversizedRasterImages.length === 0 ? '通过 (全站带 alt/width/height，图标 <=20KB)' : `异常 (属性 ${imageAttrIssues.length} / 体积 ${oversizedRasterImages.length})`} | 防止 CLS 偏移与大图拖慢 LCP |
+| 结构化数据与内容一致性 | ${invalidJsonLd.length === 0 && faqParityMismatches.length === 0 && missingItemListPages.length === 0 ? `通过 (含 ${faqSchemaPages} 页有效 FAQPage 与全部 ItemList)` : `异常`} | Organization、WebSite(SearchAction)、Breadcrumb、Article、ItemList、FAQPage |
+| Answer-First 直答覆盖 | ${missingAnswerFirstPages.length === 0 ? '通过 (全部内容页首屏直答可见)' : `缺失 ${missingAnswerFirstPages.length} 页`} | 面向 Bing / AI 检索首屏提取 |
+| 防堆砌与原创度门槛 | ${internalDuplicateArticles.length === 0 && keywordStuffingPages.length === 0 && rankingPromiseViolations.length === 0 ? '通过 (文章相似>=0.65=0，无堆砌，无排名承诺)' : `异常`} | 杜绝批量低差页面与承诺排名违禁表述 |
+| 20 入口全展开导航 & 旧域清零 | ${missingNav20.length === 0 && staleDomainRefs.length === 0 ? '通过' : `异常`} | 全站静态直出，零旧域名残留 |
 
-## GEO（生成式搜索引擎友好）结构检查
-- 所有文章、首页、常见问题页与品牌档案均设有可见问答区及完全一致的 \`FAQPage\` JSON-LD。
-- 站内全部公开页提供 \`<link rel="alternate" type="text/plain" title="LLMs Context Summary" href="${expectedOrigin}/llms.txt">\` 与 \`max-snippet:-1, max-image-preview:large\` 摘要提取放行指令。
-- 全部数据标注明确计量单位（CNY / 月 / 年 / GB / Mbps / ms）与资料核验日期（${SITE_CONFIG.verifiedDate}），严禁提前虚构未发布实测。
+> 声明：IndexNow 提交成功不代表已经收录；Sitemap 存在不代表已经获得排名；技术审计仅核验合规就绪状态，不承诺排名与流量。
 `;
     fs.mkdirSync(path.join(PROJECT_ROOT, 'reports'), { recursive: true });
     fs.writeFileSync(path.join(PROJECT_ROOT, 'reports', 'seo-geo-audit.md'), reportMd, 'utf8');
@@ -191,15 +498,31 @@ export function runSeoAudit(writeReport = true): SeoAuditSummary {
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   const s = runSeoAudit(true);
   console.log(
-    `SEO审计完成 (${SITE_CONFIG.siteUrl}): HTML=${s.htmlPageCount}, Sitemap URLs=${s.sitemapUrlCount}, FAQPage=${s.faqSchemaPages}, Robots=${s.robotsReady}, LLMs=${s.hasLlmsTxt && s.hasLlmsFullTxt}, 重复Title=${s.duplicateTitles.length}, 错域Canonical=${s.wrongDomainCanonical.length}, 缺失Nav=${s.missingNav20.length}`
+    `SEO审计完成 (${SITE_CONFIG.siteUrl}): HTML=${s.htmlPageCount}, Sitemap=${s.sitemapUrlCount} (lastmod=${s.differentiatedLastmodCount}日), FAQPage=${s.faqSchemaPages} (重复=${s.duplicateFaqQuestions.length}/失配=${s.faqParityMismatches.length}), AnswerFirst缺=${s.missingAnswerFirstPages.length}, ItemList缺=${s.missingItemListPages.length}, H跳级=${s.headingHierarchySkips.length}, OG缺=${s.missingOpenGraph.length}, Img异常=${s.imageAttrIssues.length + s.oversizedRasterImages.length}, 文章相似>=0.65=${s.internalDuplicateArticles.length}, 重复Desc=${s.duplicateDescriptions.length}`
   );
   if (
     s.missingTitle.length ||
     s.missingDesc.length ||
     s.duplicateTitles.length ||
+    s.duplicateDescriptions.length ||
+    s.truncatedDescriptions.length ||
+    s.noindexInSitemap.length ||
+    s.sitemapInvalidLastmod.length ||
+    s.internalDuplicateArticles.length ||
     s.invalidH1Count.length ||
     s.missingCanonical.length ||
     s.wrongDomainCanonical.length ||
+    s.missingOpenGraph.length ||
+    s.missingSemanticMain.length ||
+    s.headingHierarchySkips.length ||
+    s.missingAnswerFirstPages.length ||
+    s.missingItemListPages.length ||
+    s.faqParityMismatches.length ||
+    s.duplicateFaqQuestions.length ||
+    s.imageAttrIssues.length ||
+    s.oversizedRasterImages.length ||
+    s.rankingPromiseViolations.length ||
+    s.keywordStuffingPages.length ||
     s.invalidJsonLd.length ||
     s.missingNav20.length ||
     s.staleDomainRefs.length ||

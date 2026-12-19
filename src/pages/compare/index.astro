@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlanComparator from '../../components/comparison/PlanComparator';
 import { getActiveProviders, getActivePlans, allArticleTasks } from '../../lib/data';
-import { buildBreadcrumbSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildItemListSchema, buildSoftwareApplicationSchema } from '../../lib/seo';
 
 const activeProviders = getActiveProviders();
 const activePlans = getActivePlans();
@@ -13,13 +13,24 @@ const schemas = [
     { name: '首页', path: '/' },
     { name: '套餐对比', path: '/compare/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: '机场与梯子套餐横向参数对比器',
+    description: '同时并排对比 2–4 个在售机场套餐的实付价格、月均成本、每 GB 单价、并发设备数与线路架构，支持导出 CSV。',
+    path: '/compare/',
+  }),
+  buildItemListSchema(
+    '热门机场品牌横向对比深度报告',
+    compareArticles.map((art) => ({ name: art.publishTitle, path: art.targetUrl }))
+  ),
 ];
 ---
 
 <BaseLayout
-  title="机场套餐横向对比器：价格、流量周期、每GB成本与设备限制对照 | LINKWISE连线指南"
-  description="支持同时选取 2 至 4 个真实机场套餐并排对比月均费用、周期总量、每 GB 成本、设备数量限制及线路架构，并支持复制参数分享链接与导出 CSV 账单。"
+  title="机场与梯子套餐横向对比器：价格、每GB单价与设备限制对照 | LINKWISE连线指南"
+  description="支持同时选取 2 至 4 个真实机场与梯子套餐并排对比月均费用、周期总量、每 GB 成本、设备数量限制及线路架构，并支持复制参数分享链接与导出 CSV 账单。"
   canonicalPath="/compare/"
+  updatedAt="2026-12-19"
+  aboutTopics={['机场套餐对比', '梯子价格对比', '每GB单价比较']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
@@ -30,9 +41,16 @@ const schemas = [
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold m-0">机场套餐横向对比工作台</h1>
       <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
-        在同一张消费账本中并排比较不同品牌的月付、年付及一次性不限时包。对比结果严格按原始数据公式演算，不把一次性买断套餐错误折算成“每月费用”。
+        在同一张消费账本中并排比较不同品牌的月付、年付与一次性不限时包。对比结果严格按原始数据公式演算，不把一次性买断套餐错误折算成“每月费用”。
       </p>
     </header>
+
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-1.5" aria-label="套餐对比口径提示">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">ANSWER-FIRST · 跨周期横向比价核心原则</div>
+      <p class="text-sm text-[var(--text-primary)] m-0 leading-relaxed">
+        比价时切忌把<strong>一次性不限时包除以 12</strong>伪装成月均价格，也不要忽略<strong>单月流量重置 vs 年总流量</strong>差异；选择 2–4 个同量级套餐后即可直接对比净每 GB 单价与设备上限。
+      </p>
+    </section>
 
     <PlanComparator client:load providers={activeProviders} plans={activePlans} />
 

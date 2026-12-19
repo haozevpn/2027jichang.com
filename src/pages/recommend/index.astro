@@ -3,42 +3,116 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SmartFinder from '../../components/providers/SmartFinder';
 import PartnerRibbon from '../../components/providers/PartnerRibbon';
 import { getPartnerProviders, getActiveProviders, getActivePlans, allArticleTasks } from '../../lib/data';
-import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqPageSchema, buildItemListSchema } from '../../lib/seo';
 
 const partners = getPartnerProviders();
 const activeProviders = getActiveProviders();
 const activePlans = getActivePlans();
 const recommendArticles = allArticleTasks.filter((t) => t.group === '机场推荐与选购');
 
+const recommendFaqs = [
+  {
+    q: '2026-2027 梯子哪个好？第一次买机场怎么选最稳妥？',
+    a: '没有适合所有人的唯一梯子。新手及日常主力建议选择 ¥15–¥20 纯月付套餐（如速界 ¥15/120GB、瞬云 ¥15/120GB、极连云 ¥15.5/100GB、光年梯 ¥18/110GB），先用一个月验证本地宽带晚高峰表现，切忌上来就买年付或三年付。',
+  },
+  {
+    q: '预算只有 10 元左右，或者每月用量不到 20GB 该买什么梯子？',
+    a: '每月稳定需要 50GB–150GB 但预算在 ¥10 以内，可选纯月付 ¥6–¥10 档（如九云 ¥6/150GB、青云梯 ¥8/60GB、Lumina ¥10/200GB）；如果每月仅应急查阅资料不超过 20GB，买 ¥45–¥99 的一次性不限时流量包（山海 ¥45/100GB、九云 ¥50/200GB）更不浪费。',
+  },
+  {
+    q: '用 ChatGPT、Claude、Gemini 或看 4K 视频对机场线路有什么特殊要求？',
+    a: 'ChatGPT 与 Claude 不支持香港出口且对高频共享机房 IP 敏感，选梯子时需确保拥有日本、新加坡或美国等合规支持区节点；看 4K 视频则需重点核对月度流量配额（约 7.2GB/小时，建议 200GB–500GB 起）和节点是否 1.0x 无倍率扣费。',
+  },
+  {
+    q: '为什么部分低价梯子只允许用自研软件，不能导入 Clash 或小火箭？',
+    a: '部分主打极简新手体验的服务商（如快狸、速界提供自研一键客户端）主要面向不懂规则配置的用户，购买前务必在面板确认是否同时下发通用 Clash YAML 或 Shadowrocket 订阅地址，以便在多设备（软路由、macOS、iOS）统一管理分流。',
+  },
+];
+
 const schemas = [
   buildBreadcrumbSchema([
     { name: '首页', path: '/' },
-    { name: '机场推荐', path: '/recommend/' },
+    { name: '梯子与机场推荐', path: '/recommend/' },
   ]),
   buildItemListSchema(
-    'LINKWISE 机场推荐专题总览',
+    'LINKWISE 梯子与机场推荐合作展示名单',
     partners.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
   ),
+  buildFaqPageSchema(recommendFaqs),
 ];
 ---
 
 <BaseLayout
-  title="2026年12月机场推荐总指南：按预算、线路与设备需求匹配套餐 | LINKWISE连线指南"
-  description="LINKWISE 连线指南机场推荐核心频道：提供 2026年12月核验的 45 家在售机场实时硬条件选购器、固定 8 家合作品牌透明账单与 30 篇消费选购专题深度指南。"
+  title="梯子哪个好？2026-2027 梯子推荐与按预算/场景选购决策树(12月) | LINKWISE连线指南"
+  description="梯子哪个好怎么选？按月预算(¥6–¥40+)、流量需求、月付/按量周期与设备并发构建梯子推荐与机场选购决策树，涵盖稳定专线、便宜梯子、AI/流媒体节点与避坑清单（2026年12月核验）。"
   canonicalPath="/recommend/"
+  updatedAt="2026-12-19"
+  aboutTopics={['梯子哪个好', '梯子推荐', '机场推荐', '选购决策树', '稳定梯子推荐']}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-10">
     <header class="pb-6 border-b border-[var(--border-strong)] space-y-3">
       <div class="flex flex-wrap items-center gap-2 text-xs font-mono-num">
-        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">01 机场推荐</span>
-        <span class="text-[var(--text-secondary)]">2026年12月17日核验 · 仅收录已验证套餐结构服务</span>
+        <span class="rounded bg-[#20221F] px-2.5 py-0.5 font-bold text-[#FFBE36]">01 机场推荐 · 梯子推荐</span>
+        <span class="text-[var(--text-secondary)]">2026年12月核验 · 面向 2027 跨年度选购决策框架</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">机场推荐与消费决策总览</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold m-0">梯子哪个好？2026-2027 梯子推荐与机场选购决策树</h1>
       <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl m-0 leading-relaxed">
-        没有任何一款机场能同时做到价格最低、带宽最大且对所有三网运营商免除波动。正确的机场推荐方式是先锁定个人每月预算上限、预计流量、计费周期和客户端兼容性，再在可复核套餐库里精准对比。
+        没有任何一款梯子或机场能同时做到价格最低、带宽最大且对电信/联通/移动三网零波动。真正防踩坑的选购方式是先通过下方决策树锁定个人每月预算、流量周期、使用场景（AI / 流媒体 / 办公）和客户端兼容性，再在 45 家可复核套餐库里精准对比。
       </p>
     </header>
+
+    <!-- Answer-First 直答框 -->
+    <section class="lw-answer-first rounded-xl border-2 border-[var(--accent-amber)] bg-[var(--bg-surface)] p-5 space-y-2" aria-label="梯子推荐核心结论">
+      <div class="text-xs font-mono-num font-bold uppercase text-[var(--accent-amber-ink)]">
+        ANSWER-FIRST · 一句话看懂梯子与机场推荐结论
+      </div>
+      <p class="text-sm sm:text-base font-medium m-0 leading-relaxed">
+        新手与主力首选 <strong>¥15–¥20 纯月付专线/中转套餐</strong>（100GB–120GB，每 GB ¥0.125–¥0.16）；轻度低频备线选 <strong>¥45–¥99 一次性不限时流量包</strong>；学生/极限低预算纯月付最低 <strong>¥6/月起</strong>（警惕 ¥5 以下虚假包月引流）。无论选哪一家，<strong>首月务必纯月付试错</strong>。
+      </p>
+    </section>
+
+    <!-- 从预算到使用需求的四步选购决策树（AEO 结构化对比） -->
+    <section class="space-y-4" aria-label="梯子选购决策树">
+      <h2 class="text-xl font-extrabold m-0">从预算到使用需求的四分支选购决策树</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="lw-card p-4 space-y-2 border-t-4 border-t-[var(--accent-forest)]">
+          <div class="font-mono-num text-xs font-bold text-[var(--accent-forest)]">分支 A · 月预算 ¥6–¥12</div>
+          <h3 class="text-base font-extrabold m-0">轻度查资料 / 学生入门</h3>
+          <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+            适合日常文献检索、收发邮件与轻量 AI 问答。纯月付优先看九云(¥6/150GB)、青云梯(¥8/60GB)、Lumina(¥10/200GB)。
+          </p>
+          <a href="/guides/budget/" class="inline-block text-xs font-bold text-[var(--accent-forest)] underline pt-1">查看便宜机场与低预算榜 →</a>
+        </div>
+
+        <div class="lw-card p-4 space-y-2 border-t-4 border-t-[var(--accent-amber)]">
+          <div class="font-mono-num text-xs font-bold text-[var(--accent-amber-ink)]">分支 B · 月预算 ¥15–¥22</div>
+          <h3 class="text-base font-extrabold m-0">黄金主力 / AI 与日常影音</h3>
+          <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+            竞争最充分的主力价格带（100GB–150GB），覆盖速界(¥15)、瞬云(¥15)、极连云(¥15.5)、光年梯(¥18)、神行加速(¥19.88)、大佬云(¥19.99)。
+          </p>
+          <a href="/guides/reliability/" class="inline-block text-xs font-bold text-[var(--accent-amber-ink)] underline pt-1">查看稳定专线与防跑路筛选 →</a>
+        </div>
+
+        <div class="lw-card p-4 space-y-2 border-t-4 border-t-[var(--text-primary)]">
+          <div class="font-mono-num text-xs font-bold text-[var(--text-primary)]">分支 C · 月预算 ¥28–¥65+</div>
+          <h3 class="text-base font-extrabold m-0">4K 串流 / 跨境办公大流量</h3>
+          <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+            满足 260GB–1000GB 月消耗与晚高峰低抖动要求，重点对照 IEPL/IPLC 专线（花云、极连云进阶/旗舰、瞬云/速界高流量档）。
+          </p>
+          <a href="/guides/high-traffic/" class="inline-block text-xs font-bold text-[var(--text-primary)] underline pt-1">查看大流量与专线对比 →</a>
+        </div>
+
+        <div class="lw-card p-4 space-y-2 border-t-4 border-t-[var(--border-strong)]">
+          <div class="font-mono-num text-xs font-bold text-[var(--text-secondary)]">分支 D · 月用 &lt;20GB / 备线</div>
+          <h3 class="text-base font-extrabold m-0">按量付费 / 防失联气囊</h3>
+          <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+            不按月清零！选择山海(¥45/100GB)、九云(¥50/200GB)、速界(¥99/200GB)等 30 款一次性不限时流量包作为备用第二梯队。
+          </p>
+          <a href="/guides/no-expiry/" class="inline-block text-xs font-bold text-[var(--accent-forest)] underline pt-1">查看 30 款不限时流量包 →</a>
+        </div>
+      </div>
+    </section>
 
     <section class="space-y-4">
       <h2 class="text-xl font-extrabold m-0">一步定位适合你的在售套餐（实时智能筛选）</h2>
@@ -50,8 +124,21 @@ const schemas = [
       <PartnerRibbon client:visible partners={partners} plans={activePlans} />
     </section>
 
+    <!-- 可见 FAQ 区（与 FAQPage Schema 严格同步） -->
+    <section class="lw-card p-5 sm:p-6 space-y-4" aria-label="梯子推荐常见问答">
+      <h2 class="text-xl font-extrabold m-0">梯子与机场选购高频问答 (FAQ)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {recommendFaqs.map((faq) => (
+          <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
+            <p class="lw-faq-a text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
     <section class="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
-      <h2 class="text-xl font-extrabold m-0">机场选购决策专题文章队列 ({recommendArticles.length} 篇)</h2>
+      <h2 class="text-xl font-extrabold m-0">机场与梯子选购决策专题文章队列 ({recommendArticles.length} 篇)</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {recommendArticles.map((art) => (
           <a href={art.targetUrl} class="lw-card p-4 no-underline hover:border-[var(--accent-amber)] block">

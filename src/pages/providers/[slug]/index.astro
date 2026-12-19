@@ -70,9 +70,58 @@ const PARTNER_DEEP_NOTES: Record<string, { targetUsers: string; caution: string;
 };
 
 const partnerNote = PARTNER_DEEP_NOTES[provider.slug];
-const peerAlternatives = getActiveProviders()
+const activePool = getActiveProviders();
+const monthlyPool = activePool
+  .filter((p) => p.minPureMonthlyCNY !== null)
+  .sort((a, b) => (a.minPureMonthlyCNY ?? 9999) - (b.minPureMonthlyCNY ?? 9999));
+const gbPool = activePool
+  .filter((p) => p.minPricePerGB !== null)
+  .sort((a, b) => (a.minPricePerGB ?? 9999) - (b.minPricePerGB ?? 9999));
+const monthlyMedian = monthlyPool.length ? monthlyPool[Math.floor(monthlyPool.length / 2)].minPureMonthlyCNY! : 18;
+const gbMedian = gbPool.length ? gbPool[Math.floor(gbPool.length / 2)].minPricePerGB! : 0.12;
+const monthlyRank =
+  provider.minPureMonthlyCNY !== null ? monthlyPool.findIndex((p) => p.slug === provider.slug) + 1 : 0;
+const gbRank =
+  provider.minPricePerGB !== null ? gbPool.findIndex((p) => p.slug === provider.slug) + 1 : 0;
+
+const priceTierLabel =
+  provider.minPureMonthlyCNY === null
+    ? '按量 / 非标准月付档位'
+    : provider.minPureMonthlyCNY <= 12
+      ? '轻量化高性价比入门档（≤¥12/月）'
+      : provider.minPureMonthlyCNY <= 25
+        ? '主流高频日常使用档（¥13–¥25/月）'
+        : provider.minPureMonthlyCNY <= 45
+          ? '中高流量多设备主力档（¥26–¥45/月）'
+          : '重度专业与大流量高配档（>¥45/月）';
+
+const monthlyDeltaText =
+  provider.minPureMonthlyCNY !== null
+    ? provider.minPureMonthlyCNY <= monthlyMedian
+      ? `低于全站中位入门价（¥${monthlyMedian}/月）¥${(monthlyMedian - provider.minPureMonthlyCNY).toFixed(1)}`
+      : `高于全站中位入门价（¥${monthlyMedian}/月）¥${(provider.minPureMonthlyCNY - monthlyMedian).toFixed(1)}`
+    : '公开档位以非标准月付或按量包为主';
+
+const gbEfficiencyText =
+  provider.minPricePerGB !== null
+    ? `按 1.0x 基础倍率估算，最低单价 ¥${provider.minPricePerGB.toFixed(4)}/GB（全站 ${gbPool.length} 家可量化在售机场中位列第 ${gbRank || '-'}，行业中位数约 ¥${gbMedian.toFixed(4)}/GB）`
+    : '暂未收录可统一折算的月度固定 GB 单价样本';
+
+const peerAlternatives = activePool
   .filter((p) => p.slug !== provider.slug)
-  .slice(0, 4);
+  .map((p) => {
+    const lineScore = p.lineTypes.filter((t) => provider.lineTypes.includes(t)).length * 4;
+    const priceScore =
+      p.minPureMonthlyCNY !== null && provider.minPureMonthlyCNY !== null
+        ? Math.max(0, 5 - Math.abs(p.minPureMonthlyCNY - provider.minPureMonthlyCNY) / 6)
+        : 0;
+    const paygScore = p.hasPayAsYouGo === provider.hasPayAsYouGo ? 1.5 : 0;
+    const protoScore = p.protocols.filter((pr) => provider.protocols.includes(pr)).length * 0.5;
+    return { provider: p, score: lineScore + priceScore + paygScore + protoScore };
+  })
+  .sort((a, b) => b.score - a.score || a.provider.slug.localeCompare(b.provider.slug))
+  .slice(0, 4)
+  .map((item) => item.provider);
 
 const providerFaqs = isRisk
   ? [
@@ -87,16 +136,16 @@ const providerFaqs = isRisk
     ]
   : [
       {
-        q: `${provider.name}的入门价格和每 GB 流量成本是多少？`,
-        a: `截至 ${provider.verifiedDate}，${provider.name}共收录 ${plans.length} 档套餐。${provider.minPureMonthlyCNY !== null ? `标准纯月付最低 ¥${provider.minPureMonthlyCNY}/月起` : '目前公开数据以非纯月付为主'}${provider.minPricePerGB !== null ? `，在售套餐最低每 GB 基准单价约 ¥${provider.minPricePerGB.toFixed(4)}/GB（按 1.0x 基础倍率估算）` : ''}。`,
+        q: `${provider.name}的入门价格与每 GB 流量成本处于什么水平？`,
+        a: `截至 ${provider.verifiedDate}，${provider.name}共收录 ${plans.length} 档套餐，属于「${priceTierLabel}」。${provider.minPureMonthlyCNY !== null ? `标准纯月付最低 ¥${provider.minPureMonthlyCNY}/月起（${monthlyDeltaText}${monthlyRank > 0 ? `，全站月付门槛第 ${monthlyRank}/${monthlyPool.length} 位` : ''}）` : '目前公开数据以非纯月付为主'}，${gbEfficiencyText}。`,
       },
       {
-        q: `${provider.name}支持哪些代理客户端与设备限制？`,
-        a: `资料标注兼容 ${provider.clientsSupported.join('、')}，支持 ${provider.protocols.join(' / ')} 协议，设备限制说明为“${provider.deviceLimitText}”。具体客户端订阅格式建议下单后在面板核对。`,
+        q: `${provider.name}支持哪些梯子客户端、协议与流量模式？`,
+        a: `资料标注支持 ${provider.lineTypes.join(' / ')} 线路与 ${provider.protocols.join(' / ')} 协议，兼容 ${provider.clientsSupported.join('、')}，设备限制标注为“${provider.deviceLimitText}”；${provider.hasPayAsYouGo ? '同时提供不限时按量计费方案，适合低频备用分流。' : '当前以周期性固定重置流量包为主，适合日常稳定用量。'}`,
       },
       {
-        q: `初次购买${provider.name}建议选择月付还是年付？`,
-        a: `${coupon?.code ? `该品牌目前记录有优惠码 ${coupon.code}（${coupon.description}，结账页请以实际抵扣为准）。` : ''}由于站点未对其开展长期跨三网独立测速，建议初次入手坚持先买最短月付周期验证当地晚高峰连通表现，确认稳定后再决定是否长期续费。`,
+        q: `初次购买${provider.name}建议选月付、按量还是年付？`,
+        a: `${coupon?.code ? `该品牌目前记录有优惠码 ${coupon.code}（${coupon.description}，结账页请以实际抵扣为准）。` : ''}${provider.hasPayAsYouGo ? '若仅作备用梯子可对比其不限时按量包，' : ''}主力使用建议优先从最短月付周期入手验证本地晚高峰连通稳定性，切勿首单盲目购买多年付高价套餐。`,
       },
     ];
 
@@ -106,15 +155,17 @@ const schemas = [
     { name: '机场大全', path: '/providers/' },
     { name: provider.name, path: `/providers/${provider.slug}/` },
   ]),
-  ...(!isPending ? [buildFaqPageSchema(providerFaqs)] : []),
+  ...(partnerNote || isRisk ? [buildFaqPageSchema(providerFaqs)] : []),
 ];
 ---
 
 <BaseLayout
-  title={`${provider.name}怎么样？套餐价格、线路参数与购买核验档案 | LINKWISE连线指南`}
-  description={`${provider.name} 完整消费档案（核验日期 ${provider.verifiedDate}）：含 ${plans.length} 档套餐价格表、${provider.lineTypes.join('/')} 线路特性、${provider.deviceLimitText}、客户端兼容性及避坑提示。`}
+  title={`${provider.name}怎么样？2026-2027 套餐价格、${provider.lineTypes[0] || '专线'}梯子参数与核验档案 | LINKWISE连线指南`}
+  description={`${provider.name} 完整消费档案（核验日期 ${provider.verifiedDate}）：含 ${plans.length} 档套餐价格表、${provider.lineTypes.join('/')} 线路特性、${provider.deviceLimitText}、主流梯子客户端兼容性及避坑提示。`}
   canonicalPath={`/providers/${provider.slug}/`}
   noindex={isPending}
+  updatedAt={isPending ? provider.verifiedDate : '2026-12-19'}
+  aboutTopics={[provider.name, `${provider.name}梯子`, '机场推荐', '梯子推荐', ...provider.lineTypes]}
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">
@@ -129,7 +180,7 @@ const schemas = [
 
     <!-- 高危/跑路强制红牌警示 -->
     {isRisk && (
-      <div class="rounded-xl border-2 border-[var(--danger-ink)] bg-[var(--danger-soft)] p-5 space-y-2">
+      <div class="lw-answer-first rounded-xl border-2 border-[var(--danger-ink)] bg-[var(--danger-soft)] p-5 space-y-2">
         <div class="font-mono-num text-xs font-extrabold uppercase text-[var(--danger-ink)]">
           CRITICAL RISK ARCHIVE · 风险与跑路隔离警告
         </div>
@@ -158,9 +209,10 @@ const schemas = [
       <div class="flex items-start gap-4 min-w-0">
         <img
           src={provider.logo}
-          alt={`${provider.name} 官方标识`}
+          alt={`${provider.name} 机场官方图标`}
           width={72}
           height={72}
+          decoding="async"
           class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-[var(--border-strong)] bg-white shrink-0"
         />
         <div class="space-y-2 min-w-0">
@@ -299,9 +351,13 @@ const schemas = [
     </section>
 
     <!-- 合并自选题 031-038 的权威深度消费决策分析 -->
-    {partnerNote && (
+    {partnerNote ? (
       <section class="lw-card p-5 sm:p-6 space-y-4 border-l-4 border-l-[var(--accent-amber)]">
         <h2 class="text-xl font-extrabold m-0">{provider.name} 深度选购分析（适用场景、风险与同档比较）</h2>
+        <div class="lw-answer-first rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+          <strong class="text-[var(--text-primary)]">一句话选档参考：</strong>
+          {provider.name}属于「{priceTierLabel}」，{monthlyDeltaText}；{gbEfficiencyText}。核心特点：{partnerNote.targetUsers}
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
           <div class="space-y-1">
             <h3 class="text-xs font-mono-num uppercase text-[var(--accent-forest)] m-0">适用人群与选档建议</h3>
@@ -317,6 +373,42 @@ const schemas = [
           </div>
         </div>
       </section>
+    ) : !isRisk && !isPending && (
+      <section class="lw-card p-5 sm:p-6 space-y-4 border-l-4 border-l-[var(--accent-forest)]">
+        <h2 class="text-xl font-extrabold m-0">{provider.name} 市场定位与客观选档参考</h2>
+        <div class="lw-answer-first rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+          <strong class="text-[var(--text-primary)]">一句话选档参考：</strong>
+          {provider.name}属于「{priceTierLabel}」，{monthlyDeltaText}。线路标注为 {provider.lineTypes.join(' / ')}，
+          {provider.hasPayAsYouGo ? '同时提供不限时按量计费选项，适合作为低频备用或辅助梯子；' : '以周期性流量包为主，适合每月流量消耗相对稳定的主力场景；'}
+          建议优先结合上方同档品牌链接横向比价后再下单。
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono-num uppercase text-[var(--accent-forest)] m-0">全站价格坐标</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+              {monthlyRank > 0
+                ? `在收录的 ${monthlyPool.length} 家在售月付机场中，入门月付排名第 ${monthlyRank} 位（共 ${plans.length} 档套餐）。`
+                : `共收录 ${plans.length} 档公开套餐，${monthlyDeltaText}。`}
+              {' '}{gbEfficiencyText}。
+            </p>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono-num uppercase text-[var(--accent-amber-ink)] m-0">协议与客户端兼容</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+              支持 {provider.protocols.join(' / ')} 协议，适配 {provider.clientsSupported.join('、')} 等主流客户端；设备并发限制标注为“{provider.deviceLimitText}”。
+            </p>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono-num uppercase text-[var(--text-primary)] m-0">试用与防跑路策略</h3>
+            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+              {coupon?.code
+                ? `收录优惠码 ${coupon.code}（${coupon.description}）。`
+                : '当前未登记通用长期折扣码。'}
+              {' '}核验基线日期为 {provider.verifiedDate}，首次入手坚持先购买最短月付周期验证本地三网晚高峰可用性，避免直接重金锁死多年付。
+            </p>
+          </div>
+        </div>
+      </section>
     )}
 
     <!-- 价格变动历史记录 & 同类对比链接 -->
@@ -329,7 +421,7 @@ const schemas = [
       </div>
 
       <div class="lw-card p-5 space-y-2.5">
-        <h2 class="text-base font-extrabold m-0">同类替代品牌档案直达</h2>
+        <h2 class="text-base font-extrabold m-0">同线路与相近价位替代档案</h2>
         <div class="flex flex-wrap gap-2">
           {peerAlternatives.map((peer) => (
             <a href={`/providers/${peer.slug}/`} class="lw-btn-secondary !py-1.5 !px-3 !text-xs">
@@ -347,7 +439,7 @@ const schemas = [
         {providerFaqs.map((faq) => (
           <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3.5 space-y-1.5">
             <h3 class="text-sm font-bold text-[var(--text-primary)] m-0">{faq.q}</h3>
-            <p class="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
+            <p class="lw-faq-a text-xs text-[var(--text-secondary)] m-0 leading-relaxed">{faq.a}</p>
           </div>
         ))}
       </div>

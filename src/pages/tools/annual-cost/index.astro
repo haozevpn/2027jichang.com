@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { AnnualCostCalculator } from '../../../components/calculators/AllCalculators';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from '../../../lib/seo';
 
 const schemas = [
   buildBreadcrumbSchema([
@@ -9,6 +9,11 @@ const schemas = [
     { name: '网络工具', path: '/tools/' },
     { name: '年度订阅费用计算器', path: '/tools/annual-cost/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: '机场与梯子年度订阅费用及沉没风险对比器',
+    description: '对比连续 12 个月纯月付、季付、年付及季付+不限时备线组合的年度实际花费与单次最大资金风险暴露。',
+    path: '/tools/annual-cost/',
+  }),
 ];
 ---
 
@@ -16,6 +21,7 @@ const schemas = [
   title="年度订阅费用计算器：月付、季付、年付与主备组合沉没风险对照 | LINKWISE连线指南"
   description="计算连续 12 个月纯月付、季付阶梯折扣、一次性年付及季付+不限时备线方案的年度总支出，量化单次最大预付风险暴露金额。"
   canonicalPath="/tools/annual-cost/"
+  updatedAt="2026-12-19"
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">

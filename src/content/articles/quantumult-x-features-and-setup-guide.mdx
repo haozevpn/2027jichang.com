@@ -2,70 +2,37 @@
 backlogId: "063"
 title: "Quantumult X圈X功能介绍与使用教程"
 backlogTitle: "Quantumult X圈X功能介绍与使用教程"
-description: "Quantumult X圈X功能介绍与使用教程：Quantumult X (圈X) 是基于 专有规则与 HTTP 复写核心 构建的主流网络代理客户端，支持 iOS、iPadOS、macOS 平台。截至 2026-12-17 实测核验官方最新版本为 App Store 线上版（发布日期：2026 线..."
+description: "Quantumult X圈X功能介绍与使用教程：深入解析Quantumult X（圈X）的HTTP重写(Rewrite)、定时任务(Task)与策略组特性，以及它与标准Clash YAML订阅格式差异的注意事项"
 group: "客户端教程与下载指南"
 category: "客户端教程与版本核验"
 keyword: "Quantumult X教程"
 secondaryKeywords: ["圈X使用教程","Quantumult X规则与复写","圈X订阅转换"]
 templateType: "client_guide"
 publishedAt: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-19"
 verifiedDate: "2026-12-17"
-directAnswer: "Quantumult X (圈X) 是基于 专有规则与 HTTP 复写核心 构建的主流网络代理客户端，支持 iOS、iPadOS、macOS 平台。截至 2026-12-17 实测核验官方最新版本为 App Store 线上版（发布日期：2026 线上商店版），请务必仅从官方仓库或正版商店获取，严防第三方网盘修改包。"
+directAnswer: "Quantumult X（简称圈X，App Store 售价 $7.99）以强大的网络层调试能力著称，支持 HTTP/HTTPS 复写（Rewrite）、MitM 解密与自定义 JavaScript 定时任务，界面极客感十足。但需注意圈X 使用专属 INI 配置文件而非 Clash YAML 格式，导入普通机场时须选择“Quantumult X 专属订阅链接”或启用合规本地转换。"
 relatedProviders: []
-sources: [{"label":"Clash Verge Rev 官方 GitHub 仓库","url":"https://github.com/clash-verge-rev/clash-verge-rev","note":"已核验版本 v2.6.0"},{"label":"MetaCubeX / mihomo 内核仓库","url":"https://github.com/MetaCubeX/mihomo","note":"已核验版本 v1.19.35"},{"label":"SagerNet / sing-box 官方文档与仓库","url":"https://github.com/SagerNet/sing-box","note":"已核验版本 v1.14.9"}]
-faqs: [{"q":"为什么旧版 Clash for Windows 无法导入部分新机场的订阅？","a":"因为原版 Clash 核心早已停止更新，不支持目前流行的 VLESS Reality、Hysteria2 与 AnyTLS 等协议。迁移至基于 Mihomo 内核的 Clash Verge Rev (v2.6.0) 或 sing-box (v1.14.9) 即可恢复正常解析。"},{"q":"系统代理（System Proxy）与 TUN 虚拟网卡模式有什么区别？","a":"系统代理仅接管遵守系统代理设置的浏览器或部分桌面软件（默认无法接管命令行工具、多数 UWP 应用及游戏 UDP 流量）；TUN 模式则在网卡层创建虚拟接口接管全部出站数据包，适合开发者终端与全局规则分流。"}]
+sources: [{"label":"Quantumult X App Store 官方商店","url":"https://apps.apple.com/us/app/quantumult-x/id1443988620","note":"正版商店入口 id1443988620"},{"label":"crossutility / Quantumult-X 官方文档仓库","url":"https://github.com/crossutility/Quantumult-X","note":"官方配置语法说明"}]
+faqs: [{"q":"新手第一次买苹果代理软件，选 Quantumult X 还是 Shadowrocket？","a":"如果只是为了日常流畅上网、看视频和用 AI 工具，强烈建议选 $2.99 的 Shadowrocket 或兼容 Clash 配置的 Stash；只有确实热衷于折腾 Rewrite 规则与 JS 脚本的高阶玩家才值得购买圈X ($7.99)。"},{"q":"为什么我在圈X导入远程分流规则报错？","a":"请确保网络处于可用状态后再点更新远程分流资源，同时不要盲目堆砌来自不明网盘的几百个过期远程脚本，以免触发高频后台请求导致软件耗电剧增。"}]
 noindex: false
 ---
 
-## 一、软件定位与官方安全版本核验（2026-12-17 实测）
+## 1. Quantumult X 的核心竞争力与学习曲线
 
-在安装任何网络代理软件前，第一步不是搜寻教程博客，而是核对软件的项目开源主仓库与数字签名。由于原版 Clash 内核早已停止维护，目前搜索引擎中存在大量打着“Clash 官网中文版”旗号的高仿钓鱼网站，会向安装包中捆绑木马或劫持代理流量。
+在 iOS 四大代理软件中，圈X 并不是为“只求简单连上网”的新手设计的，它的真正威力集中在进阶玩家喜爱的三大引擎上：
+- **策略分流（Filter + Policy）**：可按节点延迟、静态手动、随机负载均衡或分域名粒度精密控制流量出口。
+- **HTTP Rewrite 与 MitM 脚本**：支持修改请求/响应头、重写接口返回值（常用于接口调试、开发抓包和自定义增强脚本）。
+- **Task 定时调度系统**：允许用户设置每日自动执行的轻量化网络脚本任务。
 
-| 客户端名称 | 底层内核 / 引擎 | 支持操作系统 | 最新核验版本 | 发布时间 | 官方获取渠道 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Clash Verge Rev** | Mihomo (原 Clash.Meta) | Windows / macOS / Linux | `v2.6.0` | 2026-12-15 | [官方主页](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0) |
-| **Mihomo (Clash Meta 内核)** | Mihomo Core | Windows / macOS / Linux / Android (CMFA) / Router | `v1.19.35` | 2026-12-12 | [官方主页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) |
-| **Shadowrocket (小火箭)** | 专有高性能规则代理核心 | iOS / iPadOS / macOS (Apple Silicon) | `App Store 持续迭代版` | 2026-12 线上商店版 | [官方主页](https://apps.apple.com/us/app/shadowrocket/id932747118) |
-| **Quantumult X (圈X)** | 专有规则与 HTTP 复写核心 | iOS / iPadOS / macOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/quantumult-x/id1443988620) |
-| **Surge (iOS / Mac)** | 专业网络调试与代理引擎 | iOS / iPadOS / macOS | `Surge 5 / Mac 5 官方版` | 2026 官网发布版 | [官方主页](https://nssurge.com/) |
-| **Stash** | Clash 配置兼容苹果生态客户端 | iOS / iPadOS / macOS / tvOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) |
-| **v2rayN** | Xray-core / sing-box / Mihomo 多核切换 | Windows / Linux / macOS | `7.25.6` | 2026-10-11 | [官方主页](https://github.com/2dust/v2rayN/releases/tag/7.25.6) |
-| **v2rayNG** | AndroidLibXrayLite / sing-box 兼容 | Android | `2.3.15` | 2026-11-01 | [官方主页](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) |
-| **sing-box** | SagerNet 通用代理平台内核与客户端 | Windows / macOS / Linux / Android / iOS / tvOS | `v1.14.9` | 2026-12-11 | [官方主页](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) |
-| **Hiddify** | 基于 libbox / sing-box 跨平台客户端 | Windows / macOS / Linux / Android / iOS | `v5.9.15` | 2026-11-19 | [官方主页](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) |
+## 2. 圈X 与通用机场订阅的格式兼容性注意
 
-## 二、Quantumult X (圈X) 安装与初始化基础操作
+| 格式来源 | 圈X 能否直接导入解析 | 处理方法 |
+| :--- | :--- | :--- |
+| **机场后台“一键复制 QX 订阅”** | **直接可用** | 在圈X“设置 → 订阅 → 节点资源”中填入即可同步节点与图标 |
+| **机场只有标准 Base64 / SSR 链接** | **大部分直接解析** | 粘贴到“节点资源”时确认节点协议为 SS/VMess/Trojan/VLESS（暂不支持过新冷门协议） |
+| **机场仅提供 Clash YAML 链接** | **不能直接当资源解析** | 需选择支持 QX 格式输出的机场（如极连云、光年梯等均注明兼容圈X），切勿把 YAML 丢进节点栏 |
 
-### 1. 安全下载与校验
-- 访问官方发布渠道：[Quantumult X (圈X) 官方发布页](https://apps.apple.com/us/app/quantumult-x/id1443988620)（核验版本 `App Store 线上版`，授权模型：商业付费 ($7.99 外区 App Store)）。
-- 下载完成后，Windows/macOS 请对照页面提供的 `SHA256` 校验码核实文件完整性；切勿在 iOS 的系统“设置 → iCloud”中登录第三方公开的共享 Apple ID，以免遭受远程激活锁敲诈。
+## 3. 圈X 使用者选机场的重点检查
 
-### 2. 导入机场订阅与分流模式设置
-1. 登录已购买且确认支持通用订阅的机场后台面板，点击“一键复制订阅链接”（不要把后台登录链接当成节点订阅链接）。
-2. 在客户端的 **订阅 / Profiles** 面板中粘贴 HTTPS 订阅链接并点击更新；若导入报 `Timeout` 或 `403`，请先关闭旧版系统代理并核对教程：[机场订阅导入失败排查](/articles/troubleshoot-subscription-import-failure/)。
-3. 切换核心工作模式为 **规则分流（Rule）**：确保国内直连、海外服务走代理，严禁长期开启 **全局（Global）** 造成流量翻倍消耗与国内应用卡顿。
-4. 桌面端遇终端/命令行或游戏等不识别系统 HTTP 代理的场景时，按需开启 **TUN 虚拟网卡模式**。
-
-## 三、通用配置排错与最小合规模板参考
-
-如果你需要检查 Mihomo / Clash 系列客户端的通用本地基础配置结构，可参照下述安全默认字段（切勿公开分享带有机场 `token` 或服务器密码的完整 YAML 文件）：
-
-```yaml
-mixed-port: 7890
-allow-lan: false
-mode: rule
-log-level: warning
-dns:
-  enable: true
-  enhanced-mode: fake-ip
-  nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-```
-
-## 四、常见错误与使用安全红线
-
-- **不要将机场订阅 URL 分享到公共讨论区或贴吧求助**：任何持有该订阅 URL 的人都可直接连接并消耗你的套餐流量，一旦泄露应立即前往机场后台点击“重置订阅地址”。
-- **旧内核解析新节点失败**：若机场下发了 `VLESS-Reality`、`Hysteria2` 或 `AnyTLS` 节点而客户端报错不支持，通常是因为软件仍停留在停更旧内核，升级到最新 [官方客户端目录](/clients/downloads/) 中的 Mihomo 或 sing-box 即可解决。
-- **跨平台协同选型**：如果不确定手头机场是否支持该软件，可使用 [LINKWISE 机场大全](/providers/) 或 [智能选购器](/tools/finder/) 按客户端条件反向筛选服务商。
+由于圈X 自身对过新协议（如部分实验性传输插件）支持节奏与 Mihomo/sing-box 略有差异，选购服务商时优先确认其是否提供兼容 Shadowsocks、Trojan 或标准 VLESS 的多协议节点（参考 [机场客户端兼容性对比](/articles/airport-client-compatibility-matrix/)）。

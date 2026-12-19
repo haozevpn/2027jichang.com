@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { LatencyRecorderTool } from '../../../components/calculators/AllCalculators';
-import { buildBreadcrumbSchema } from '../../../lib/seo';
+import { buildBreadcrumbSchema, buildSoftwareApplicationSchema } from '../../../lib/seo';
 
 const schemas = [
   buildBreadcrumbSchema([
@@ -9,6 +9,11 @@ const schemas = [
     { name: '网络工具', path: '/tools/' },
     { name: '网络延迟记录工具', path: '/tools/latency/' },
   ]),
+  buildSoftwareApplicationSchema({
+    name: '网络延迟 P50/P95 分位数统计与本机 HTTP RTT 记录工具',
+    description: '支持记录本机 HTTP 请求握手基准并汇总客户端实测延迟样本的均值、P50、P95 与抖动指标。',
+    path: '/tools/latency/',
+  }),
 ];
 ---
 
@@ -16,6 +21,7 @@ const schemas = [
   title="网络延迟记录工具：本机HTTP RTT测量与样本分位数(P50/P95)统计 | LINKWISE连线指南"
   description="声明浏览器无法直接运行ICMP Ping的技术边界，提供本机HTTP握手基准采样及客户端实测延迟样本的均值、P50、P95与抖动方差自动计算。"
   canonicalPath="/tools/latency/"
+  updatedAt="2026-12-19"
   schemas={schemas}
 >
   <div class="lw-container py-8 sm:py-10 space-y-8">

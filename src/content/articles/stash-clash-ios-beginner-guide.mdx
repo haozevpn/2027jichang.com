@@ -2,70 +2,39 @@
 backlogId: "065"
 title: "Stash客户端入门使用指南"
 backlogTitle: "Stash客户端入门使用指南"
-description: "Stash客户端入门使用指南：Stash 是基于 Clash 配置兼容苹果生态客户端 构建的主流网络代理客户端，支持 iOS、iPadOS、macOS、tvOS 平台。截至 2026-12-17 实测核验官方最新版本为 App Store 线上版（发布日期：2026 线上商店版）..."
+description: "Stash客户端入门使用指南：详解苹果生态Clash兼容客户端Stash的核心优势：一套YAML配置打通Windows/Mac/iPhone/iPad/Apple TV、支持规则覆写与iCloud多端同步"
 group: "客户端教程与下载指南"
 category: "客户端教程与版本核验"
 keyword: "Stash客户端教程"
 secondaryKeywords: ["Stash iOS配置","苹果手机Clash客户端","Stash规则覆盖"]
 templateType: "client_guide"
 publishedAt: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-19"
 verifiedDate: "2026-12-17"
-directAnswer: "Stash 是基于 Clash 配置兼容苹果生态客户端 构建的主流网络代理客户端，支持 iOS、iPadOS、macOS、tvOS 平台。截至 2026-12-17 实测核验官方最新版本为 App Store 线上版（发布日期：2026 线上商店版），请务必仅从官方仓库或正版商店获取，严防第三方网盘修改包。"
+directAnswer: "Stash 是专为苹果全生态（iPhone、iPad、Mac 与 Apple TV tvOS）打造且完全兼容 Clash / Mihomo 配置文件格式的商店付费应用。如果你的电脑正在用 Clash Verge Rev 并且已经调好了一套满意的 YAML 分流规则，用 Stash 可直接无痛导入同一份机场订阅并通过 iCloud 自动同步到所有苹果设备。"
 relatedProviders: []
-sources: [{"label":"Clash Verge Rev 官方 GitHub 仓库","url":"https://github.com/clash-verge-rev/clash-verge-rev","note":"已核验版本 v2.6.0"},{"label":"MetaCubeX / mihomo 内核仓库","url":"https://github.com/MetaCubeX/mihomo","note":"已核验版本 v1.19.35"},{"label":"SagerNet / sing-box 官方文档与仓库","url":"https://github.com/SagerNet/sing-box","note":"已核验版本 v1.14.9"}]
-faqs: [{"q":"为什么旧版 Clash for Windows 无法导入部分新机场的订阅？","a":"因为原版 Clash 核心早已停止更新，不支持目前流行的 VLESS Reality、Hysteria2 与 AnyTLS 等协议。迁移至基于 Mihomo 内核的 Clash Verge Rev (v2.6.0) 或 sing-box (v1.14.9) 即可恢复正常解析。"},{"q":"系统代理（System Proxy）与 TUN 虚拟网卡模式有什么区别？","a":"系统代理仅接管遵守系统代理设置的浏览器或部分桌面软件（默认无法接管命令行工具、多数 UWP 应用及游戏 UDP 流量）；TUN 模式则在网卡层创建虚拟接口接管全部出站数据包，适合开发者终端与全局规则分流。"}]
+sources: [{"label":"Stash 官方网站与规则文档","url":"https://stash.ws/","note":"YAML 覆写与 tvOS 说明"},{"label":"App Store Stash 官方页面","url":"https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349","note":"id1596063349"}]
+faqs: [{"q":"用 Stash 还是用小火箭，哪款导入机场订阅更不容易报错？","a":"只要机场提供标准 Clash 订阅链接，两者导入都非常稳定；但若遇到一些只提供单节点二维码或老旧 Base64 订阅的极简服务商，Shadowrocket 的单节点兼容面更广。"},{"q":"Apple TV 上装 Stash 后还需要另外买独立授权吗？","a":"登录同一个曾购买过 Stash 的非国区 Apple ID 账户，可在绑定的 iPhone、iPad 与 Apple TV 之间共享使用商店已购应用，并通过 iCloud 把手机配好的订阅自动推到电视上。"}]
 noindex: false
 ---
 
-## 一、软件定位与官方安全版本核验（2026-12-17 实测）
+## 1. Stash 解决的核心痛点：苹果设备与 Clash 规则打通
 
-在安装任何网络代理软件前，第一步不是搜寻教程博客，而是核对软件的项目开源主仓库与数字签名。由于原版 Clash 内核早已停止维护，目前搜索引擎中存在大量打着“Clash 官网中文版”旗号的高仿钓鱼网站，会向安装包中捆绑木马或劫持代理流量。
+长期以来，桌面端流行的 Clash 生态配置文件（YAML 格式，含 `proxy-groups` 与 `rules`）和 iOS 端传统的小火箭/圈X 并不直接互通：
+- **配置零转换成本**：Stash 原生吃透 Clash/Mihomo 配置文件，支持 `Rule-Providers` 远程规则集与 `Script` / `Override` 覆写功能。
+- **跨设备全家族覆盖**：一个外区 Apple ID 买断后即可在 iPhone、iPad 甚至客厅的 **Apple TV (tvOS)** 上使用，轻松接管大屏 Netflix 与 YouTube。
+- **精美原生小组件与实时网速监控**：深度契合 iOS 锁屏与桌面小组件体验，无需打开 App 即可直观查看当前流量消耗与节点延迟。
 
-| 客户端名称 | 底层内核 / 引擎 | 支持操作系统 | 最新核验版本 | 发布时间 | 官方获取渠道 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Clash Verge Rev** | Mihomo (原 Clash.Meta) | Windows / macOS / Linux | `v2.6.0` | 2026-12-15 | [官方主页](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0) |
-| **Mihomo (Clash Meta 内核)** | Mihomo Core | Windows / macOS / Linux / Android (CMFA) / Router | `v1.19.35` | 2026-12-12 | [官方主页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) |
-| **Shadowrocket (小火箭)** | 专有高性能规则代理核心 | iOS / iPadOS / macOS (Apple Silicon) | `App Store 持续迭代版` | 2026-12 线上商店版 | [官方主页](https://apps.apple.com/us/app/shadowrocket/id932747118) |
-| **Quantumult X (圈X)** | 专有规则与 HTTP 复写核心 | iOS / iPadOS / macOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/quantumult-x/id1443988620) |
-| **Surge (iOS / Mac)** | 专业网络调试与代理引擎 | iOS / iPadOS / macOS | `Surge 5 / Mac 5 官方版` | 2026 官网发布版 | [官方主页](https://nssurge.com/) |
-| **Stash** | Clash 配置兼容苹果生态客户端 | iOS / iPadOS / macOS / tvOS | `App Store 线上版` | 2026 线上商店版 | [官方主页](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349) |
-| **v2rayN** | Xray-core / sing-box / Mihomo 多核切换 | Windows / Linux / macOS | `7.25.6` | 2026-10-11 | [官方主页](https://github.com/2dust/v2rayN/releases/tag/7.25.6) |
-| **v2rayNG** | AndroidLibXrayLite / sing-box 兼容 | Android | `2.3.15` | 2026-11-01 | [官方主页](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) |
-| **sing-box** | SagerNet 通用代理平台内核与客户端 | Windows / macOS / Linux / Android / iOS / tvOS | `v1.14.9` | 2026-12-11 | [官方主页](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9) |
-| **Hiddify** | 基于 libbox / sing-box 跨平台客户端 | Windows / macOS / Linux / Android / iOS | `v5.9.15` | 2026-11-19 | [官方主页](https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15) |
+## 2. Stash 与 Shadowrocket 的选型对比
 
-## 二、Stash 安装与初始化基础操作
+| 比较项 | Stash | Shadowrocket (小火箭) |
+| :--- | :--- | :--- |
+| **订阅格式兼容重点** | **专注 Clash YAML 生态**，策略组完全一致 | **通吃一切格式**（Base64/单节点/YAML/SIP008） |
+| **Apple TV 支持度** | 原生深度适配 tvOS，界面流畅 | 早期主要围绕 iOS/iPadOS 优化 |
+| **高级覆写能力** | 支持 YAML 覆写 (Overrides) 精细改写机场规则 | 侧重图形化快速勾选与轻量 URL 重写 |
 
-### 1. 安全下载与校验
-- 访问官方发布渠道：[Stash 官方发布页](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349)（核验版本 `App Store 线上版`，授权模型：商业付费 (外区 App Store)）。
-- 下载完成后，Windows/macOS 请对照页面提供的 `SHA256` 校验码核实文件完整性；切勿在 iOS 的系统“设置 → iCloud”中登录第三方公开的共享 Apple ID，以免遭受远程激活锁敲诈。
+## 3. Stash 快速导入机场订阅三步法
 
-### 2. 导入机场订阅与分流模式设置
-1. 登录已购买且确认支持通用订阅的机场后台面板，点击“一键复制订阅链接”（不要把后台登录链接当成节点订阅链接）。
-2. 在客户端的 **订阅 / Profiles** 面板中粘贴 HTTPS 订阅链接并点击更新；若导入报 `Timeout` 或 `403`，请先关闭旧版系统代理并核对教程：[机场订阅导入失败排查](/articles/troubleshoot-subscription-import-failure/)。
-3. 切换核心工作模式为 **规则分流（Rule）**：确保国内直连、海外服务走代理，严禁长期开启 **全局（Global）** 造成流量翻倍消耗与国内应用卡顿。
-4. 桌面端遇终端/命令行或游戏等不识别系统 HTTP 代理的场景时，按需开启 **TUN 虚拟网卡模式**。
-
-## 三、通用配置排错与最小合规模板参考
-
-如果你需要检查 Mihomo / Clash 系列客户端的通用本地基础配置结构，可参照下述安全默认字段（切勿公开分享带有机场 `token` 或服务器密码的完整 YAML 文件）：
-
-```yaml
-mixed-port: 7890
-allow-lan: false
-mode: rule
-log-level: warning
-dns:
-  enable: true
-  enhanced-mode: fake-ip
-  nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-```
-
-## 四、常见错误与使用安全红线
-
-- **不要将机场订阅 URL 分享到公共讨论区或贴吧求助**：任何持有该订阅 URL 的人都可直接连接并消耗你的套餐流量，一旦泄露应立即前往机场后台点击“重置订阅地址”。
-- **旧内核解析新节点失败**：若机场下发了 `VLESS-Reality`、`Hysteria2` 或 `AnyTLS` 节点而客户端报错不支持，通常是因为软件仍停留在停更旧内核，升级到最新 [官方客户端目录](/clients/downloads/) 中的 Mihomo 或 sing-box 即可解决。
-- **跨平台协同选型**：如果不确定手头机场是否支持该软件，可使用 [LINKWISE 机场大全](/providers/) 或 [智能选购器](/tools/finder/) 按客户端条件反向筛选服务商。
+1. 在机场后台复制“Clash 订阅链接”。
+2. 打开 Stash → **配置文件** → **从 URL 下载** 并粘贴保存。
+3. 如需在本地微调规则（例如把 `OpenAI` 规则强制指到日本节点），无需修改远程文件，直接在 Stash 内使用“覆写 (Overrides)”叠加个人规则即可。
